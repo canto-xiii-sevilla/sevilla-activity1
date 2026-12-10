@@ -101,188 +101,63 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. HYBRID MOTION KEYFRAMES (Ink-Blade Curtain, Print-Register Slams & Shutters)
-   Zero soft rising-letter fades; frame-stepped manga cut-in kinetics
+   3. DELIBERATE PRINT-PHYSICS KEYFRAMES (Zero Bounce, Zero Censor Swipes)
+   Paper turns cleanly; ink stamps dead-stop onto heavy stock
    -------------------------------------------------------------------------- */
-@keyframes bladeCurtain {
-  0% {
-    transform: scaleX(0);
-    transform-origin: left center;
-  }
-  40% {
-    transform: scaleX(1);
-    transform-origin: left center;
-  }
-  54% {
-    transform: scaleX(1);
-    transform-origin: right center;
-  }
-  100% {
-    transform: scaleX(0);
-    transform-origin: right center;
-  }
-}
-
-@keyframes titleRegSlam {
-  0%, 43% {
-    opacity: 0;
-    transform: translateX(0);
-    text-shadow: none;
-  }
-  44% {
-    opacity: 1;
-    transform: translateX(4px);
-    text-shadow: -5px 0 0 var(--crimson), 3px 0 0 var(--ink);
-  }
-  66% {
-    opacity: 1;
-    transform: translateX(-2px);
-    text-shadow: 3px 0 0 var(--crimson);
-  }
-  80%, 100% {
-    opacity: 1;
-    transform: translateX(0);
-    text-shadow: none;
-  }
-}
-
-@keyframes spreadBladeIn {
-  0% {
-    clip-path: polygon(100% 0, 100% 0, 88% 100%, 88% 100%);
-    filter: contrast(1.45);
-  }
-  65% {
-    clip-path: polygon(4% 0, 100% 0, 100% 93%, 96% 100%, 0 100%, 0 8%);
-    filter: contrast(1.18);
-  }
-  100% {
-    clip-path: polygon(4% 0, 100% 0, 100% 93%, 96% 100%, 0 100%, 0 8%);
-    filter: none;
-  }
-}
-
-/* Stepped 2-plate print-press registration slam (replaces floaty fade-up) */
-@keyframes regSnapIn {
+@keyframes hankoStampDown {
   0% {
     opacity: 0;
-    transform: translateX(-10px);
+    transform: scale(1.88) rotate(-14deg);
   }
-  35% {
-    opacity: 1;
-    transform: translateX(4px);
-  }
-  70% {
-    opacity: 1;
-    transform: translateX(-2px);
+  20% {
+    opacity: 0.72;
   }
   100% {
     opacity: 1;
-    transform: translateX(0);
+    transform: scale(1) rotate(-5deg);
   }
 }
 
-@keyframes tabDropStamp {
-  0% {
-    transform: translateY(-10px);
-  }
-  55% {
-    transform: translateY(2px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-@keyframes stampPress {
+@keyframes cancelPrint {
   0% {
     opacity: 0;
-    transform: scale(1.22) rotate(-9deg);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(0.96) rotate(2deg);
+    transform: rotate(-6deg) scale(1.04);
   }
   100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
+    opacity: 0.88;
+    transform: rotate(-6deg) scale(1);
   }
 }
 
-/* Crisp Monogatari-style cut-in flash on active frames */
-@keyframes akaFlash {
-  0% {
-    filter: contrast(1.45) brightness(1.08);
-  }
-  50% {
-    filter: contrast(1.15);
-  }
-  100% {
-    filter: none;
-  }
-}
-
-/* Diagonal blade scroll unfold for straight-edged blocks */
-@keyframes scrollBladeReveal {
-  0% {
-    clip-path: polygon(0 0, 100% 0, 100% 0, 0 16%);
-    filter: contrast(1.25);
-  }
-  100% {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    filter: none;
-  }
-}
-
-/* Stepped print-register slam on scroll (preserves clipped polygon shapes) */
-@keyframes scrollRegSnap {
-  0% {
-    opacity: 0.25;
-    transform: translateX(-14px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes modalBladeIn {
-  0% {
-    clip-path: polygon(100% 0, 100% 0, 86% 100%, 86% 100%);
-    filter: contrast(1.35);
-  }
-  100% {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    filter: none;
-  }
-}
-
-@keyframes noteSnap {
+@keyframes crispReveal {
   0% {
     opacity: 0;
-    transform: translateX(-8px);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Clean Bright Tankobon Page-Turn View Transition (No Blackout Flash) */
+@keyframes pageTurnOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes pageTurnIn {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
   }
   100% {
     opacity: 1;
     transform: translateX(0);
-  }
-}
-
-/* Custom Diagonal Manga-Panel Shutter Page-to-Page View Transition */
-@keyframes pageShutterOut {
-  0% {
-    filter: none;
-  }
-  100% {
-    filter: brightness(0.32) contrast(1.45);
-  }
-}
-
-@keyframes pageShutterIn {
-  0% {
-    clip-path: polygon(114% 0, 114% 0, 100% 100%, 100% 100%);
-  }
-  100% {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
 }
 
@@ -433,31 +308,6 @@ label:focus-visible {
   font-size: 0.68rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-}
-
-/* Ink-Blade Curtain Headline Wrapper + Print-Registration Slam */
-.reveal-mask {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  padding: 2px 6px 4px 0;
-}
-
-.reveal-mask::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  background: linear-gradient(90deg, var(--ink) 0 18%, var(--crimson) 18% 100%);
-  transform: scaleX(0);
-  transform-origin: left center;
-  animation: bladeCurtain 540ms cubic-bezier(0.77, 0, 0.175, 1) both;
-  pointer-events: none;
-}
-
-.reveal-slice {
-  display: block;
-  animation: titleRegSlam 540ms steps(1, end) both;
 }
 
 /* --------------------------------------------------------------------------
@@ -706,12 +556,11 @@ label:focus-visible {
   width: 38px;
   height: 38px;
   flex-shrink: 0;
-  animation: stampPress 320ms steps(3) both;
-  transition: transform 140ms steps(2);
+  transition: transform 140ms ease-out;
 }
 
 .brand-mark-link:hover .brand-stamp {
-  transform: rotate(-7deg) scale(1.08);
+  transform: rotate(-6deg);
 }
 
 .brand-wordmark {
@@ -720,18 +569,6 @@ label:focus-visible {
   font-size: 1.28rem;
   letter-spacing: 0.02em;
   line-height: 1;
-  text-transform: uppercase;
-}
-
-.brand-vol-tag {
-  padding: 3px 7px;
-  background-color: var(--ink);
-  color: var(--paper);
-  border-left: 3px solid var(--crimson);
-  font-family: var(--font-pixel);
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -869,7 +706,6 @@ label:focus-visible {
   color: var(--paper);
   border-bottom: 4px solid var(--ink);
   clip-path: polygon(18px 0, calc(100% - 2px) 0, calc(100% - 20px) 100%, 0 100%);
-  animation: tabDropStamp 260ms steps(2) both;
 }
 
 .nav-link.is-active .nav-kanji {
@@ -1012,15 +848,13 @@ main {
   overflow: hidden;
 }
 
-/* Vertical + Horizontal Typographic Collision Header (Oh! great Cover Style) */
+/* Clean Opening Title Row */
 .splash-header-row {
   position: relative;
   z-index: 4;
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px 24px;
+  justify-content: flex-start;
   margin-bottom: clamp(-8px, -1.2vw, -16px);
 }
 
@@ -1032,7 +866,7 @@ main {
 .splash-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.25rem, 7.6vw, 7.8rem);
+  font-size: clamp(2.4rem, 8.8vw, 8.6rem);
   line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -1042,33 +876,6 @@ main {
 
 .splash-title .num-accent {
   color: var(--crimson);
-}
-
-/* Bakemonogatari Cut-In Intertitle Block Perched Opposite the Display Title */
-.splash-intertitle {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  padding-bottom: 12px;
-  flex-shrink: 0;
-  animation: regSnapIn 320ms steps(3) 200ms both;
-}
-
-.intertitle-vert {
-  writing-mode: vertical-rl;
-  padding: 10px 6px;
-  background-color: var(--ink);
-  color: var(--paper);
-  font-family: var(--font-pixel-jp);
-  font-size: 0.84rem;
-  letter-spacing: 0.14em;
-  border-bottom: 4px solid var(--crimson);
-}
-
-.intertitle-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
 
 /* Asymmetric Ink-Cut Hero Canvas */
@@ -1087,7 +894,6 @@ main {
   background-color: var(--ink);
   padding: 6px;
   clip-path: polygon(4% 0, 100% 0, 100% 93%, 96% 100%, 0 100%, 0 8%);
-  animation: spreadBladeIn 460ms cubic-bezier(0.77, 0, 0.175, 1) 80ms both;
 }
 
 .splash-panel img {
@@ -1095,29 +901,11 @@ main {
   aspect-ratio: 22 / 14;
   object-fit: cover;
   clip-path: polygon(4% 0, 100% 0, 100% 93%, 96% 100%, 0 100%, 0 8%);
-  transition: transform 360ms var(--ease-snap);
+  transition: transform 280ms ease-out;
 }
 
 .splash-panel:hover img {
-  transform: scale(1.035);
-  animation: akaFlash 280ms steps(2);
-}
-
-/* Floating Razor Crosshair Corner Target on Hero Panel */
-.splash-panel-tag {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  z-index: 5;
-  padding: 6px 12px;
-  background-color: var(--ink);
-  color: var(--paper);
-  border: 2px solid var(--crimson);
-  font-family: var(--font-pixel);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  transform: scale(1.025);
 }
 
 .splash-lead {
@@ -1132,7 +920,6 @@ main {
   box-shadow: 7px 7px 0 var(--ink);
   padding: clamp(24px, 3vw, 36px);
   margin: 0 0 8px 0;
-  animation: regSnapIn 340ms steps(3) 220ms both;
 }
 
 .splash-lead::before {
@@ -1290,7 +1077,6 @@ main {
 .chapter-cut-primary:hover {
   color: var(--paper);
   border-color: var(--crimson);
-  animation: akaFlash 220ms steps(2);
 }
 
 .chapter-cut-primary:hover::before {
@@ -1450,7 +1236,6 @@ main {
   align-items: flex-end;
   gap: 14px;
   max-width: 42ch;
-  animation: regSnapIn 320ms steps(3) 220ms both;
 }
 
 .chapter-vert-tag {
@@ -1497,7 +1282,6 @@ main {
   position: relative;
   max-width: 450px;
   padding: 20px 24px 28px 0;
-  animation: regSnapIn 340ms steps(3) 140ms both;
 }
 
 .portrait-stage::before {
@@ -1553,7 +1337,6 @@ main {
 
 .afterword-prose {
   padding-top: 8px;
-  animation: regSnapIn 340ms steps(3) 220ms both;
 }
 
 .afterword-prose h2 {
@@ -1719,7 +1502,7 @@ main {
 }
 
 .note-item[open] .note-body {
-  animation: noteSnap 180ms steps(2) both;
+  animation: crispReveal 150ms ease-out both;
 }
 
 /* --------------------------------------------------------------------------
@@ -1838,8 +1621,7 @@ main {
 
 .blade-panel:hover .blade-media img,
 .blade-panel:focus-within .blade-media img {
-  transform: scale(1.045);
-  animation: akaFlash 260ms steps(2);
+  transform: scale(1.03);
 }
 
 .blade-top-bar {
@@ -2214,8 +1996,7 @@ main {
 }
 
 .manga-panel:hover .panel-trigger img {
-  transform: scale(1.045);
-  animation: akaFlash 260ms steps(2);
+  transform: scale(1.035);
 }
 
 .manga-panel figcaption {
@@ -2274,7 +2055,7 @@ main {
 }
 
 .plate-modal:target .modal-frame {
-  animation: modalBladeIn 280ms cubic-bezier(0.77, 0, 0.175, 1) both;
+  animation: crispReveal 160ms ease-out both;
 }
 
 .modal-frame {
@@ -2382,7 +2163,6 @@ main {
   background-size: 160px 160px;
   border: 3.5px solid var(--ink);
   box-shadow: 10px 10px 0 var(--ink);
-  animation: regSnapIn 340ms steps(3) 100ms both;
 }
 
 .hagaki-head {
@@ -2447,6 +2227,7 @@ main {
 }
 
 .stamp-box {
+  position: relative;
   width: 72px;
   height: 84px;
   border: 2px dashed var(--crimson);
@@ -2458,10 +2239,35 @@ main {
   padding: 6px;
 }
 
+/* Signature Contact Moment: 96 Hanko Dead-Stop Stamp Press */
 .stamp-box img {
+  position: relative;
+  z-index: 1;
   width: 44px;
   height: 44px;
   transform: rotate(-5deg);
+  transform-origin: center center;
+  animation: hankoStampDown 210ms cubic-bezier(0.14, 0.92, 0.22, 1) 210ms both;
+}
+
+/* 1-Bit Crimson Postal Cancellation Ring & Wavy Lines Printing on Impact */
+.stamp-box::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  width: 164px;
+  height: 72px;
+  margin-top: -36px;
+  z-index: 3;
+  background-image: url("../images/hagaki-cancel.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: right center;
+  image-rendering: pixelated;
+  pointer-events: none;
+  opacity: 0;
+  animation: cancelPrint 90ms steps(2, end) 410ms both;
 }
 
 .stamp-caption {
@@ -2573,7 +2379,7 @@ main {
 
 #sent:target {
   display: block;
-  animation: noteSnap 180ms steps(2) both;
+  animation: crispReveal 160ms ease-out both;
 }
 
 #contact-form {
@@ -2740,27 +2546,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   15. PROGRESSIVE SCROLL-DRIVEN REVEALS (Diagonal Blade Cut & Reg Slam)
-   -------------------------------------------------------------------------- */
-@supports (animation-timeline: view()) {
-  .chapter-cut-secondary,
-  .index-col,
-  .notes-band,
-  .table-wrap {
-    animation: scrollBladeReveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 24%;
-  }
-
-  .chapter-cut-primary {
-    animation: scrollRegSnap linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 22%;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   16. RESPONSIVE MEDIA QUERIES (TABLET & PHONE — +5 BONUS)
+   15. RESPONSIVE MEDIA QUERIES (TABLET & PHONE — +5 BONUS)
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
   body {
@@ -2788,10 +2574,6 @@ main {
     font-size: 1.12rem;
   }
 
-  .brand-vol-tag {
-    display: none;
-  }
-
   .nav-toggle-btn {
     display: inline-block;
   }
@@ -2811,7 +2593,7 @@ main {
 
   #nav-toggle:checked ~ #primary-nav {
     display: block;
-    animation: noteSnap 160ms steps(2) both;
+    animation: crispReveal 140ms ease-out both;
   }
 
   .nav-list {
@@ -2887,13 +2669,7 @@ main {
   }
 
   .splash-header-row {
-    flex-direction: column;
-    align-items: flex-start;
     margin-bottom: 10px;
-  }
-
-  .splash-intertitle {
-    display: none;
   }
 
   .splash-canvas {
@@ -3021,10 +2797,11 @@ main {
     grid-template-columns: 1fr;
   }
 
-  .splash-panel-tag {
-    top: 10px;
-    right: 10px;
-    font-size: 0.58rem;
+  .stamp-box::after {
+    right: 20px;
+    width: 124px;
+    height: 54px;
+    margin-top: -27px;
   }
 }
 
@@ -3049,8 +2826,9 @@ main {
     scroll-behavior: auto;
   }
 
-  .reveal-mask::after {
-    display: none;
+  .stamp-box::after {
+    opacity: 0.88;
+    transform: rotate(-6deg);
   }
 
   *,
@@ -3061,7 +2839,7 @@ main {
   }
 }
 
-/* Custom Diagonal Manga-Panel Shutter Page-to-Page Transition */
+/* Clean Bright Tankobon Page-Turn View Transition */
 @view-transition {
   navigation: auto;
 }
@@ -3071,9 +2849,9 @@ main {
 }
 
 ::view-transition-old(root) {
-  animation: pageShutterOut 340ms cubic-bezier(0.77, 0, 0.175, 1) both;
+  animation: pageTurnOut 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::view-transition-new(root) {
-  animation: pageShutterIn 340ms cubic-bezier(0.77, 0, 0.175, 1) both;
+  animation: pageTurnIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
