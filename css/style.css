@@ -1,6 +1,6 @@
 /* ==========================================================================
    CHAKEYY96 — 1-BIT PIXEL ART MONOGRAPH
-   Open Tankobon Spread + Fixed Vertical Right-Edge Book Spine
+   Theme: Uncut Seinen Manuscript Press x Bakemonogatari (Oh! great / Nisio Isin)
    Typography: Dela Gothic One + DotGothic16 + Silkscreen + Barlow
    ========================================================================== */
 
@@ -80,13 +80,13 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. DESIGN TOKENS — TANKOBON PAPER, SUMI INK & SIGNAL CRIMSON
+   2. DESIGN TOKENS — MANUSCRIPT PAPER, SUMI INK & SIGNAL CRIMSON
    -------------------------------------------------------------------------- */
 :root {
   --paper: #F2EFE9;
-  --paper-deep: #E5E0D5;
+  --paper-deep: #E4DFD4;
   --ink: #0A0A0C;
-  --ink-panel: #111115;
+  --ink-panel: #111116;
   --crimson: #E6192E;
 
   --font-display: "Dela Gothic One", sans-serif;
@@ -95,18 +95,19 @@
   --font-body: "Barlow", system-ui, -apple-system, sans-serif;
 
   --spine-w: 78px;
+  --ruler-w: 28px;
   --gutter: clamp(20px, 3.2vw, 48px);
   --max-w: 1360px;
   --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* --------------------------------------------------------------------------
-   3. KINETIC INK-CUT KEYFRAMES
+   3. KINETIC KEYFRAMES (Ink-Cut Entrance, Aka-Flash, Scroll Reveals)
    -------------------------------------------------------------------------- */
 @keyframes inkSliceUp {
   0% {
     opacity: 0;
-    transform: translateY(104%);
+    transform: translateY(106%);
   }
   100% {
     opacity: 1;
@@ -117,20 +118,20 @@
 @keyframes spreadCutIn {
   0% {
     opacity: 0;
-    transform: translateY(18px);
-    clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
+    transform: translateY(20px);
+    clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-    clip-path: polygon(5% 0, 100% 0, 100% 93%, 95% 100%, 0 100%, 0 9%);
+    clip-path: polygon(4% 0, 100% 0, 100% 93%, 96% 100%, 0 100%, 0 8%);
   }
 }
 
 @keyframes inkFadeSlide {
   0% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   100% {
     opacity: 1;
@@ -141,7 +142,7 @@
 @keyframes stampPress {
   0% {
     opacity: 0;
-    transform: scale(1.16) rotate(-8deg);
+    transform: scale(1.18) rotate(-8deg);
   }
   100% {
     opacity: 1;
@@ -149,10 +150,23 @@
   }
 }
 
+/* Crisp Monogatari-style cut-in flash on active frames */
+@keyframes akaFlash {
+  0% {
+    filter: contrast(1.4) brightness(1.08);
+  }
+  45% {
+    filter: contrast(1.15);
+  }
+  100% {
+    filter: none;
+  }
+}
+
 @keyframes scrollCutIn {
   0% {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(28px);
   }
   100% {
     opacity: 1;
@@ -183,7 +197,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. BASE ELEMENTS, PAPER GRAIN & PHYSICAL BOOK CENTER CREASE
+   4. BASE ELEMENTS & B4 MANUSCRIPT MARGIN RULER (No Center Seam!)
    -------------------------------------------------------------------------- */
 *,
 *::before,
@@ -198,7 +212,7 @@ html {
 
 body {
   margin: 0;
-  padding: 0 var(--spine-w) 0 0;
+  padding: 0 var(--spine-w) 0 var(--ruler-w);
   position: relative;
   min-height: 100vh;
   background-color: var(--paper);
@@ -214,26 +228,37 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Physical Open Tankobon Center-Fold Gutter Shadow (Desktop Spread Illusion) */
-body::after {
+/* Physical B4 Manga Manuscript Millimeter Ruler Rail (Fixed Left Edge on Desktop) */
+body::before {
   content: "";
   position: fixed;
   top: 0;
+  left: 0;
   bottom: 0;
-  left: calc((100% - var(--spine-w)) / 2);
-  width: 60px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(10, 10, 12, 0.03) 34%,
-    rgba(10, 10, 12, 0.11) 49.2%,
-    rgba(10, 10, 12, 0.2) 50%,
-    rgba(10, 10, 12, 0.06) 51.5%,
-    transparent 100%
-  );
+  width: var(--ruler-w);
+  z-index: 120;
+  background-color: var(--paper-deep);
+  border-right: 2px solid var(--ink);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      var(--crimson) 0 2px,
+      transparent 2px 120px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--ink) 0 1.5px,
+      transparent 1.5px 40px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(10, 10, 12, 0.42) 0 1px,
+      transparent 1px 8px
+    );
+  background-size: 18px 120px, 14px 40px, 7px 8px;
+  background-position: right top;
+  background-repeat: repeat-y;
   pointer-events: none;
-  z-index: 60;
 }
 
 img {
@@ -297,7 +322,7 @@ label:focus-visible {
 .skip-link {
   position: absolute;
   top: -120px;
-  left: 16px;
+  left: 36px;
   z-index: 999;
   padding: 10px 18px;
   background-color: var(--crimson);
@@ -315,8 +340,8 @@ label:focus-visible {
 
 .pixel-meta {
   font-family: var(--font-pixel);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
@@ -330,101 +355,187 @@ label:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   5. PRINT ATMOSPHERE: SCREENTONE, TONBO FOLIO MARKS & BAYER DITHER BANDS
+   5. MANUSCRIPT PRESS & BAKEMONOGATARI GRAPHIC MOTIFS
    -------------------------------------------------------------------------- */
-.tone-wash {
+/* Bold Zip-A-Tone Screentone Wash (Bottom/Top Graduated Manga Dot Layers) */
+.screentone-stage {
   position: absolute;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: radial-gradient(rgba(10, 10, 12, 0.24) 1.25px, transparent 1.25px);
-  background-size: 6px 6px;
+  background-image: url("../images/bg-screentone-fade.png");
+  background-repeat: repeat-x;
+  background-position: bottom left;
+  background-size: 64px 128px;
+  image-rendering: pixelated;
+  opacity: 0.85;
 }
 
-.tone-wash-top {
+.screentone-top {
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 360px;
-  -webkit-mask-image: linear-gradient(155deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.2) 48%, transparent 80%);
-  mask-image: linear-gradient(155deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.2) 48%, transparent 80%);
+  height: 180px;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(10, 10, 12, 0.22) 1.3px, transparent 1.3px);
+  background-size: 6px 6px;
+  -webkit-mask-image: linear-gradient(175deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.2) 52%, transparent 88%);
+  mask-image: linear-gradient(175deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.2) 52%, transparent 88%);
 }
 
-.tone-wash-right {
-  top: 0;
-  right: 0;
-  width: min(520px, 55vw);
-  height: 100%;
-  -webkit-mask-image: linear-gradient(245deg, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
-  mask-image: linear-gradient(245deg, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
+/* 1-Bit Radial Manga Focus-Lines (Shuchusen) Behind Key Focal Areas */
+.shuchusen-aura {
+  position: absolute;
+  right: -6%;
+  top: -10%;
+  width: min(760px, 76vw);
+  height: min(760px, 76vw);
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("../images/bg-shuchusen.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  image-rendering: pixelated;
 }
 
+/* Oversized Ghosted Chapter Numeral */
 .ghost-bg {
   position: absolute;
-  right: -0.02em;
-  top: -0.08em;
+  right: var(--gutter);
+  top: -0.06em;
   z-index: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(8rem, 22vw, 20rem);
-  line-height: 0.85;
-  color: rgba(10, 10, 12, 0.045);
+  font-size: clamp(7.5rem, 20vw, 18.5rem);
+  line-height: 0.84;
+  color: rgba(10, 10, 12, 0.055);
   pointer-events: none;
   user-select: none;
 }
 
-/* Book Folio / Tonbo Top Registration Row (Zero Blinking Dots) */
+/* Heavy Authentic Japanese Print Tonbo Registration Bar */
 .tonbo-row {
+  position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 14px var(--gutter) 0;
+  padding: 14px var(--gutter) 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   font-family: var(--font-pixel);
   font-size: 0.62rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(10, 10, 12, 0.48);
+  color: rgba(10, 10, 12, 0.68);
+  border-bottom: 1px solid rgba(10, 10, 12, 0.18);
   user-select: none;
 }
 
 .tonbo-mark {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
+}
+
+/* Authentic Double-L Tonbo Crop Mark */
+.tonbo-crop {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-left: 2px solid var(--ink);
+  border-top: 2px solid var(--ink);
+}
+
+.tonbo-crop::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 8px;
+  height: 8px;
+  border-left: 1.5px solid var(--crimson);
+  border-top: 1.5px solid var(--crimson);
+}
+
+.tonbo-crop-right {
+  border-left: none;
+  border-right: 2px solid var(--ink);
+}
+
+.tonbo-crop-right::after {
+  left: auto;
+  right: 4px;
+  border-left: none;
+  border-right: 1.5px solid var(--crimson);
+}
+
+/* Monogatari-Style Kuro-Koma / Aka-Koma Intertitle Cut-In Stamps */
+.koma-stamp {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
+  padding: 5px 12px;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-pixel-jp);
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
 }
 
-.tonbo-mark::before {
+.koma-stamp-red {
+  background-color: var(--crimson);
+  color: var(--paper);
+}
+
+/* Razor-Thin Intersecting Hairline Crosshair Divider (Oh! great cover motif) */
+.crosshair-rule {
+  position: relative;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.crosshair-line {
+  position: relative;
+  height: 1px;
+  background-color: rgba(10, 10, 12, 0.3);
+}
+
+.crosshair-line::before,
+.crosshair-line::after {
   content: "";
-  width: 11px;
-  height: 11px;
-  border-left: 1.5px solid rgba(10, 10, 12, 0.45);
-  border-top: 1.5px solid rgba(10, 10, 12, 0.45);
-  display: inline-block;
+  position: absolute;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  background-color: var(--crimson);
 }
 
-.tonbo-mark-right::before {
-  display: none;
+.crosshair-line::before {
+  left: 0;
 }
 
-.tonbo-mark-right::after {
-  content: "";
-  width: 11px;
-  height: 11px;
-  border-right: 1.5px solid rgba(10, 10, 12, 0.45);
-  border-top: 1.5px solid rgba(10, 10, 12, 0.45);
-  display: inline-block;
+.crosshair-line::after {
+  right: 0;
 }
 
-/* 1-Bit Bayer-Dithered Transition into Sumi-Ink Bands */
-.dither-edge-top {
+/* Expressive 1-Bit G-Pen Ink-Scrape Edge Transition into Sumi-Ink Bands */
+.ink-edge-top {
   width: 100%;
-  height: 60px;
-  background-image: url("../images/bg-dither-edge.png");
+  height: 96px;
+  background-image: url("../images/bg-ink-edge.png");
   background-repeat: repeat-x;
   background-position: bottom left;
-  background-size: 48px 60px;
+  background-size: 480px 96px;
   image-rendering: pixelated;
+  margin-bottom: -1px;
 }
 
 .ink-band {
@@ -438,17 +549,17 @@ label:focus-visible {
   position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(36px, 5vw, 68px) var(--gutter) clamp(56px, 7vw, 92px);
+  padding: clamp(32px, 4.5vw, 64px) var(--gutter) clamp(56px, 7vw, 92px);
 }
 
 .ink-tone-bg {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(rgba(242, 239, 233, 0.085) 1.1px, transparent 1.1px);
-  background-size: 8px 8px;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 40%, transparent 72%, rgba(0, 0, 0, 0.5) 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 40%, transparent 72%, rgba(0, 0, 0, 0.5) 100%);
+  background-image: radial-gradient(rgba(242, 239, 233, 0.1) 1.15px, transparent 1.15px);
+  background-size: 7px 7px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, transparent 38%, transparent 72%, rgba(0, 0, 0, 0.55) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, transparent 38%, transparent 72%, rgba(0, 0, 0, 0.55) 100%);
 }
 
 /* --------------------------------------------------------------------------
@@ -509,7 +620,6 @@ label:focus-visible {
   text-transform: uppercase;
 }
 
-/* Vertical Thumb-Index Navigation Tabs */
 #primary-nav {
   width: 100%;
   display: flex;
@@ -526,12 +636,12 @@ label:focus-visible {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1.5px solid rgba(10, 10, 12, 0.25);
+  border-top: 2px solid var(--ink);
 }
 
 .nav-list li {
   margin: 0;
-  border-bottom: 1.5px solid rgba(10, 10, 12, 0.25);
+  border-bottom: 1.5px solid rgba(10, 10, 12, 0.3);
 }
 
 .nav-link {
@@ -547,7 +657,7 @@ label:focus-visible {
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  transition: background-color 150ms ease, color 150ms ease, transform 180ms var(--ease-snap);
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .nav-link:hover {
@@ -555,11 +665,10 @@ label:focus-visible {
   color: var(--paper);
 }
 
-/* Physical Protruding Signal-Crimson Thumb-Index Notch for Active Page */
 .nav-link.is-active {
-  width: calc(100% + 10px);
-  margin-left: -10px;
-  padding-right: 10px;
+  width: calc(100% + 12px);
+  margin-left: -12px;
+  padding-right: 12px;
   background-color: var(--crimson);
   color: var(--paper);
   font-weight: 700;
@@ -575,7 +684,7 @@ label:focus-visible {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(10, 10, 12, 0.55);
+  color: var(--crimson);
   user-select: none;
 }
 
@@ -666,7 +775,7 @@ label:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   8. HOME PAGE (index.html) — DOUBLE-PAGE TOBIRA-E SPREAD + CONTENTS BAND
+   8. HOME PAGE (index.html) — BAKEMONOGATARI CHAPTER COVER + WRAPAROUND OBI
    -------------------------------------------------------------------------- */
 main {
   position: relative;
@@ -677,22 +786,30 @@ main {
   position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(14px, 2.4vw, 30px) var(--gutter) clamp(38px, 5vw, 72px);
+  padding: clamp(18px, 2.8vw, 36px) var(--gutter) 0;
   overflow: hidden;
 }
 
-.splash-wordmark-wrap {
+/* Vertical + Horizontal Typographic Collision Header (Oh! great Cover Style) */
+.splash-header-row {
   position: relative;
   z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(-14px, -2vw, -28px);
+}
+
+.splash-wordmark-wrap {
   margin-left: -0.02em;
-  margin-bottom: clamp(-14px, -2.2vw, -30px);
   pointer-events: none;
 }
 
 .splash-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.35rem, 9.6vw, 8.8rem);
+  font-size: clamp(2.3rem, 9.2vw, 8.5rem);
   line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -704,7 +821,33 @@ main {
   color: var(--crimson);
 }
 
-/* Open Spread: Artwork Bleeds Right Across the Center Book Fold */
+/* Bakemonogatari Cut-In Intertitle Block Perched Opposite the Display Title */
+.splash-intertitle {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding-bottom: 18px;
+  animation: inkFadeSlide 480ms var(--ease-snap) 160ms both;
+}
+
+.intertitle-vert {
+  writing-mode: vertical-rl;
+  padding: 10px 6px;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-pixel-jp);
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  border-bottom: 4px solid var(--crimson);
+}
+
+.intertitle-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Asymmetric Ink-Cut Hero Canvas */
 .splash-canvas {
   position: relative;
   z-index: 2;
@@ -718,8 +861,8 @@ main {
   grid-row: 1;
   position: relative;
   background-color: var(--ink);
-  padding: 5px;
-  clip-path: polygon(5% 0, 100% 0, 100% 93%, 95% 100%, 0 100%, 0 9%);
+  padding: 6px;
+  clip-path: polygon(4% 0, 100% 0, 100% 93%, 96% 100%, 0 100%, 0 8%);
   animation: spreadCutIn 620ms var(--ease-snap) 90ms both;
 }
 
@@ -727,28 +870,30 @@ main {
   width: 100%;
   aspect-ratio: 22 / 14;
   object-fit: cover;
-  clip-path: polygon(5% 0, 100% 0, 100% 93%, 95% 100%, 0 100%, 0 9%);
-  transition: transform 340ms var(--ease-snap);
+  clip-path: polygon(4% 0, 100% 0, 100% 93%, 96% 100%, 0 100%, 0 8%);
+  transition: transform 360ms var(--ease-snap);
 }
 
 .splash-panel:hover img {
-  transform: scale(1.03);
+  transform: scale(1.035);
+  animation: akaFlash 280ms steps(2);
 }
 
-.splash-panel-obi {
+/* Floating Razor Crosshair Corner Target on Hero Panel */
+.splash-panel-tag {
   position: absolute;
+  top: 18px;
   right: 18px;
-  bottom: 18px;
   z-index: 5;
-  padding: 7px 14px;
-  background-color: var(--crimson);
+  padding: 6px 12px;
+  background-color: var(--ink);
   color: var(--paper);
+  border: 2px solid var(--crimson);
   font-family: var(--font-pixel);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  border: 2px solid var(--ink);
 }
 
 .splash-lead {
@@ -761,8 +906,7 @@ main {
   background-size: 160px 160px;
   border-top: 4px solid var(--ink);
   border-right: 4px solid var(--ink);
-  padding: clamp(22px, 2.8vw, 34px) clamp(22px, 3vw, 38px) 14px 0;
-  margin-bottom: -4px;
+  padding: clamp(22px, 2.8vw, 34px) clamp(22px, 3vw, 38px) 22px 0;
   animation: inkFadeSlide 520ms var(--ease-snap) 190ms both;
 }
 
@@ -771,7 +915,7 @@ main {
   position: absolute;
   top: -4px;
   left: 0;
-  width: 72px;
+  width: 78px;
   height: 4px;
   background-color: var(--crimson);
 }
@@ -779,16 +923,75 @@ main {
 .splash-subtitle {
   font-family: var(--font-pixel-jp);
   font-weight: 400;
-  font-size: clamp(1.3rem, 2.1vw, 1.82rem);
-  line-height: 1.18;
+  font-size: clamp(1.32rem, 2.15vw, 1.88rem);
+  line-height: 1.2;
   margin-bottom: 14px;
 }
 
 .splash-copy {
   max-width: 35ch;
   font-size: 0.99rem;
-  color: #232328;
+  color: #202026;
   margin-bottom: 24px;
+}
+
+/* Physical Wraparound Manga Obi Belly Band Anchored Beneath Hero */
+.obi-belt {
+  position: relative;
+  z-index: 4;
+  max-width: var(--max-w);
+  margin: 28px auto 12px;
+  padding: 0 var(--gutter);
+}
+
+.obi-belt-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 26px;
+  background-color: var(--crimson);
+  color: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.obi-badge {
+  padding: 8px 12px;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.obi-statement {
+  font-family: var(--font-pixel-jp);
+  font-size: clamp(1rem, 1.65vw, 1.38rem);
+  line-height: 1.25;
+}
+
+.obi-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 140ms ease, color 140ms ease, transform 180ms var(--ease-snap);
+}
+
+.obi-link:hover {
+  background-color: var(--ink);
+  color: var(--paper);
+  transform: translateX(3px);
 }
 
 /* Sumi-Ink Lower Table of Contents Spread */
@@ -796,8 +999,9 @@ main {
   position: relative;
   z-index: 2;
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 20px;
   border-bottom: 2px solid rgba(242, 239, 233, 0.28);
   padding-bottom: 18px;
@@ -822,8 +1026,8 @@ main {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(20px, 3.4vw, 44px);
+  grid-template-columns: 1.12fr 1fr;
+  gap: clamp(20px, 3.2vw, 40px);
 }
 
 .chapter-cut-primary {
@@ -833,11 +1037,12 @@ main {
   flex-direction: column;
   justify-content: space-between;
   min-height: 330px;
-  padding: 36px 38px;
+  padding: 34px 36px;
   background-color: var(--paper);
   background-image: url("../images/bg-paper-grain.png");
   background-size: 160px 160px;
   color: var(--ink);
+  border: 3px solid var(--paper);
   clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
   transition: color 200ms ease, transform 220ms var(--ease-snap);
 }
@@ -873,7 +1078,7 @@ main {
   line-height: 1;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  margin-bottom: 14px;
+  margin: 14px 0;
 }
 
 .chapter-stack {
@@ -889,8 +1094,8 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 28px 32px;
-  border: 2px solid rgba(242, 239, 233, 0.35);
+  padding: 26px 30px;
+  border: 2.5px solid rgba(242, 239, 233, 0.42);
   background-color: rgba(242, 239, 233, 0.04);
   color: var(--paper);
   transition: color 180ms ease, border-color 180ms ease, transform 200ms var(--ease-snap);
@@ -932,12 +1137,12 @@ main {
   font-weight: 400;
   font-size: clamp(1.4rem, 2.1vw, 1.9rem);
   line-height: 1.15;
-  margin-bottom: 10px;
+  margin: 10px 0;
 }
 
 .chapter-cue {
   display: inline-block;
-  margin-top: 18px;
+  margin-top: 16px;
   font-family: var(--font-pixel);
   font-size: 0.7rem;
   font-weight: 700;
@@ -952,13 +1157,13 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   9. SUBPAGE CHAPTER HEADERS
+   9. SUBPAGE CHAPTER TITLE CARDS (Bakemonogatari Episode-Card Aesthetic)
    -------------------------------------------------------------------------- */
 .chapter-banner {
   position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(18px, 3.2vw, 44px) var(--gutter) 24px;
+  padding: clamp(20px, 3.4vw, 48px) var(--gutter) 28px;
   overflow: hidden;
 }
 
@@ -969,9 +1174,9 @@ main {
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 18px 36px;
+  gap: 20px 36px;
   border-bottom: 4px solid var(--ink);
-  padding-bottom: 22px;
+  padding-bottom: 24px;
 }
 
 .chapter-banner-inner::after {
@@ -979,15 +1184,21 @@ main {
   position: absolute;
   left: 0;
   bottom: -4px;
-  width: 96px;
+  width: 112px;
   height: 4px;
   background-color: var(--crimson);
+}
+
+.chapter-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .chapter-banner h1 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.5rem, 8.2vw, 7.2rem);
+  font-size: clamp(2.5rem, 8vw, 7rem);
   line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -998,39 +1209,58 @@ main {
   color: var(--crimson);
 }
 
+.chapter-lead-card {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  max-width: 42ch;
+  animation: inkFadeSlide 480ms var(--ease-snap) 140ms both;
+}
+
+.chapter-vert-tag {
+  writing-mode: vertical-rl;
+  padding: 8px 5px;
+  background-color: var(--crimson);
+  color: var(--paper);
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
 .chapter-lead-note {
-  max-width: 40ch;
   font-family: var(--font-pixel-jp);
   font-weight: 400;
   font-size: clamp(1.04rem, 1.5vw, 1.28rem);
   line-height: 1.38;
-  padding-bottom: 4px;
-  animation: inkFadeSlide 480ms var(--ease-snap) 140ms both;
+  margin: 0;
 }
 
 /* --------------------------------------------------------------------------
-   10. ABOUT PAGE (about.html) — OPEN TWO-PAGE AFTERWORD SPREAD
+   10. ABOUT PAGE (about.html) — AFTERWORD SPREAD + SUMI-INK CRAFT BAND
    -------------------------------------------------------------------------- */
 .afterword-spread {
   position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(28px, 3.8vw, 52px) var(--gutter) clamp(40px, 5vw, 68px);
+  padding: clamp(28px, 3.8vw, 52px) var(--gutter) clamp(36px, 4.5vw, 60px);
 }
 
 .afterword-top {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(32px, 5vw, 84px);
+  grid-template-columns: 0.92fr 1.12fr;
+  gap: clamp(32px, 5vw, 80px);
   align-items: start;
 }
 
 .portrait-stage {
   position: relative;
-  max-width: 460px;
-  padding: 20px 24px 26px 0;
+  max-width: 450px;
+  padding: 20px 24px 28px 0;
   animation: inkFadeSlide 560ms var(--ease-snap) 100ms both;
 }
 
@@ -1038,18 +1268,18 @@ main {
   content: "";
   position: absolute;
   top: 0;
-  left: -32px;
-  right: 26px;
-  bottom: 36px;
+  left: -24px;
+  right: 24px;
+  bottom: 34px;
   background-color: var(--ink);
-  clip-path: polygon(0 0, 100% 4%, 92% 100%, 0 96%);
+  clip-path: polygon(0 0, 100% 3%, 92% 100%, 0 97%);
   z-index: 0;
 }
 
 .portrait-cut {
   position: relative;
   z-index: 2;
-  border: 3px solid var(--ink);
+  border: 3.5px solid var(--ink);
   background-color: var(--ink);
   overflow: hidden;
   transform: translate(16px, 14px);
@@ -1074,6 +1304,7 @@ main {
   padding: 12px 18px;
   background-color: var(--crimson);
   color: var(--paper);
+  border: 2.5px solid var(--ink);
   font-family: var(--font-pixel);
   font-size: 0.68rem;
   font-weight: 700;
@@ -1100,7 +1331,7 @@ main {
 .afterword-prose p {
   font-size: 1.07rem;
   max-width: 56ch;
-  color: #1D1D22;
+  color: #1C1C22;
 }
 
 .afterword-prose p:first-of-type::first-letter {
@@ -1118,7 +1349,7 @@ main {
   z-index: 2;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(32px, 5vw, 84px);
+  gap: clamp(32px, 5vw, 80px);
   margin-bottom: 56px;
 }
 
@@ -1143,10 +1374,10 @@ main {
 .manga-ol li {
   position: relative;
   padding: 14px 0 14px 30px;
-  border-bottom: 1px solid rgba(242, 239, 233, 0.2);
+  border-bottom: 1px solid rgba(242, 239, 233, 0.22);
   font-size: 1.04rem;
   color: rgba(242, 239, 233, 0.92);
-  transition: border-color 160ms ease;
+  transition: border-color 160ms ease, padding-left 160ms var(--ease-snap);
 }
 
 .manga-ul li:hover,
@@ -1188,7 +1419,7 @@ main {
 .notes-band {
   position: relative;
   z-index: 2;
-  border-top: 2px solid rgba(242, 239, 233, 0.24);
+  border-top: 2px solid rgba(242, 239, 233, 0.26);
   padding-top: 34px;
 }
 
@@ -1256,13 +1487,13 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   11. WORKS PAGE (services.html) — ACCORDION-BLADE FLEX PANELS + COLOPHON TABLE
+   11. WORKS PAGE (services.html) — ACCORDION-BLADE PANELS + COLOPHON TABLE
    -------------------------------------------------------------------------- */
 .works-wrap {
   position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 24px var(--gutter) clamp(40px, 5vw, 68px);
+  padding: 24px var(--gutter) clamp(32px, 4.5vw, 56px);
 }
 
 .filter-strip {
@@ -1315,14 +1546,14 @@ main {
   display: none;
 }
 
-/* Signature Expanding Flexbox Manga Blade Strip */
+/* Expanding Accordion-Blade Manga Panels (Heavy Koma Borders + Cut-In Index) */
 .blade-strip {
   position: relative;
   z-index: 2;
   display: flex;
   align-items: stretch;
   gap: 14px;
-  height: 540px;
+  height: 550px;
 }
 
 .blade-panel {
@@ -1334,12 +1565,11 @@ main {
   justify-content: flex-end;
   background-color: var(--ink);
   color: var(--paper);
-  border: 3px solid var(--ink);
+  border: 3.5px solid var(--ink);
   overflow: hidden;
   transition: flex-grow 460ms var(--ease-snap), border-color 180ms ease;
 }
 
-/* First panel stands open by default until another blade is hovered/focused */
 .blade-strip:not(:hover):not(:focus-within) .blade-panel:first-of-type {
   flex-grow: 2.35;
 }
@@ -1367,12 +1597,13 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 420ms var(--ease-snap), filter 240ms ease;
+  transition: transform 420ms var(--ease-snap);
 }
 
 .blade-panel:hover .blade-media img,
 .blade-panel:focus-within .blade-media img {
-  transform: scale(1.04);
+  transform: scale(1.045);
+  animation: akaFlash 260ms steps(2);
 }
 
 .blade-top-bar {
@@ -1388,9 +1619,10 @@ main {
 }
 
 .blade-index {
-  padding: 4px 9px;
+  padding: 5px 10px;
   background-color: var(--crimson);
   color: var(--paper);
+  border: 2px solid var(--ink);
   font-family: var(--font-pixel);
   font-size: 0.64rem;
   font-weight: 700;
@@ -1398,7 +1630,7 @@ main {
 }
 
 .blade-tag {
-  padding: 4px 10px;
+  padding: 5px 10px;
   background-color: var(--ink);
   color: var(--paper);
   font-family: var(--font-pixel);
@@ -1414,7 +1646,7 @@ main {
   z-index: 2;
   margin-top: auto;
   padding: 20px 22px;
-  background: linear-gradient(180deg, rgba(10, 10, 12, 0.86) 0%, rgba(10, 10, 12, 0.97) 100%);
+  background: linear-gradient(180deg, rgba(10, 10, 12, 0.88) 0%, rgba(10, 10, 12, 0.98) 100%);
   border-top: 3px solid var(--ink);
   transition: border-top-color 180ms ease;
 }
@@ -1445,7 +1677,6 @@ main {
   transition: max-height 380ms var(--ease-snap), opacity 260ms ease;
 }
 
-/* Reveal description for hovered/focused blade OR default first blade */
 .blade-strip:not(:hover):not(:focus-within) .blade-panel:first-of-type .blade-desc,
 .blade-panel:hover .blade-desc,
 .blade-panel:focus-within .blade-desc {
@@ -1479,7 +1710,6 @@ main {
   color: var(--crimson);
 }
 
-/* Pure-CSS Tankobon Back-Cover Barcode Stamp */
 .isbn-block {
   display: flex;
   flex-direction: column;
@@ -1573,7 +1803,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   12. GALLERY PAGE (gallery.html) — HORIZONTAL SCROLL-SNAP DOUBLE SPREADS
+   12. GALLERY PAGE (gallery.html) — HORIZONTAL SCROLL-SNAP KOMA SPREADS (NO SEAM)
    -------------------------------------------------------------------------- */
 .spread-controls {
   position: relative;
@@ -1594,8 +1824,8 @@ main {
 
 .spread-jump {
   display: inline-block;
-  padding: 7px 14px;
-  border: 2px solid rgba(242, 239, 233, 0.45);
+  padding: 8px 14px;
+  border: 2px solid rgba(242, 239, 233, 0.5);
   color: var(--paper);
   font-family: var(--font-pixel);
   font-size: 0.68rem;
@@ -1611,7 +1841,6 @@ main {
   transform: translateY(-2px);
 }
 
-/* Horizontal Scroll-Snap Artbook Rail */
 #spread-rail {
   position: relative;
   z-index: 2;
@@ -1637,38 +1866,18 @@ main {
   background-color: var(--crimson);
 }
 
+/* Clean Full-Width Koma Manga Sheet (Center Seam Removed!) */
 .book-spread {
   position: relative;
   flex: 0 0 100%;
   scroll-snap-align: start;
-  border: 2px solid rgba(242, 239, 233, 0.24);
+  border: 2.5px solid rgba(242, 239, 233, 0.34);
   background-color: var(--ink-panel);
   padding: 20px 20px 44px;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  grid-auto-rows: minmax(210px, auto);
-  gap: 14px;
-}
-
-/* Subtle Center Book Binding Line Inside Each Spread */
-.book-spread::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 24px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 0, 0, 0.55) 48%,
-    rgba(242, 239, 233, 0.14) 50%,
-    rgba(0, 0, 0, 0.5) 52%,
-    transparent
-  );
-  pointer-events: none;
-  z-index: 5;
+  grid-auto-rows: minmax(215px, auto);
+  gap: 16px;
 }
 
 .spread-folio {
@@ -1682,14 +1891,14 @@ main {
   font-size: 0.6rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(242, 239, 233, 0.52);
+  color: rgba(242, 239, 233, 0.56);
   pointer-events: none;
 }
 
 .manga-panel {
   margin: 0;
   position: relative;
-  border: 2.5px solid rgba(242, 239, 233, 0.85);
+  border: 3px solid var(--paper);
   background-color: var(--ink);
   overflow: hidden;
   display: flex;
@@ -1699,39 +1908,39 @@ main {
 
 .manga-panel:hover {
   border-color: var(--crimson);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 /* Spread I (Plates 01-03) */
 .mp-1 {
-  grid-column: 1 / 7;
+  grid-column: 1 / 8;
   grid-row: 1 / 3;
 }
 
 .mp-2 {
-  grid-column: 7 / 13;
+  grid-column: 8 / 13;
   grid-row: 1 / 2;
 }
 
 .mp-3 {
-  grid-column: 7 / 13;
+  grid-column: 8 / 13;
   grid-row: 2 / 3;
 }
 
 /* Spread II (Plates 04-06) */
 .mp-4 {
-  grid-column: 1 / 6;
+  grid-column: 1 / 5;
   grid-row: 1 / 3;
 }
 
 .mp-5 {
-  grid-column: 6 / 13;
+  grid-column: 5 / 13;
   grid-row: 1 / 2;
   border-color: var(--crimson);
 }
 
 .mp-6 {
-  grid-column: 6 / 13;
+  grid-column: 5 / 13;
   grid-row: 2 / 3;
 }
 
@@ -1758,7 +1967,7 @@ main {
 .mp-4 .panel-trigger,
 .mp-7 .panel-trigger,
 .mp-8 .panel-trigger {
-  min-height: 474px;
+  min-height: 476px;
 }
 
 .panel-trigger img {
@@ -1770,6 +1979,7 @@ main {
 
 .manga-panel:hover .panel-trigger img {
   transform: scale(1.045);
+  animation: akaFlash 260ms steps(2);
 }
 
 .manga-panel figcaption {
@@ -1778,9 +1988,9 @@ main {
   right: 0;
   bottom: 0;
   padding: 12px 16px;
-  background-color: rgba(10, 10, 12, 0.92);
+  background-color: rgba(10, 10, 12, 0.94);
   color: var(--paper);
-  border-top: 2px solid rgba(242, 239, 233, 0.28);
+  border-top: 2px solid rgba(242, 239, 233, 0.3);
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -1871,7 +2081,7 @@ main {
 }
 
 .modal-art {
-  border: 2px solid rgba(242, 239, 233, 0.25);
+  border: 2.5px solid rgba(242, 239, 233, 0.3);
   background-color: var(--ink);
 }
 
@@ -1924,7 +2134,7 @@ main {
   position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(20px, 3vw, 44px) var(--gutter) clamp(64px, 8vw, 108px);
+  padding: clamp(20px, 3vw, 44px) var(--gutter) clamp(56px, 7vw, 96px);
   overflow: hidden;
 }
 
@@ -1934,19 +2144,18 @@ main {
   background-color: var(--paper);
   background-image: url("../images/bg-paper-grain.png");
   background-size: 160px 160px;
-  border: 3px solid var(--ink);
-  box-shadow: 0 22px 44px rgba(10, 10, 12, 0.12);
+  border: 3.5px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
   animation: inkFadeSlide 540ms var(--ease-snap) 80ms both;
 }
 
-/* Postcard Top Bar: Vermilion Postal Boxes + POST CARD Title + Hanko Stamp Box */
 .hagaki-head {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 24px;
   padding: clamp(20px, 3vw, 32px) clamp(20px, 3.4vw, 40px);
-  border-bottom: 3px solid var(--ink);
+  border-bottom: 3.5px solid var(--ink);
 }
 
 .postal-boxes {
@@ -2026,7 +2235,6 @@ main {
   text-transform: uppercase;
 }
 
-/* Postcard Two-Column Body: Return Address Left | Inquiry Form Right */
 .hagaki-grid {
   display: grid;
   grid-template-columns: 0.82fr 1.28fr;
@@ -2034,7 +2242,7 @@ main {
 
 #hagaki-address {
   padding: clamp(26px, 3.6vw, 44px);
-  border-right: 2.5px solid var(--ink);
+  border-right: 3px solid var(--ink);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2312,13 +2520,13 @@ main {
 /* --------------------------------------------------------------------------
    16. RESPONSIVE MEDIA QUERIES (TABLET & PHONE — +5 BONUS)
    -------------------------------------------------------------------------- */
-@media (max-width: 920px) {
-  /* Collapse right-edge vertical spine into a clean sticky top bar on tablet/phone */
+@media (max-width: 960px) {
   body {
+    padding-left: 0;
     padding-right: 0;
   }
 
-  body::after {
+  body::before {
     display: none;
   }
 
@@ -2403,9 +2611,14 @@ main {
     border-left: 5px solid var(--ink);
   }
 
-  /* Reflow spreads cleanly into single-page mobile flow */
-  .splash-wordmark-wrap {
-    margin-bottom: -6px;
+  .splash-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: -4px;
+  }
+
+  .splash-intertitle {
+    display: none;
   }
 
   .splash-canvas {
@@ -2428,7 +2641,20 @@ main {
     order: 2;
     border-right: none;
     padding: 24px 0 0;
-    margin-bottom: 0;
+  }
+
+  .obi-belt-inner {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .obi-badge {
+    justify-self: start;
+  }
+
+  .obi-link {
+    justify-self: start;
   }
 
   .chapter-strip-grid,
@@ -2444,7 +2670,6 @@ main {
     min-height: 240px;
   }
 
-  /* Accordion blades stack cleanly on touch devices with full descriptions visible */
   .blade-strip {
     flex-direction: column;
     height: auto;
@@ -2467,7 +2692,6 @@ main {
     white-space: normal;
   }
 
-  /* Hagaki postcard adapts cleanly */
   .hagaki-head {
     grid-template-columns: 1fr auto;
     gap: 16px;
@@ -2484,7 +2708,7 @@ main {
 
   #hagaki-address {
     border-right: none;
-    border-bottom: 2.5px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
   }
 }
 
@@ -2493,10 +2717,6 @@ main {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
     padding: 14px 14px 40px;
-  }
-
-  .book-spread::after {
-    display: none;
   }
 
   .mp-1,
@@ -2523,11 +2743,10 @@ main {
     grid-template-columns: 1fr;
   }
 
-  .splash-panel-obi {
-    right: 12px;
-    bottom: 12px;
-    font-size: 0.6rem;
-    padding: 5px 10px;
+  .splash-panel-tag {
+    top: 10px;
+    right: 10px;
+    font-size: 0.58rem;
   }
 }
 
@@ -2540,6 +2759,10 @@ main {
 
   .tonbo-row {
     font-size: 0.56rem;
+  }
+
+  #hagaki-card {
+    box-shadow: 5px 5px 0 var(--ink);
   }
 }
 
