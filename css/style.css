@@ -1,41 +1,41 @@
 /* ==========================================================================
    CHAKEYY96 — 1-BIT PIXEL ART MONOGRAPH
-   Seinen Manga Tankobon Print Architecture
-   Textured Paper Ground + Scraped Screentone + Sumi-Ink Dither Bands + Signal Crimson
+   Option A Typography: Dela Gothic One + DotGothic16 + Silkscreen + Barlow
+   Pure CSS3 — Zero JavaScript, Zero Frameworks, Zero Inline Styles
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. SELF-HOSTED STATIC TYPOGRAPHY (Placed first for maximum browser reliability)
+   1. SELF-HOSTED STATIC TYPOGRAPHY
    -------------------------------------------------------------------------- */
 @font-face {
-  font-family: "Anton";
-  src: url("fonts/anton.ttf") format("truetype");
+  font-family: "Dela Gothic One";
+  src: url("fonts/dela-gothic-one.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Archivo Black";
-  src: url("fonts/archivo-black.ttf") format("truetype");
+  font-family: "DotGothic16";
+  src: url("fonts/dot-gothic-16.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("fonts/instrument-serif.ttf") format("truetype");
+  font-family: "Silkscreen";
+  src: url("fonts/silkscreen-regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("fonts/instrument-serif-italic.ttf") format("truetype");
-  font-weight: 400;
-  font-style: italic;
+  font-family: "Silkscreen";
+  src: url("fonts/silkscreen-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -79,22 +79,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Space Mono";
-  src: url("fonts/space-mono.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Space Mono";
-  src: url("fonts/space-mono-bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* --------------------------------------------------------------------------
    2. DESIGN TOKENS — TANKOBON PAPER, SUMI INK & SIGNAL CRIMSON
    -------------------------------------------------------------------------- */
@@ -102,21 +86,112 @@
   --paper: #F2EFE9;
   --paper-deep: #E5E0D5;
   --ink: #0A0A0C;
-  --ink-soft: #1B1B20;
+  --ink-soft: #1C1C22;
   --crimson: #E6192E;
 
-  --font-display: "Anton", Impact, sans-serif;
-  --font-impact: "Archivo Black", "Anton", sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Dela Gothic One", sans-serif;
+  --font-pixel-jp: "DotGothic16", monospace;
+  --font-pixel: "Silkscreen", monospace;
   --font-body: "Barlow", system-ui, -apple-system, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, Menlo, monospace;
 
   --gutter: clamp(18px, 3vw, 44px);
   --max-w: 1400px;
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* --------------------------------------------------------------------------
-   3. BASE ELEMENTS & TEXTURED MANUSCRIPT SHEET GROUND
+   3. KINETIC KEYFRAMES (Ink-Cut Entrance, Scroll Reveal & Pixel Pulse)
+   -------------------------------------------------------------------------- */
+@keyframes inkSliceUp {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelSnapIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: polygon(6% 0, 100% 0, 100% 94%, 94% 100%, 0 100%, 0 10%);
+  }
+}
+
+@keyframes inkFadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stampPress {
+  0% {
+    opacity: 0;
+    transform: scale(1.18) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes pixelPulse {
+  0%, 72% {
+    opacity: 1;
+  }
+  73%, 100% {
+    opacity: 0.18;
+  }
+}
+
+@keyframes scrollCutIn {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalSnap {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes noteOpen {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. BASE ELEMENTS & TEXTURED MANUSCRIPT SHEET GROUND
    -------------------------------------------------------------------------- */
 *,
 *::before,
@@ -225,8 +300,8 @@ label:focus-visible {
   padding: 10px 18px;
   background-color: var(--crimson);
   color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -236,14 +311,26 @@ label:focus-visible {
   top: 12px;
 }
 
-.mono {
-  font-family: var(--font-mono);
+.pixel-meta {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Masked entrance wrapper for crisp headline slice-up */
+.reveal-mask {
+  overflow: hidden;
+}
+
+.reveal-slice {
+  display: block;
+  animation: inkSliceUp 540ms var(--ease-snap) both;
 }
 
 /* --------------------------------------------------------------------------
-   4. PRINT ATMOSPHERE: SCRAPED SCREENTONE, TONBO MARKS & DITHER BANDS
+   5. PRINT ATMOSPHERE: SCREENTONE, TONBO MARKS & BAYER DITHER BANDS
    -------------------------------------------------------------------------- */
-/* Scraped halftone screentone wash positioned behind content */
 .tone-wash {
   position: absolute;
   pointer-events: none;
@@ -270,46 +357,34 @@ label:focus-visible {
   mask-image: linear-gradient(245deg, rgba(0, 0, 0, 0.75) 0%, transparent 72%);
 }
 
-/* Oversized ghosted background display glyph for graphic mass */
+/* Oversized ghosted background glyph for quiet graphic weight */
 .ghost-bg {
   position: absolute;
   right: -0.04em;
-  top: -0.14em;
+  top: -0.08em;
   z-index: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(11rem, 30vw, 27rem);
-  line-height: 0.78;
-  color: rgba(10, 10, 12, 0.048);
+  font-size: clamp(8.5rem, 23vw, 21rem);
+  line-height: 0.85;
+  color: rgba(10, 10, 12, 0.046);
   pointer-events: none;
   user-select: none;
-  animation: ghostBreathe 16s ease-in-out infinite;
 }
 
-/* Masked Display Title Entrance */
-.title-mask {
-  overflow: hidden;
-  padding-bottom: 0.06em;
-}
-
-.title-mask h1 {
-  animation: titleRise 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Manga Manuscript Tonbo Registration Bar */
+/* Manga Manuscript Tonbo Registration Bar + Living Pixel Registration Dot */
 .tonbo-row {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 10px var(--gutter) 0;
+  padding: 12px var(--gutter) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(10, 10, 12, 0.42);
+  color: rgba(10, 10, 12, 0.5);
   user-select: none;
 }
 
@@ -321,8 +396,8 @@ label:focus-visible {
 
 .tonbo-mark::before {
   content: "";
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-left: 1.5px solid rgba(10, 10, 12, 0.45);
   border-top: 1.5px solid rgba(10, 10, 12, 0.45);
   display: inline-block;
@@ -334,14 +409,22 @@ label:focus-visible {
 
 .tonbo-mark-right::after {
   content: "";
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-right: 1.5px solid rgba(10, 10, 12, 0.45);
   border-top: 1.5px solid rgba(10, 10, 12, 0.45);
   display: inline-block;
 }
 
-/* Authentic 1-Bit Bayer-Dithered Transition into Full-Bleed Sumi-Ink Bands */
+.live-pip {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--crimson);
+  animation: pixelPulse 2.4s steps(2, end) infinite;
+}
+
+/* 1-Bit Bayer-Dithered Transition into Full-Bleed Sumi-Ink Bands */
 .dither-edge-top {
   width: 100%;
   height: 60px;
@@ -352,17 +435,6 @@ label:focus-visible {
   image-rendering: pixelated;
 }
 
-.dither-edge-bottom {
-  width: 100%;
-  height: 60px;
-  background-image: url("../images/bg-dither-edge-flip.png");
-  background-repeat: repeat-x;
-  background-position: top left;
-  background-size: 48px 60px;
-  image-rendering: pixelated;
-}
-
-/* Full-Bleed Sumi-Ink Contrast Band (Black-Gutter Manga Spread Pacing) */
 .ink-band {
   position: relative;
   z-index: 2;
@@ -388,7 +460,7 @@ label:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   5. SHARED HEADER & NAVIGATION
+   6. SHARED HEADER & NAVIGATION (With 96 Hanko Seal)
    -------------------------------------------------------------------------- */
 #site-header {
   position: sticky;
@@ -404,7 +476,7 @@ label:focus-visible {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 0 var(--gutter);
-  min-height: 68px;
+  min-height: 70px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -419,21 +491,22 @@ label:focus-visible {
 }
 
 .brand-stamp {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: stampPress 420ms var(--ease-snap) both;
+  transition: transform 180ms var(--ease-snap);
 }
 
 .brand-mark-link:hover .brand-stamp {
-  transform: rotate(-8deg) scale(1.08);
+  transform: rotate(-7deg) scale(1.08);
 }
 
 .brand-wordmark {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.65rem;
-  letter-spacing: 0.04em;
+  font-size: 1.22rem;
+  letter-spacing: 0.02em;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -459,26 +532,26 @@ label:focus-visible {
 .nav-link {
   position: relative;
   display: inline-block;
-  padding: 10px 16px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  padding: 10px 14px;
+  font-family: var(--font-pixel);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: color 120ms ease;
+  transition: color 140ms ease;
 }
 
 .nav-link::after {
   content: "";
   position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 5px;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
   height: 3px;
   background-color: var(--crimson);
   transform: scaleX(0) skewX(-22deg);
   transform-origin: left center;
-  transition: transform 160ms ease;
+  transition: transform 190ms var(--ease-snap);
 }
 
 .nav-link:hover {
@@ -490,18 +563,22 @@ label:focus-visible {
   transform: scaleX(1) skewX(-22deg);
 }
 
+.nav-link.is-active {
+  font-weight: 700;
+}
+
 .nav-toggle-btn {
   display: none;
   padding: 8px 14px;
   border: 2px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-family: var(--font-pixel);
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
   user-select: none;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .nav-toggle-btn:hover {
@@ -510,27 +587,26 @@ label:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   6. SHARED BUTTONS & LINKS (WITH CRIMSON INK-WIPE MICRO-INTERACTION)
+   7. SHARED KINETIC INK-WIPE BUTTONS & LINKS
    -------------------------------------------------------------------------- */
 .slash-cta {
   position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 14px;
   padding: 15px 30px;
   background-color: var(--ink);
   color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   border: 0;
   cursor: pointer;
-  overflow: hidden;
-  isolation: isolate;
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 180ms var(--ease-snap), padding-right 180ms var(--ease-snap);
 }
 
 .slash-cta::before {
@@ -538,47 +614,42 @@ label:focus-visible {
   position: absolute;
   inset: 0;
   background-color: var(--crimson);
-  transform: scaleX(0);
-  transform-origin: left center;
-  z-index: -1;
-  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(-108%) skewX(-18deg);
+  transition: transform 240ms var(--ease-snap);
+  z-index: 0;
 }
 
-.slash-cta .cta-label,
-.slash-cta .cta-arrow {
+.slash-cta > span,
+.slash-cta {
+  isolation: isolate;
+}
+
+.slash-cta-label {
   position: relative;
   z-index: 1;
 }
 
-.slash-cta .cta-arrow {
-  display: inline-block;
-  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 .slash-cta:hover {
-  transform: translateX(3px);
+  padding-right: 38px;
+  transform: translateX(4px);
 }
 
 .slash-cta:hover::before {
-  transform: scaleX(1);
-}
-
-.slash-cta:hover .cta-arrow {
-  transform: translateX(6px);
+  transform: translateX(0) skewX(0deg);
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-pixel);
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   border-bottom: 2px solid currentColor;
   padding-bottom: 3px;
-  transition: color 120ms ease, border-color 120ms ease, gap 140ms ease;
+  transition: color 140ms ease, border-color 140ms ease, gap 180ms var(--ease-snap);
 }
 
 .text-link:hover {
@@ -588,7 +659,7 @@ label:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   7. HOME PAGE (index.html) — TOBIRA-E SPLASH + SUMI-INK CHAPTER SPREAD
+   8. HOME PAGE (index.html) — TOBIRA-E SPLASH + SUMI-INK CHAPTER SPREAD
    -------------------------------------------------------------------------- */
 main {
   position: relative;
@@ -599,24 +670,25 @@ main {
   position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(14px, 2.5vw, 32px) var(--gutter) clamp(44px, 5.5vw, 76px);
+  padding: clamp(14px, 2.5vw, 32px) var(--gutter) clamp(38px, 5vw, 72px);
   overflow: hidden;
 }
 
+/* Monumental Dela Gothic One Hero Wordmark */
 .splash-wordmark-wrap {
   position: relative;
   z-index: 3;
-  margin-left: -0.04em;
-  margin-bottom: clamp(-36px, -4.5vw, -76px);
+  margin-left: -0.02em;
+  margin-bottom: clamp(-14px, -2vw, -28px);
   pointer-events: none;
 }
 
 .splash-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(4.8rem, 18.2vw, 16.5rem);
-  line-height: 0.82;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.35rem, 10.2vw, 9.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   color: var(--ink);
   white-space: nowrap;
@@ -634,50 +706,44 @@ main {
   align-items: end;
 }
 
-/* Anchored Artwork Wrapper + Two-Color Offset Crimson Print Plate */
-.splash-panel-wrap {
+/* Clipped Diagonal Artwork Panel + Grounded Crimson Registration Obi */
+.splash-panel {
   grid-column: 4 / -1;
   grid-row: 1;
   position: relative;
-  margin-right: 12px;
-  margin-bottom: 12px;
-}
-
-.splash-panel-plate {
-  position: absolute;
-  inset: 0;
-  background-color: var(--crimson);
-  clip-path: polygon(8% 0, 100% 0, 100% 94%, 93% 100%, 0 100%, 0 12%);
-  transform: translate(12px, 12px);
-  z-index: 0;
-  pointer-events: none;
-  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
-  animation: plateSnap 620ms cubic-bezier(0.16, 1, 0.3, 1) 200ms backwards;
-}
-
-.splash-panel {
-  position: relative;
-  z-index: 1;
   background-color: var(--ink);
   padding: 5px;
-  clip-path: polygon(8% 0, 100% 0, 100% 94%, 93% 100%, 0 100%, 0 12%);
-  animation: panelWipe 700ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+  clip-path: polygon(6% 0, 100% 0, 100% 94%, 94% 100%, 0 100%, 0 10%);
+  animation: panelSnapIn 620ms var(--ease-snap) 90ms both;
 }
 
 .splash-panel img {
   width: 100%;
   aspect-ratio: 22 / 15;
   object-fit: cover;
-  clip-path: polygon(8% 0, 100% 0, 100% 94%, 93% 100%, 0 100%, 0 12%);
-  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  clip-path: polygon(6% 0, 100% 0, 100% 94%, 94% 100%, 0 100%, 0 10%);
+  transition: transform 340ms var(--ease-snap);
 }
 
-.splash-panel-wrap:hover .splash-panel img {
+.splash-panel:hover img {
   transform: scale(1.03);
 }
 
-.splash-panel-wrap:hover .splash-panel-plate {
-  transform: translate(16px, 16px);
+/* Clean Structural Crimson Obi Anchored to Panel Corner (Replaces floating red stripe) */
+.splash-panel-obi {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 5;
+  padding: 7px 14px;
+  background-color: var(--crimson);
+  color: var(--paper);
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid var(--ink);
 }
 
 .splash-lead {
@@ -690,17 +756,28 @@ main {
   background-size: 160px 160px;
   border-top: 4px solid var(--ink);
   border-right: 4px solid var(--ink);
-  padding: clamp(22px, 2.8vw, 34px) clamp(22px, 3vw, 38px) 12px 0;
+  padding: clamp(22px, 2.8vw, 34px) clamp(22px, 3vw, 38px) 14px 0;
   margin-bottom: -4px;
-  animation: fadeLift 560ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+  animation: inkFadeSlide 520ms var(--ease-snap) 190ms both;
+}
+
+/* Sharp Crimson Corner Rule Anchored to Lead Block */
+.splash-lead::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 68px;
+  height: 4px;
+  background-color: var(--crimson);
 }
 
 .splash-subtitle {
-  font-family: var(--font-serif);
+  font-family: var(--font-pixel-jp);
   font-weight: 400;
-  font-style: italic;
-  font-size: clamp(1.75rem, 3vw, 2.6rem);
-  line-height: 1.04;
+  font-size: clamp(1.3rem, 2.15vw, 1.85rem);
+  line-height: 1.18;
+  letter-spacing: 0.01em;
   margin-bottom: 14px;
 }
 
@@ -713,19 +790,20 @@ main {
 
 .vertical-margin-stamp {
   position: absolute;
-  top: clamp(110px, 16vw, 210px);
+  top: clamp(110px, 15vw, 195px);
   right: max(6px, calc(var(--gutter) * 0.35));
   z-index: 4;
   writing-mode: vertical-rl;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink);
   background-color: var(--paper);
-  padding: 10px 4px;
+  padding: 10px 5px;
   border: 2px solid var(--ink);
+  animation: inkFadeSlide 480ms var(--ease-snap) 260ms both;
 }
 
 /* Home Lower Full-Bleed Sumi-Ink Chapter Spread */
@@ -744,10 +822,10 @@ main {
 .chapter-strip-head h2 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-size: clamp(1.85rem, 4vw, 3.35rem);
   text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 0.92;
+  letter-spacing: -0.02em;
+  line-height: 1;
   color: var(--paper);
 }
 
@@ -764,6 +842,8 @@ main {
 }
 
 .chapter-cut-primary {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -774,21 +854,39 @@ main {
   background-size: 160px 160px;
   color: var(--ink);
   clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
-  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  transition: color 200ms ease, transform 220ms var(--ease-snap);
+}
+
+.chapter-cut-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--crimson);
+  transform: translateX(-105%) skewX(-12deg);
+  transition: transform 280ms var(--ease-snap);
+  z-index: 0;
+}
+
+.chapter-cut-primary > * {
+  position: relative;
+  z-index: 1;
 }
 
 .chapter-cut-primary:hover {
-  background-image: none;
-  background-color: var(--crimson);
   color: var(--paper);
-  transform: translateY(-4px);
+  transform: translateY(-5px);
+}
+
+.chapter-cut-primary:hover::before {
+  transform: translateX(0) skewX(0deg);
 }
 
 .chapter-cut-primary h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.6rem, 4.8vw, 4.4rem);
-  line-height: 0.9;
+  font-size: clamp(1.9rem, 3.4vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
@@ -804,6 +902,8 @@ main {
 }
 
 .chapter-cut-secondary {
+  position: relative;
+  overflow: hidden;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -812,13 +912,32 @@ main {
   border: 2px solid rgba(242, 239, 233, 0.35);
   background-color: rgba(242, 239, 233, 0.04);
   color: var(--paper);
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  transition: color 180ms ease, border-color 180ms ease, transform 200ms var(--ease-snap);
+}
+
+.chapter-cut-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--paper);
+  transform: translateY(104%);
+  transition: transform 240ms var(--ease-snap);
+  z-index: 0;
+}
+
+.chapter-cut-secondary > * {
+  position: relative;
+  z-index: 1;
 }
 
 .chapter-cut-secondary:hover {
-  background-color: var(--paper);
   border-color: var(--paper);
   color: var(--ink);
+  transform: translateY(-4px);
+}
+
+.chapter-cut-secondary:hover::before {
+  transform: translateY(0);
 }
 
 .chapter-cut-secondary.accent-crimson {
@@ -827,39 +946,32 @@ main {
   color: var(--paper);
 }
 
-.chapter-cut-secondary.accent-crimson:hover {
-  background-color: var(--paper);
-  border-color: var(--paper);
-  color: var(--ink);
-}
-
 .chapter-cut-secondary h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-pixel-jp);
   font-weight: 400;
-  font-style: italic;
-  font-size: clamp(2rem, 3vw, 2.65rem);
-  line-height: 1;
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  line-height: 1.15;
   margin-bottom: 10px;
 }
 
 .chapter-cue {
   display: inline-block;
   margin-top: 18px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 180ms var(--ease-snap);
 }
 
 .chapter-cut-primary:hover .chapter-cue,
 .chapter-cut-secondary:hover .chapter-cue {
-  transform: translateX(8px);
+  transform: translateX(6px);
 }
 
 /* --------------------------------------------------------------------------
-   8. SUBPAGE BLEEDING CHAPTER HEADERS (WITH SCREENTONE & GHOSTED NUMERAL)
+   9. SUBPAGE CHAPTER HEADERS (Dela Gothic One + DotGothic16 Lead)
    -------------------------------------------------------------------------- */
 .chapter-banner {
   position: relative;
@@ -881,14 +993,24 @@ main {
   padding-bottom: 22px;
 }
 
+.chapter-banner-inner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 96px;
+  height: 4px;
+  background-color: var(--crimson);
+}
+
 .chapter-banner h1 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(4.2rem, 12.8vw, 11rem);
-  line-height: 0.82;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.6rem, 8.6vw, 7.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
-  margin-left: -0.04em;
+  margin-left: -0.02em;
 }
 
 .chapter-banner h1 .red-dot {
@@ -896,18 +1018,17 @@ main {
 }
 
 .chapter-lead-note {
-  max-width: 38ch;
-  font-family: var(--font-serif);
+  max-width: 40ch;
+  font-family: var(--font-pixel-jp);
   font-weight: 400;
-  font-style: italic;
-  font-size: clamp(1.38rem, 2.2vw, 1.85rem);
-  line-height: 1.2;
-  padding-bottom: 6px;
-  animation: fadeLift 540ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+  font-size: clamp(1.06rem, 1.55vw, 1.32rem);
+  line-height: 1.38;
+  padding-bottom: 4px;
+  animation: inkFadeSlide 480ms var(--ease-snap) 140ms both;
 }
 
 /* --------------------------------------------------------------------------
-   9. ABOUT PAGE (about.html) — AFTERWORD + SUMI-INK CRAFT SPREAD
+   10. ABOUT PAGE (about.html) — AFTERWORD + SUMI-INK CRAFT SPREAD
    -------------------------------------------------------------------------- */
 .afterword-spread {
   position: relative;
@@ -929,6 +1050,7 @@ main {
   grid-column: 1 / 6;
   position: relative;
   padding: 20px 24px 26px 0;
+  animation: inkFadeSlide 560ms var(--ease-snap) 100ms both;
 }
 
 .portrait-stage::before {
@@ -956,6 +1078,11 @@ main {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
+  transition: transform 340ms var(--ease-snap);
+}
+
+.portrait-stage:hover .portrait-cut img {
+  transform: scale(1.03);
 }
 
 .portrait-obi {
@@ -966,10 +1093,10 @@ main {
   padding: 12px 18px;
   background-color: var(--crimson);
   color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   display: flex;
   justify-content: space-between;
@@ -979,14 +1106,14 @@ main {
 .afterword-prose {
   grid-column: 7 / -1;
   padding-top: 8px;
+  animation: inkFadeSlide 560ms var(--ease-snap) 180ms both;
 }
 
 .afterword-prose h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-pixel-jp);
   font-weight: 400;
-  font-style: italic;
-  font-size: clamp(2.3rem, 4.2vw, 3.6rem);
-  line-height: 1.02;
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  line-height: 1.15;
   margin-bottom: 24px;
 }
 
@@ -1000,13 +1127,12 @@ main {
   float: left;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 4.3rem;
-  line-height: 0.78;
-  padding: 6px 12px 0 0;
+  font-size: 3.4rem;
+  line-height: 0.86;
+  padding: 6px 14px 0 0;
   color: var(--crimson);
 }
 
-/* Sumi-Ink Lower Band on About: Lists & Studio Notes */
 .index-columns {
   position: relative;
   z-index: 2;
@@ -1019,9 +1145,9 @@ main {
 .index-col h2 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
   margin-bottom: 22px;
   color: var(--paper);
 }
@@ -1040,17 +1166,22 @@ main {
   border-bottom: 1px solid rgba(242, 239, 233, 0.2);
   font-size: 1.05rem;
   color: rgba(242, 239, 233, 0.92);
+  transition: padding-left 160ms var(--ease-snap), border-color 160ms ease;
+}
+
+.manga-ul li:hover,
+.manga-ol li:hover {
+  border-bottom-color: var(--crimson);
 }
 
 .manga-ul li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 21px;
-  width: 11px;
-  height: 11px;
+  top: 22px;
+  width: 10px;
+  height: 10px;
   background-color: var(--crimson);
-  transform: skewX(-16deg);
 }
 
 .manga-ol {
@@ -1059,17 +1190,17 @@ main {
 
 .manga-ol li {
   counter-increment: stage;
-  padding-left: 46px;
+  padding-left: 48px;
 }
 
 .manga-ol li::before {
   content: "0" counter(stage);
   position: absolute;
   left: 0;
-  top: 13px;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.35rem;
+  top: 15px;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 0.9rem;
   line-height: 1.1;
   color: var(--crimson);
 }
@@ -1082,10 +1213,9 @@ main {
 }
 
 .notes-band h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-pixel-jp);
   font-weight: 400;
-  font-style: italic;
-  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
   margin-bottom: 20px;
   color: var(--paper);
 }
@@ -1104,14 +1234,14 @@ main {
   align-items: center;
   justify-content: space-between;
   padding: 18px 8px;
-  font-family: var(--font-impact);
-  font-weight: 400;
-  font-size: 1rem;
-  letter-spacing: 0.04em;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
   color: var(--paper);
-  transition: color 120ms ease, padding-left 140ms ease;
+  transition: color 140ms ease, padding-left 180ms var(--ease-snap);
 }
 
 .note-item summary::-webkit-details-marker {
@@ -1120,14 +1250,14 @@ main {
 
 .note-item summary::after {
   content: "+";
-  font-family: var(--font-mono);
+  font-family: var(--font-pixel);
   font-weight: 700;
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   color: var(--crimson);
 }
 
 .note-item[open] summary::after {
-  content: "\2212";
+  content: "-";
 }
 
 .note-item summary:hover {
@@ -1138,15 +1268,15 @@ main {
 .note-body {
   padding: 0 8px 22px;
   max-width: 64ch;
-  color: rgba(242, 239, 233, 0.8);
+  color: rgba(242, 239, 233, 0.82);
 }
 
 .note-item[open] .note-body {
-  animation: noteReveal 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: noteOpen 240ms var(--ease-snap) both;
 }
 
 /* --------------------------------------------------------------------------
-   10. WORKS / SERVICES PAGE (services.html) — 100% PIXEL ART PANELS + SPEC TABLE
+   11. WORKS / SERVICES PAGE (services.html) — PIXEL ART PANELS + SPEC TABLE
    -------------------------------------------------------------------------- */
 .works-wrap {
   position: relative;
@@ -1174,14 +1304,14 @@ main {
 
 .filter-label {
   padding: 6px 2px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-pixel);
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
-  opacity: 0.52;
-  transition: opacity 120ms ease, color 120ms ease;
+  opacity: 0.5;
+  transition: opacity 140ms ease, color 140ms ease;
 }
 
 .filter-label:hover {
@@ -1221,16 +1351,16 @@ main {
   color: var(--paper);
   border: 3px solid var(--ink);
   overflow: hidden;
-  transition: transform 180ms ease, border-color 180ms ease;
+  transition: transform 220ms var(--ease-snap), border-color 180ms ease;
 }
 
 .project-panel:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   border-color: var(--crimson);
 }
 
 .project-panel:hover .panel-img img {
-  transform: scale(1.04);
+  transform: scale(1.045);
 }
 
 .project-panel:hover .panel-tag {
@@ -1269,7 +1399,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 280ms ease;
+  transition: transform 340ms var(--ease-snap);
 }
 
 .panel-wide .panel-img {
@@ -1293,15 +1423,15 @@ main {
   position: absolute;
   top: 14px;
   left: 14px;
-  padding: 4px 10px;
+  padding: 5px 10px;
   background-color: var(--ink);
   color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background-color 150ms ease;
+  transition: background-color 160ms ease;
 }
 
 .panel-copy {
@@ -1309,12 +1439,10 @@ main {
 }
 
 .panel-copy h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-pixel-jp);
   font-weight: 400;
-  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-size: clamp(1.38rem, 2.1vw, 1.82rem);
+  line-height: 1.15;
   margin-bottom: 10px;
 }
 
@@ -1339,9 +1467,10 @@ main {
 .spec-head h2 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.3rem, 4.6vw, 3.8rem);
+  font-size: clamp(1.8rem, 3.8vw, 3.1rem);
   text-transform: uppercase;
-  line-height: 0.94;
+  letter-spacing: -0.02em;
+  line-height: 1;
   color: var(--paper);
 }
 
@@ -1369,9 +1498,9 @@ main {
   caption-side: bottom;
   padding-top: 14px;
   text-align: left;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-pixel);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: rgba(242, 239, 233, 0.62);
 }
@@ -1380,10 +1509,10 @@ main {
   padding: 16px 18px;
   background-color: var(--crimson);
   color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -1396,14 +1525,13 @@ main {
 }
 
 #spec-table tbody th {
-  font-family: var(--font-serif);
+  font-family: var(--font-pixel-jp);
   font-weight: 400;
-  font-style: italic;
-  font-size: 1.5rem;
+  font-size: 1.24rem;
 }
 
 #spec-table tbody tr {
-  transition: background-color 110ms ease, color 110ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 #spec-table tbody tr:hover {
@@ -1416,7 +1544,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   11. GALLERY PAGE (gallery.html) — SUMI-INK DOUBLE-PAGE MANGA SPREAD
+   12. GALLERY PAGE (gallery.html) — SUMI-INK DOUBLE-PAGE MANGA SPREAD
    -------------------------------------------------------------------------- */
 #manga-spread {
   position: relative;
@@ -1435,12 +1563,12 @@ main {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 180ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 160ms ease, transform 220ms var(--ease-snap);
 }
 
 .manga-panel:hover {
   border-color: var(--crimson);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
 }
 
 .mp-1 {
@@ -1505,7 +1633,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 280ms ease;
+  transition: transform 340ms var(--ease-snap);
 }
 
 .manga-panel:hover .panel-trigger img {
@@ -1525,27 +1653,27 @@ main {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, padding-bottom 180ms var(--ease-snap);
 }
 
 .manga-panel:hover figcaption {
   background-color: var(--crimson);
   border-top-color: var(--crimson);
+  padding-bottom: 16px;
 }
 
 .fig-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-pixel-jp);
   font-weight: 400;
-  font-style: italic;
-  font-size: 1.3rem;
-  line-height: 1.1;
+  font-size: 1.12rem;
+  line-height: 1.15;
 }
 
 .fig-num {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   flex-shrink: 0;
 }
@@ -1565,7 +1693,10 @@ main {
 .plate-modal:target {
   display: grid;
   place-items: center;
-  animation: modalBackdropIn 220ms ease-out both;
+}
+
+.plate-modal:target .modal-frame {
+  animation: modalSnap 240ms var(--ease-snap) both;
 }
 
 .modal-frame {
@@ -1574,10 +1705,6 @@ main {
   display: flex;
   flex-direction: column;
   gap: 18px;
-}
-
-.plate-modal:target .modal-frame {
-  animation: modalFrameRise 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .modal-bar {
@@ -1590,21 +1717,20 @@ main {
 }
 
 .modal-bar h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-pixel-jp);
   font-weight: 400;
-  font-style: italic;
-  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
 }
 
 .modal-close {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 6px 14px;
   border: 2px solid var(--paper);
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .modal-close:hover {
@@ -1646,12 +1772,12 @@ main {
 .modal-nav a {
   padding: 8px 16px;
   border: 1.5px solid rgba(242, 239, 233, 0.45);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .modal-nav a:hover {
@@ -1660,7 +1786,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   12. CONTACT PAGE (contact.html) — VERTICAL SPINE, CRIMSON OBI & PRINT FORM
+   13. CONTACT PAGE (contact.html) — VERTICAL SPINE, CRIMSON OBI & PRINT FORM
    -------------------------------------------------------------------------- */
 .contact-spread {
   position: relative;
@@ -1681,14 +1807,14 @@ main {
   transform: rotate(180deg);
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(4.8rem, 11vw, 9.8rem);
-  line-height: 0.78;
-  letter-spacing: -0.01em;
+  font-size: clamp(3.2rem, 7.6vw, 6.8rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--ink);
   user-select: none;
   padding-top: 6px;
-  animation: spineSlide 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: inkFadeSlide 520ms var(--ease-snap) both;
 }
 
 .contact-spine .crimson-mark {
@@ -1709,14 +1835,14 @@ main {
   color: var(--paper);
   padding: clamp(26px, 3.5vw, 40px);
   clip-path: polygon(0 0, 100% 0, 98.5% 100%, 0 100%);
+  animation: inkFadeSlide 540ms var(--ease-snap) 100ms both;
 }
 
 #contact-obi h2 {
-  font-family: var(--font-serif);
+  font-family: var(--font-pixel-jp);
   font-weight: 400;
-  font-style: italic;
-  font-size: clamp(2rem, 3.3vw, 2.85rem);
-  line-height: 1;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1.1;
   margin-bottom: 24px;
 }
 
@@ -1736,10 +1862,10 @@ main {
 
 .obi-key {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0.84;
   margin-bottom: 6px;
@@ -1757,13 +1883,18 @@ main {
   text-underline-offset: 4px;
 }
 
+.inquiry-section {
+  animation: inkFadeSlide 560ms var(--ease-snap) 180ms both;
+}
+
 .inquiry-section h2 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  font-size: clamp(1.65rem, 3.2vw, 2.6rem);
   text-transform: uppercase;
-  line-height: 0.94;
-  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 12px;
 }
 
 .inquiry-lead {
@@ -1779,13 +1910,14 @@ main {
   background-color: var(--ink);
   color: var(--paper);
   border-left: 6px solid var(--crimson);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.6;
+  font-family: var(--font-pixel-jp);
+  font-size: 0.96rem;
+  line-height: 1.5;
 }
 
 #sent:target {
   display: block;
+  animation: noteOpen 260ms var(--ease-snap) both;
 }
 
 #contact-form {
@@ -1805,10 +1937,10 @@ main {
 }
 
 .form-field label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -1825,7 +1957,7 @@ main {
   font-family: var(--font-body);
   font-size: 1.05rem;
   font-weight: 500;
-  transition: border-color 140ms ease;
+  transition: border-color 160ms ease, padding-left 160ms var(--ease-snap);
 }
 
 #contact-form select {
@@ -1865,7 +1997,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   13. SHARED SITE FOOTER
+   14. SHARED SITE FOOTER
    -------------------------------------------------------------------------- */
 #site-footer {
   position: relative;
@@ -1889,22 +2021,22 @@ main {
 .footer-mark {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .footer-brand {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 2rem;
-  letter-spacing: 0.04em;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
   line-height: 1;
   text-transform: uppercase;
 }
 
 .footer-sub {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.72;
 }
@@ -1923,12 +2055,12 @@ main {
 }
 
 .footer-nav a {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: color 120ms ease;
+  transition: color 140ms ease;
 }
 
 .footer-nav a:hover {
@@ -1936,27 +2068,45 @@ main {
 }
 
 .footer-top-link {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 8px 14px;
   border: 1.5px solid rgba(242, 239, 233, 0.4);
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 180ms var(--ease-snap);
 }
 
 .footer-top-link:hover {
   background-color: var(--crimson);
   border-color: var(--crimson);
+  transform: translateY(-2px);
 }
 
 /* --------------------------------------------------------------------------
-   14. RESPONSIVE MEDIA QUERIES (TABLET & PHONE)
+   15. PROGRESSIVE SCROLL-DRIVEN REVEALS (Pure CSS, Safe Fallback)
+   -------------------------------------------------------------------------- */
+@supports (animation-timeline: view()) {
+  .chapter-cut-primary,
+  .chapter-cut-secondary,
+  .project-panel,
+  .manga-panel,
+  .index-col,
+  .notes-band,
+  .table-wrap {
+    animation: scrollCutIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 24%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. RESPONSIVE MEDIA QUERIES (TABLET & PHONE)
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
   .splash-wordmark-wrap {
-    margin-bottom: -18px;
+    margin-bottom: -6px;
   }
 
   .splash-canvas {
@@ -1964,25 +2114,9 @@ main {
     flex-direction: column;
   }
 
-  .splash-panel-wrap {
-    width: calc(100% - 8px);
-    order: 1;
-    margin-right: 8px;
-    margin-bottom: 10px;
-  }
-
-  .splash-panel-plate {
-    clip-path: polygon(0 0, 100% 0, 100% 93%, 92% 100%, 0 100%);
-    transform: translate(8px, 8px);
-    animation-name: plateSnapMobile;
-  }
-
-  .splash-panel-wrap:hover .splash-panel-plate {
-    transform: translate(10px, 10px);
-  }
-
   .splash-panel {
     width: 100%;
+    order: 1;
     clip-path: polygon(0 0, 100% 0, 100% 93%, 92% 100%, 0 100%);
   }
 
@@ -2051,9 +2185,8 @@ main {
   .contact-spine {
     writing-mode: horizontal-tb;
     transform: none;
-    font-size: clamp(3.8rem, 13vw, 6.2rem);
-    line-height: 0.85;
-    animation-name: spineSlideMobile;
+    font-size: clamp(2.8rem, 11vw, 5.2rem);
+    line-height: 0.92;
   }
 
   .obi-details {
@@ -2082,6 +2215,7 @@ main {
 
   #nav-toggle:checked ~ #primary-nav {
     display: block;
+    animation: noteOpen 200ms var(--ease-snap) both;
   }
 
   .nav-list {
@@ -2139,6 +2273,13 @@ main {
   .panel-trigger {
     min-height: 220px;
   }
+
+  .splash-panel-obi {
+    right: 12px;
+    bottom: 12px;
+    font-size: 0.6rem;
+    padding: 5px 10px;
+  }
 }
 
 @media (max-width: 520px) {
@@ -2151,154 +2292,7 @@ main {
   }
 
   .tonbo-row {
-    font-size: 0.58rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   15. PURE-CSS MOTION CHOREOGRAPHY & SCROLL-DRIVEN REVEALS
-   -------------------------------------------------------------------------- */
-@keyframes titleRise {
-  from {
-    opacity: 0;
-    transform: translateY(102%);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes panelWipe {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes plateSnap {
-  from {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate(12px, 12px);
-  }
-}
-
-@keyframes fadeLift {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes spineSlide {
-  from {
-    opacity: 0;
-    transform: rotate(180deg) translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(180deg) translateY(0);
-  }
-}
-
-@keyframes ghostBreathe {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes modalBackdropIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes modalFrameRise {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes noteReveal {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes plateSnapMobile {
-  from {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate(8px, 8px);
-  }
-}
-
-@keyframes spineSlideMobile {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes scrollLift {
-  from {
-    opacity: 0.14;
-    translate: 0 24px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-/* Progressive scroll-driven panel entrances (modern browsers, zero JS) */
-@supports (animation-timeline: view()) {
-  .chapter-cut-primary,
-  .chapter-cut-secondary,
-  .project-panel,
-  .manga-panel,
-  .portrait-stage,
-  .index-col,
-  #contact-obi {
-    animation: scrollLift linear both;
-    animation-timeline: view();
-    animation-range: entry 4% cover 24%;
+    font-size: 0.56rem;
   }
 }
 
@@ -2315,7 +2309,7 @@ main {
   }
 }
 
-/* Smooth cross-page navigation transitions (placed at bottom so older parsers ignore safely) */
+/* Smooth cross-page navigation transitions */
 @view-transition {
   navigation: auto;
 }
