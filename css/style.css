@@ -283,6 +283,17 @@ label:focus-visible {
   color: rgba(10, 10, 12, 0.048);
   pointer-events: none;
   user-select: none;
+  animation: ghostBreathe 16s ease-in-out infinite;
+}
+
+/* Masked Display Title Entrance */
+.title-mask {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.title-mask h1 {
+  animation: titleRise 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Manga Manuscript Tonbo Registration Bar */
@@ -411,11 +422,11 @@ label:focus-visible {
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-  transition: transform 140ms ease;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .brand-mark-link:hover .brand-stamp {
-  transform: rotate(-6deg) scale(1.06);
+  transform: rotate(-8deg) scale(1.08);
 }
 
 .brand-wordmark {
@@ -499,9 +510,10 @@ label:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   6. SHARED BUTTONS & LINKS
+   6. SHARED BUTTONS & LINKS (WITH CRIMSON INK-WIPE MICRO-INTERACTION)
    -------------------------------------------------------------------------- */
 .slash-cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -516,14 +528,43 @@ label:focus-visible {
   clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   border: 0;
   cursor: pointer;
-  transition: background-color 140ms ease, transform 140ms ease, padding-right 140ms ease;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slash-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: -1;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slash-cta .cta-label,
+.slash-cta .cta-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.slash-cta .cta-arrow {
+  display: inline-block;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .slash-cta:hover {
-  background-color: var(--crimson);
-  color: var(--paper);
-  padding-right: 38px;
-  transform: translateX(4px);
+  transform: translateX(3px);
+}
+
+.slash-cta:hover::before {
+  transform: scaleX(1);
+}
+
+.slash-cta:hover .cta-arrow {
+  transform: translateX(6px);
 }
 
 .text-link {
@@ -558,20 +599,8 @@ main {
   position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(14px, 2.5vw, 32px) var(--gutter) clamp(38px, 5vw, 72px);
+  padding: clamp(14px, 2.5vw, 32px) var(--gutter) clamp(44px, 5.5vw, 76px);
   overflow: hidden;
-}
-
-.crimson-slash-bg {
-  position: absolute;
-  top: -12%;
-  right: 19%;
-  width: clamp(92px, 12.5vw, 184px);
-  height: 132%;
-  background-color: var(--crimson);
-  transform: skewX(-16deg);
-  z-index: 0;
-  pointer-events: none;
 }
 
 .splash-wordmark-wrap {
@@ -605,13 +634,34 @@ main {
   align-items: end;
 }
 
-.splash-panel {
+/* Anchored Artwork Wrapper + Two-Color Offset Crimson Print Plate */
+.splash-panel-wrap {
   grid-column: 4 / -1;
   grid-row: 1;
   position: relative;
+  margin-right: 12px;
+  margin-bottom: 12px;
+}
+
+.splash-panel-plate {
+  position: absolute;
+  inset: 0;
+  background-color: var(--crimson);
+  clip-path: polygon(8% 0, 100% 0, 100% 94%, 93% 100%, 0 100%, 0 12%);
+  transform: translate(12px, 12px);
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: plateSnap 620ms cubic-bezier(0.16, 1, 0.3, 1) 200ms backwards;
+}
+
+.splash-panel {
+  position: relative;
+  z-index: 1;
   background-color: var(--ink);
   padding: 5px;
   clip-path: polygon(8% 0, 100% 0, 100% 94%, 93% 100%, 0 100%, 0 12%);
+  animation: panelWipe 700ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
 }
 
 .splash-panel img {
@@ -619,11 +669,15 @@ main {
   aspect-ratio: 22 / 15;
   object-fit: cover;
   clip-path: polygon(8% 0, 100% 0, 100% 94%, 93% 100%, 0 100%, 0 12%);
-  transition: transform 280ms ease;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.splash-panel:hover img {
-  transform: scale(1.025);
+.splash-panel-wrap:hover .splash-panel img {
+  transform: scale(1.03);
+}
+
+.splash-panel-wrap:hover .splash-panel-plate {
+  transform: translate(16px, 16px);
 }
 
 .splash-lead {
@@ -638,6 +692,7 @@ main {
   border-right: 4px solid var(--ink);
   padding: clamp(22px, 2.8vw, 34px) clamp(22px, 3vw, 38px) 12px 0;
   margin-bottom: -4px;
+  animation: fadeLift 560ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
 }
 
 .splash-subtitle {
@@ -795,6 +850,12 @@ main {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chapter-cut-primary:hover .chapter-cue,
+.chapter-cut-secondary:hover .chapter-cue {
+  transform: translateX(8px);
 }
 
 /* --------------------------------------------------------------------------
@@ -842,6 +903,7 @@ main {
   font-size: clamp(1.38rem, 2.2vw, 1.85rem);
   line-height: 1.2;
   padding-bottom: 6px;
+  animation: fadeLift 540ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
 }
 
 /* --------------------------------------------------------------------------
@@ -1077,6 +1139,10 @@ main {
   padding: 0 8px 22px;
   max-width: 64ch;
   color: rgba(242, 239, 233, 0.8);
+}
+
+.note-item[open] .note-body {
+  animation: noteReveal 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* --------------------------------------------------------------------------
@@ -1369,11 +1435,12 @@ main {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 140ms ease, transform 160ms ease;
+  transition: border-color 180ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .manga-panel:hover {
   border-color: var(--crimson);
+  transform: translateY(-4px);
 }
 
 .mp-1 {
@@ -1498,6 +1565,7 @@ main {
 .plate-modal:target {
   display: grid;
   place-items: center;
+  animation: modalBackdropIn 220ms ease-out both;
 }
 
 .modal-frame {
@@ -1506,6 +1574,10 @@ main {
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+.plate-modal:target .modal-frame {
+  animation: modalFrameRise 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .modal-bar {
@@ -1616,6 +1688,7 @@ main {
   color: var(--ink);
   user-select: none;
   padding-top: 6px;
+  animation: spineSlide 640ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .contact-spine .crimson-mark {
@@ -1891,9 +1964,25 @@ main {
     flex-direction: column;
   }
 
+  .splash-panel-wrap {
+    width: calc(100% - 8px);
+    order: 1;
+    margin-right: 8px;
+    margin-bottom: 10px;
+  }
+
+  .splash-panel-plate {
+    clip-path: polygon(0 0, 100% 0, 100% 93%, 92% 100%, 0 100%);
+    transform: translate(8px, 8px);
+    animation-name: plateSnapMobile;
+  }
+
+  .splash-panel-wrap:hover .splash-panel-plate {
+    transform: translate(10px, 10px);
+  }
+
   .splash-panel {
     width: 100%;
-    order: 1;
     clip-path: polygon(0 0, 100% 0, 100% 93%, 92% 100%, 0 100%);
   }
 
@@ -1964,6 +2053,7 @@ main {
     transform: none;
     font-size: clamp(3.8rem, 13vw, 6.2rem);
     line-height: 0.85;
+    animation-name: spineSlideMobile;
   }
 
   .obi-details {
@@ -2062,6 +2152,153 @@ main {
 
   .tonbo-row {
     font-size: 0.58rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. PURE-CSS MOTION CHOREOGRAPHY & SCROLL-DRIVEN REVEALS
+   -------------------------------------------------------------------------- */
+@keyframes titleRise {
+  from {
+    opacity: 0;
+    transform: translateY(102%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelWipe {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes plateSnap {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate(12px, 12px);
+  }
+}
+
+@keyframes fadeLift {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spineSlide {
+  from {
+    opacity: 0;
+    transform: rotate(180deg) translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(180deg) translateY(0);
+  }
+}
+
+@keyframes ghostBreathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalFrameRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes noteReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes plateSnapMobile {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate(8px, 8px);
+  }
+}
+
+@keyframes spineSlideMobile {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollLift {
+  from {
+    opacity: 0.14;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Progressive scroll-driven panel entrances (modern browsers, zero JS) */
+@supports (animation-timeline: view()) {
+  .chapter-cut-primary,
+  .chapter-cut-secondary,
+  .project-panel,
+  .manga-panel,
+  .portrait-stage,
+  .index-col,
+  #contact-obi {
+    animation: scrollLift linear both;
+    animation-timeline: view();
+    animation-range: entry 4% cover 24%;
   }
 }
 
