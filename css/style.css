@@ -94,7 +94,6 @@
   --font-pixel: "Silkscreen", monospace;
   --font-body: "Barlow", system-ui, -apple-system, sans-serif;
 
-  --spine-w: 78px;
   --ruler-w: 28px;
   --gutter: clamp(20px, 3.2vw, 48px);
   --max-w: 1360px;
@@ -212,7 +211,7 @@ html {
 
 body {
   margin: 0;
-  padding: 0 var(--spine-w) 0 var(--ruler-w);
+  padding: 0 0 0 var(--ruler-w);
   position: relative;
   min-height: 100vh;
   background-color: var(--paper);
@@ -562,44 +561,42 @@ label:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   6. SHARED RIGHT-EDGE VERTICAL MANGA BOOK SPINE (<header> + <nav>)
+   6. SHARED TOP HORIZONTAL KOMA CHAPTER STRIP (<header> + <nav>)
+   Bakemonogatari Kanji + Chapter Number + Clear Horizontal English Cells
    -------------------------------------------------------------------------- */
 #site-header {
-  position: fixed;
+  position: sticky;
   top: 0;
-  right: 0;
-  bottom: 0;
-  width: var(--spine-w);
   z-index: 300;
+  width: 100%;
   background-color: var(--paper);
   background-image: url("../images/bg-paper-grain.png");
   background-size: 160px 160px;
-  border-left: 3px solid var(--ink);
-  display: flex;
+  border-bottom: 3px solid var(--ink);
 }
 
 .header-bar {
-  width: 100%;
-  height: 100%;
-  padding: 14px 0 16px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  min-height: 68px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 10px;
+  gap: 20px;
 }
 
 .brand-mark-link {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 2px 0;
+  gap: 12px;
+  padding: 10px 0;
+  flex-shrink: 0;
 }
 
 .brand-stamp {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
   animation: stampPress 420ms var(--ease-snap) both;
   transition: transform 180ms var(--ease-snap);
@@ -610,53 +607,103 @@ label:focus-visible {
 }
 
 .brand-wordmark {
-  writing-mode: vertical-rl;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 0.86rem;
-  letter-spacing: 0.08em;
+  font-size: 1.28rem;
+  letter-spacing: 0.02em;
   line-height: 1;
   text-transform: uppercase;
 }
 
+.brand-vol-tag {
+  padding: 3px 7px;
+  background-color: var(--ink);
+  color: var(--paper);
+  border-left: 3px solid var(--crimson);
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 #primary-nav {
-  width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1;
+  align-items: stretch;
 }
 
 .nav-list {
-  width: 100%;
   display: flex;
-  flex-direction: column;
   align-items: stretch;
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
 }
 
 .nav-list li {
   margin: 0;
-  border-bottom: 1.5px solid rgba(10, 10, 12, 0.3);
+  display: flex;
+  border-left: 2px solid var(--ink);
 }
 
 .nav-link {
   position: relative;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  width: 100%;
-  padding: 12px 6px;
-  writing-mode: vertical-rl;
-  font-family: var(--font-pixel);
-  font-size: 0.68rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  gap: 2px;
+  padding: 10px 18px;
+  min-width: 106px;
+  background-color: transparent;
+  color: var(--ink);
   transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background-color: var(--crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 190ms var(--ease-snap);
+}
+
+.nav-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+
+.nav-kanji {
+  font-family: var(--font-pixel-jp);
+  font-size: 0.86rem;
+  color: var(--crimson);
+  transition: color 140ms ease;
+}
+
+.nav-num {
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  opacity: 0.62;
+  transition: opacity 140ms ease;
+}
+
+.nav-label {
+  font-family: var(--font-pixel);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -664,33 +711,56 @@ label:focus-visible {
   color: var(--paper);
 }
 
-.nav-link.is-active {
-  width: calc(100% + 12px);
-  margin-left: -12px;
-  padding-right: 12px;
-  background-color: var(--crimson);
-  color: var(--paper);
-  font-weight: 700;
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  border-left: 3px solid var(--ink);
+.nav-link:hover::after {
+  transform: scaleX(1);
 }
 
-.spine-vol {
-  writing-mode: vertical-rl;
-  font-family: var(--font-pixel);
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.nav-link:hover .nav-kanji {
   color: var(--crimson);
-  user-select: none;
+}
+
+.nav-link:hover .nav-num {
+  opacity: 0.9;
+}
+
+/* Signal-Crimson Koma Cut-In Active Chapter Cell */
+.nav-link.is-active {
+  background-color: var(--crimson);
+  color: var(--paper);
+}
+
+.nav-link.is-active::after {
+  background-color: var(--ink);
+  transform: scaleX(1);
+}
+
+.nav-link.is-active .nav-kanji {
+  color: var(--paper);
+}
+
+.nav-link.is-active .nav-num {
+  opacity: 0.92;
+}
+
+.nav-link.is-active .nav-label::before {
+  content: "\300C";
+  font-family: var(--font-pixel-jp);
+  margin-right: 1px;
+}
+
+.nav-link.is-active .nav-label::after {
+  content: "\300D";
+  font-family: var(--font-pixel-jp);
+  margin-left: 1px;
 }
 
 .nav-toggle-btn {
   display: none;
-  padding: 8px 14px;
-  border: 2px solid var(--ink);
+  align-self: center;
+  padding: 9px 14px;
+  border: 2.5px solid var(--ink);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-pixel);
   font-size: 0.72rem;
   font-weight: 700;
@@ -698,6 +768,7 @@ label:focus-visible {
   text-transform: uppercase;
   cursor: pointer;
   user-select: none;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .nav-toggle-btn:hover {
@@ -796,8 +867,9 @@ main {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: clamp(-14px, -2vw, -28px);
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: clamp(-8px, -1.2vw, -16px);
 }
 
 .splash-wordmark-wrap {
@@ -808,7 +880,7 @@ main {
 .splash-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.3rem, 9.2vw, 8.5rem);
+  font-size: clamp(2.25rem, 7.6vw, 7.8rem);
   line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -825,7 +897,8 @@ main {
   display: flex;
   align-items: flex-end;
   gap: 10px;
-  padding-bottom: 18px;
+  padding-bottom: 12px;
+  flex-shrink: 0;
   animation: inkFadeSlide 480ms var(--ease-snap) 160ms both;
 }
 
@@ -903,9 +976,10 @@ main {
   background-color: var(--paper);
   background-image: url("../images/bg-paper-grain.png");
   background-size: 160px 160px;
-  border-top: 4px solid var(--ink);
-  border-right: 4px solid var(--ink);
-  padding: clamp(22px, 2.8vw, 34px) clamp(22px, 3vw, 38px) 22px 0;
+  border: 4px solid var(--ink);
+  box-shadow: 7px 7px 0 var(--ink);
+  padding: clamp(24px, 3vw, 36px);
+  margin: 0 0 8px 0;
   animation: inkFadeSlide 520ms var(--ease-snap) 190ms both;
 }
 
@@ -913,9 +987,9 @@ main {
   content: "";
   position: absolute;
   top: -4px;
-  left: 0;
-  width: 78px;
-  height: 4px;
+  left: -4px;
+  width: 96px;
+  height: 5px;
   background-color: var(--crimson);
 }
 
@@ -1753,7 +1827,7 @@ main {
 
 #spec-table {
   width: 100%;
-  min-width: 620px;
+  min-width: 520px;
   border-collapse: collapse;
   text-align: left;
   border-top: 2px solid var(--paper);
@@ -2530,52 +2604,30 @@ main {
 @media (max-width: 960px) {
   body {
     padding-left: 0;
-    padding-right: 0;
   }
 
   body::before {
     display: none;
   }
 
-  #site-header {
-    position: sticky;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: auto;
-    width: 100%;
-    height: auto;
-    border-left: none;
-    border-bottom: 2.5px solid var(--ink);
-    display: block;
-  }
-
   .header-bar {
-    height: auto;
-    flex-direction: row;
     flex-wrap: wrap;
-    justify-content: space-between;
-    padding: 10px var(--gutter);
+    min-height: 62px;
+    padding-top: 0;
+    padding-bottom: 0;
     gap: 12px;
   }
 
-  .brand-mark-link {
-    flex-direction: row;
-    gap: 10px;
-  }
-
   .brand-stamp {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
 
   .brand-wordmark {
-    writing-mode: horizontal-tb;
-    font-size: 1.15rem;
-    letter-spacing: 0.02em;
+    font-size: 1.12rem;
   }
 
-  .spine-vol {
+  .brand-vol-tag {
     display: none;
   }
 
@@ -2583,11 +2635,13 @@ main {
     display: inline-block;
   }
 
+  /* Themed Sumi-Ink Mobile Manga Chapter Index Drawer */
   #primary-nav {
     display: none;
-    width: 100%;
-    padding-top: 10px;
-    border-top: 2px solid var(--ink);
+    width: calc(100% + var(--gutter) * 2);
+    margin: 0 calc(var(--gutter) * -1);
+    background-color: var(--ink);
+    border-top: 3px solid var(--crimson);
   }
 
   #nav-toggle:checked ~ #primary-nav {
@@ -2596,32 +2650,67 @@ main {
   }
 
   .nav-list {
-    border-top: none;
+    flex-direction: column;
+    border-right: none;
+    padding: 8px var(--gutter) 14px;
   }
 
   .nav-list li {
-    border-bottom: 1px solid rgba(10, 10, 12, 0.18);
+    border-left: none;
+    border-bottom: 1.5px solid rgba(242, 239, 233, 0.16);
+  }
+
+  .nav-list li:last-child {
+    border-bottom: none;
   }
 
   .nav-link {
-    writing-mode: horizontal-tb;
-    justify-content: flex-start;
-    padding: 13px 6px;
-    font-size: 0.76rem;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 14px;
+    color: var(--paper);
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-meta {
+    gap: 10px;
+    align-items: center;
+  }
+
+  .nav-kanji {
+    font-size: 1.05rem;
+    color: var(--crimson);
+  }
+
+  .nav-num {
+    font-size: 0.64rem;
+    opacity: 0.72;
+  }
+
+  .nav-label {
+    font-size: 0.84rem;
+  }
+
+  .nav-link:hover {
+    background-color: rgba(242, 239, 233, 0.08);
+    color: var(--paper);
   }
 
   .nav-link.is-active {
-    width: 100%;
-    margin-left: 0;
-    padding-left: 12px;
-    border: none;
-    border-left: 5px solid var(--ink);
+    background-color: var(--crimson);
+    color: var(--paper);
+    border-left: 4px solid var(--paper);
   }
 
   .splash-header-row {
     flex-direction: column;
     align-items: flex-start;
-    margin-bottom: -4px;
+    margin-bottom: 10px;
   }
 
   .splash-intertitle {
@@ -2631,6 +2720,7 @@ main {
   .splash-canvas {
     display: flex;
     flex-direction: column;
+    gap: 20px;
   }
 
   .splash-panel {
@@ -2646,8 +2736,9 @@ main {
   .splash-lead {
     width: 100%;
     order: 2;
-    border-right: none;
-    padding: 24px 0 0;
+    padding: 24px 22px;
+    margin: 0;
+    box-shadow: 5px 5px 0 var(--ink);
   }
 
   .obi-belt-inner {
