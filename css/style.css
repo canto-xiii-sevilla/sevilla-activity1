@@ -101,39 +101,94 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. KINETIC KEYFRAMES (Ink-Cut Entrance, Aka-Flash, Scroll Reveals)
+   3. HYBRID MOTION KEYFRAMES (Ink-Blade Curtain, Print-Register Slams & Shutters)
+   Zero soft rising-letter fades; frame-stepped manga cut-in kinetics
    -------------------------------------------------------------------------- */
-@keyframes inkSliceUp {
+@keyframes bladeCurtain {
   0% {
-    opacity: 0;
-    transform: translateY(106%);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  40% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  54% {
+    transform: scaleX(1);
+    transform-origin: right center;
   }
   100% {
-    opacity: 1;
-    transform: translateY(0);
+    transform: scaleX(0);
+    transform-origin: right center;
   }
 }
 
-@keyframes spreadCutIn {
-  0% {
+@keyframes titleRegSlam {
+  0%, 43% {
     opacity: 0;
-    transform: translateY(20px);
-    clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%);
+    transform: translateX(0);
+    text-shadow: none;
   }
-  100% {
+  44% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(4px);
+    text-shadow: -5px 0 0 var(--crimson), 3px 0 0 var(--ink);
+  }
+  66% {
+    opacity: 1;
+    transform: translateX(-2px);
+    text-shadow: 3px 0 0 var(--crimson);
+  }
+  80%, 100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: none;
+  }
+}
+
+@keyframes spreadBladeIn {
+  0% {
+    clip-path: polygon(100% 0, 100% 0, 88% 100%, 88% 100%);
+    filter: contrast(1.45);
+  }
+  65% {
     clip-path: polygon(4% 0, 100% 0, 100% 93%, 96% 100%, 0 100%, 0 8%);
+    filter: contrast(1.18);
+  }
+  100% {
+    clip-path: polygon(4% 0, 100% 0, 100% 93%, 96% 100%, 0 100%, 0 8%);
+    filter: none;
   }
 }
 
-@keyframes inkFadeSlide {
+/* Stepped 2-plate print-press registration slam (replaces floaty fade-up) */
+@keyframes regSnapIn {
   0% {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateX(-10px);
+  }
+  35% {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-2px);
   }
   100% {
     opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tabDropStamp {
+  0% {
+    transform: translateY(-10px);
+  }
+  55% {
+    transform: translateY(2px);
+  }
+  100% {
     transform: translateY(0);
   }
 }
@@ -141,7 +196,11 @@
 @keyframes stampPress {
   0% {
     opacity: 0;
-    transform: scale(1.18) rotate(-8deg);
+    transform: scale(1.22) rotate(-9deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96) rotate(2deg);
   }
   100% {
     opacity: 1;
@@ -152,9 +211,9 @@
 /* Crisp Monogatari-style cut-in flash on active frames */
 @keyframes akaFlash {
   0% {
-    filter: contrast(1.4) brightness(1.08);
+    filter: contrast(1.45) brightness(1.08);
   }
-  45% {
+  50% {
     filter: contrast(1.15);
   }
   100% {
@@ -162,36 +221,68 @@
   }
 }
 
-@keyframes scrollCutIn {
+/* Diagonal blade scroll unfold for straight-edged blocks */
+@keyframes scrollBladeReveal {
   0% {
-    opacity: 0;
-    transform: translateY(28px);
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 16%);
+    filter: contrast(1.25);
   }
   100% {
-    opacity: 1;
-    transform: translateY(0);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    filter: none;
   }
 }
 
-@keyframes modalSnap {
+/* Stepped print-register slam on scroll (preserves clipped polygon shapes) */
+@keyframes scrollRegSnap {
   0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    opacity: 0.25;
+    transform: translateX(-14px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateX(0);
   }
 }
 
-@keyframes noteOpen {
+@keyframes modalBladeIn {
+  0% {
+    clip-path: polygon(100% 0, 100% 0, 86% 100%, 86% 100%);
+    filter: contrast(1.35);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    filter: none;
+  }
+}
+
+@keyframes noteSnap {
   0% {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateX(-8px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
+  }
+}
+
+/* Custom Diagonal Manga-Panel Shutter Page-to-Page View Transition */
+@keyframes pageShutterOut {
+  0% {
+    filter: none;
+  }
+  100% {
+    filter: brightness(0.32) contrast(1.45);
+  }
+}
+
+@keyframes pageShutterIn {
+  0% {
+    clip-path: polygon(114% 0, 114% 0, 100% 100%, 100% 100%);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
 }
 
@@ -344,13 +435,29 @@ label:focus-visible {
   text-transform: uppercase;
 }
 
+/* Ink-Blade Curtain Headline Wrapper + Print-Registration Slam */
 .reveal-mask {
+  position: relative;
+  display: inline-block;
   overflow: hidden;
+  padding: 2px 6px 4px 0;
+}
+
+.reveal-mask::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(90deg, var(--ink) 0 18%, var(--crimson) 18% 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: bladeCurtain 540ms cubic-bezier(0.77, 0, 0.175, 1) both;
+  pointer-events: none;
 }
 
 .reveal-slice {
   display: block;
-  animation: inkSliceUp 540ms var(--ease-snap) both;
+  animation: titleRegSlam 540ms steps(1, end) both;
 }
 
 /* --------------------------------------------------------------------------
@@ -561,8 +668,8 @@ label:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   6. SHARED TOP HORIZONTAL KOMA CHAPTER STRIP (<header> + <nav>)
-   Bakemonogatari Kanji + Chapter Number + Clear Horizontal English Cells
+   6. OPTION 1 TOP DIAGONAL KOMA NAV BAR (<header> + <nav>)
+   Angled Manga Ink Gutters + Giant Cropped Kanji + Dropped Crimson Active Tab
    -------------------------------------------------------------------------- */
 #site-header {
   position: sticky;
@@ -573,6 +680,7 @@ label:focus-visible {
   background-image: url("../images/bg-paper-grain.png");
   background-size: 160px 160px;
   border-bottom: 3px solid var(--ink);
+  view-transition-name: manga-nav;
 }
 
 .header-bar {
@@ -598,8 +706,8 @@ label:focus-visible {
   width: 38px;
   height: 38px;
   flex-shrink: 0;
-  animation: stampPress 420ms var(--ease-snap) both;
-  transition: transform 180ms var(--ease-snap);
+  animation: stampPress 320ms steps(3) both;
+  transition: transform 140ms steps(2);
 }
 
 .brand-mark-link:hover .brand-stamp {
@@ -627,24 +735,46 @@ label:focus-visible {
   text-transform: uppercase;
 }
 
+/* Angled Black Ink Backing Strip Forming 4px Diagonal Koma Gutters */
 #primary-nav {
+  position: relative;
   display: flex;
   align-items: stretch;
 }
 
+#primary-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink);
+  clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
 .nav-list {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: stretch;
   list-style: none;
   margin: 0;
-  padding: 0;
-  border-right: 2px solid var(--ink);
+  padding: 0 4px;
 }
 
 .nav-list li {
-  margin: 0;
+  position: relative;
+  margin: 0 0 0 -12px;
   display: flex;
-  border-left: 2px solid var(--ink);
+}
+
+.nav-list li:first-child {
+  margin-left: 0;
+}
+
+.nav-list li:has(.is-active) {
+  z-index: 6;
+  filter: drop-shadow(3px 4px 0 var(--ink));
 }
 
 .nav-link {
@@ -653,50 +783,54 @@ label:focus-visible {
   flex-direction: column;
   justify-content: center;
   gap: 2px;
-  padding: 10px 18px;
-  min-width: 106px;
-  background-color: transparent;
+  padding: 10px clamp(20px, 2vw, 28px) 10px clamp(24px, 2.2vw, 30px);
+  min-width: clamp(112px, 10.6vw, 138px);
+  background-color: var(--paper);
+  background-image: url("../images/bg-paper-grain.png");
+  background-size: 160px 160px;
   color: var(--ink);
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 4px;
-  background-color: var(--crimson);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 190ms var(--ease-snap);
+  overflow: hidden;
+  clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+  transition: background-color 110ms steps(2), color 110ms steps(2);
 }
 
 .nav-meta {
+  position: static;
   display: flex;
   align-items: baseline;
   gap: 6px;
   line-height: 1;
 }
 
+/* Giant Cropped Dela Gothic One Kanji Watermark Behind Crisp English Label */
 .nav-kanji {
-  font-family: var(--font-pixel-jp);
-  font-size: 0.86rem;
-  color: var(--crimson);
-  transition: color 140ms ease;
+  position: absolute;
+  right: 10px;
+  bottom: -10px;
+  z-index: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 3.65rem;
+  line-height: 0.86;
+  color: rgba(10, 10, 12, 0.11);
+  pointer-events: none;
+  transition: color 100ms steps(2), transform 120ms steps(2);
 }
 
 .nav-num {
+  position: relative;
+  z-index: 2;
   font-family: var(--font-pixel);
   font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  opacity: 0.62;
-  transition: opacity 140ms ease;
+  color: var(--crimson);
+  transition: color 100ms steps(2);
 }
 
 .nav-label {
+  position: relative;
+  z-index: 2;
   font-family: var(--font-pixel);
   font-size: 0.74rem;
   font-weight: 700;
@@ -706,39 +840,46 @@ label:focus-visible {
   white-space: nowrap;
 }
 
+/* Hover: Snappy Sumi-Ink Cut-In + Crimson Kanji Punch */
 .nav-link:hover {
+  background-image: none;
   background-color: var(--ink);
   color: var(--paper);
-}
-
-.nav-link:hover::after {
-  transform: scaleX(1);
+  z-index: 4;
 }
 
 .nav-link:hover .nav-kanji {
-  color: var(--crimson);
+  color: rgba(230, 25, 46, 0.72);
+  transform: scale(1.08) translate(-3px, -2px);
 }
 
 .nav-link:hover .nav-num {
-  opacity: 0.9;
+  color: var(--crimson);
 }
 
-/* Signal-Crimson Koma Cut-In Active Chapter Cell */
+/* Active Chapter Tab: Signal Crimson Physically Dropping 10px Past Header Edge */
 .nav-link.is-active {
+  z-index: 5;
+  margin: 0 -2px -10px -2px;
+  padding-bottom: 18px;
+  padding-left: clamp(26px, 2.4vw, 32px);
+  padding-right: clamp(22px, 2.1vw, 30px);
+  background-image: none;
   background-color: var(--crimson);
   color: var(--paper);
-}
-
-.nav-link.is-active::after {
-  background-color: var(--ink);
-  transform: scaleX(1);
+  border-bottom: 4px solid var(--ink);
+  clip-path: polygon(18px 0, calc(100% - 2px) 0, calc(100% - 20px) 100%, 0 100%);
+  animation: tabDropStamp 260ms steps(2) both;
 }
 
 .nav-link.is-active .nav-kanji {
-  color: var(--paper);
+  color: rgba(10, 10, 12, 0.26);
+  bottom: -2px;
+  font-size: 3.9rem;
 }
 
 .nav-link.is-active .nav-num {
+  color: var(--paper);
   opacity: 0.92;
 }
 
@@ -754,10 +895,20 @@ label:focus-visible {
   margin-left: 1px;
 }
 
+.nav-link.is-active:hover {
+  background-color: var(--crimson);
+  color: var(--paper);
+}
+
+.nav-link.is-active:hover .nav-kanji {
+  color: rgba(10, 10, 12, 0.42);
+  transform: scale(1.06) translate(-2px, -1px);
+}
+
 .nav-toggle-btn {
   display: none;
   align-self: center;
-  padding: 9px 14px;
+  padding: 9px 16px;
   border: 2.5px solid var(--ink);
   background-color: var(--paper);
   color: var(--ink);
@@ -768,7 +919,8 @@ label:focus-visible {
   text-transform: uppercase;
   cursor: pointer;
   user-select: none;
-  transition: background-color 140ms ease, color 140ms ease;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  transition: background-color 110ms steps(2), color 110ms steps(2);
 }
 
 .nav-toggle-btn:hover {
@@ -806,7 +958,7 @@ label:focus-visible {
   inset: 0;
   background-color: var(--crimson);
   transform: translateX(-108%) skewX(-18deg);
-  transition: transform 240ms var(--ease-snap);
+  transition: transform 200ms steps(4);
   z-index: 0;
 }
 
@@ -817,7 +969,7 @@ label:focus-visible {
 
 .slash-cta:hover {
   padding-right: 38px;
-  transform: translateX(4px);
+  box-shadow: -4px 4px 0 var(--ink);
 }
 
 .slash-cta:hover::before {
@@ -899,7 +1051,7 @@ main {
   gap: 10px;
   padding-bottom: 12px;
   flex-shrink: 0;
-  animation: inkFadeSlide 480ms var(--ease-snap) 160ms both;
+  animation: regSnapIn 320ms steps(3) 200ms both;
 }
 
 .intertitle-vert {
@@ -935,7 +1087,7 @@ main {
   background-color: var(--ink);
   padding: 6px;
   clip-path: polygon(4% 0, 100% 0, 100% 93%, 96% 100%, 0 100%, 0 8%);
-  animation: spreadCutIn 620ms var(--ease-snap) 90ms both;
+  animation: spreadBladeIn 460ms cubic-bezier(0.77, 0, 0.175, 1) 80ms both;
 }
 
 .splash-panel img {
@@ -980,7 +1132,7 @@ main {
   box-shadow: 7px 7px 0 var(--ink);
   padding: clamp(24px, 3vw, 36px);
   margin: 0 0 8px 0;
-  animation: inkFadeSlide 520ms var(--ease-snap) 190ms both;
+  animation: regSnapIn 340ms steps(3) 220ms both;
 }
 
 .splash-lead::before {
@@ -1117,7 +1269,7 @@ main {
   color: var(--ink);
   border: 3px solid var(--paper);
   clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
-  transition: color 200ms ease, transform 220ms var(--ease-snap);
+  transition: color 120ms steps(2), border-color 120ms steps(2);
 }
 
 .chapter-cut-primary::before {
@@ -1126,7 +1278,7 @@ main {
   inset: 0;
   background-color: var(--crimson);
   transform: translateX(-105%) skewX(-12deg);
-  transition: transform 280ms var(--ease-snap);
+  transition: transform 220ms steps(4);
   z-index: 0;
 }
 
@@ -1137,7 +1289,8 @@ main {
 
 .chapter-cut-primary:hover {
   color: var(--paper);
-  transform: translateY(-5px);
+  border-color: var(--crimson);
+  animation: akaFlash 220ms steps(2);
 }
 
 .chapter-cut-primary:hover::before {
@@ -1171,7 +1324,7 @@ main {
   border: 2.5px solid rgba(242, 239, 233, 0.42);
   background-color: rgba(242, 239, 233, 0.04);
   color: var(--paper);
-  transition: color 180ms ease, border-color 180ms ease, transform 200ms var(--ease-snap);
+  transition: color 120ms steps(2), border-color 120ms steps(2), box-shadow 120ms steps(2);
 }
 
 .chapter-cut-secondary::before {
@@ -1180,7 +1333,7 @@ main {
   inset: 0;
   background-color: var(--paper);
   transform: translateY(104%);
-  transition: transform 240ms var(--ease-snap);
+  transition: transform 200ms steps(4);
   z-index: 0;
 }
 
@@ -1199,13 +1352,14 @@ main {
 .chapter-cut-secondary.accent-crimson:focus-visible {
   border-color: var(--paper);
   color: var(--ink);
+  box-shadow: 6px 6px 0 var(--crimson);
 }
 
 .chapter-cut-secondary:hover,
 .chapter-cut-secondary:focus-visible {
   border-color: var(--paper);
   color: var(--ink);
-  transform: translateY(-4px);
+  box-shadow: 6px 6px 0 var(--crimson);
 }
 
 .chapter-cut-secondary:hover::before,
@@ -1273,6 +1427,7 @@ main {
 .chapter-title-stack {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 10px;
 }
 
@@ -1295,7 +1450,7 @@ main {
   align-items: flex-end;
   gap: 14px;
   max-width: 42ch;
-  animation: inkFadeSlide 480ms var(--ease-snap) 140ms both;
+  animation: regSnapIn 320ms steps(3) 220ms both;
 }
 
 .chapter-vert-tag {
@@ -1342,7 +1497,7 @@ main {
   position: relative;
   max-width: 450px;
   padding: 20px 24px 28px 0;
-  animation: inkFadeSlide 560ms var(--ease-snap) 100ms both;
+  animation: regSnapIn 340ms steps(3) 140ms both;
 }
 
 .portrait-stage::before {
@@ -1398,7 +1553,7 @@ main {
 
 .afterword-prose {
   padding-top: 8px;
-  animation: inkFadeSlide 560ms var(--ease-snap) 180ms both;
+  animation: regSnapIn 340ms steps(3) 220ms both;
 }
 
 .afterword-prose h2 {
@@ -1564,7 +1719,7 @@ main {
 }
 
 .note-item[open] .note-body {
-  animation: noteOpen 240ms var(--ease-snap) both;
+  animation: noteSnap 180ms steps(2) both;
 }
 
 /* --------------------------------------------------------------------------
@@ -1913,13 +2068,13 @@ main {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background-color 140ms ease, border-color 140ms ease, transform 180ms var(--ease-snap);
+  transition: background-color 110ms steps(2), border-color 110ms steps(2), box-shadow 110ms steps(2);
 }
 
 .spread-jump:hover {
   background-color: var(--crimson);
   border-color: var(--crimson);
-  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--paper);
 }
 
 #spread-rail {
@@ -1984,12 +2139,12 @@ main {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 160ms ease, transform 220ms var(--ease-snap);
+  transition: border-color 120ms steps(2), box-shadow 120ms steps(2);
 }
 
 .manga-panel:hover {
   border-color: var(--crimson);
-  transform: translateY(-3px);
+  box-shadow: 6px 6px 0 var(--crimson);
 }
 
 /* Spread I (Plates 01-03) */
@@ -2119,7 +2274,7 @@ main {
 }
 
 .plate-modal:target .modal-frame {
-  animation: modalSnap 240ms var(--ease-snap) both;
+  animation: modalBladeIn 280ms cubic-bezier(0.77, 0, 0.175, 1) both;
 }
 
 .modal-frame {
@@ -2227,7 +2382,7 @@ main {
   background-size: 160px 160px;
   border: 3.5px solid var(--ink);
   box-shadow: 10px 10px 0 var(--ink);
-  animation: inkFadeSlide 540ms var(--ease-snap) 80ms both;
+  animation: regSnapIn 340ms steps(3) 100ms both;
 }
 
 .hagaki-head {
@@ -2266,6 +2421,7 @@ main {
 
 .hagaki-title-wrap {
   text-align: center;
+  justify-self: center;
 }
 
 .hagaki-title-wrap h1 {
@@ -2417,7 +2573,7 @@ main {
 
 #sent:target {
   display: block;
-  animation: noteOpen 260ms var(--ease-snap) both;
+  animation: noteSnap 180ms steps(2) both;
 }
 
 #contact-form {
@@ -2574,27 +2730,32 @@ main {
   text-transform: uppercase;
   padding: 8px 14px;
   border: 1.5px solid rgba(242, 239, 233, 0.4);
-  transition: background-color 140ms ease, border-color 140ms ease, transform 180ms var(--ease-snap);
+  transition: background-color 110ms steps(2), border-color 110ms steps(2), box-shadow 110ms steps(2);
 }
 
 .footer-top-link:hover {
   background-color: var(--crimson);
   border-color: var(--crimson);
-  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--paper);
 }
 
 /* --------------------------------------------------------------------------
-   15. PROGRESSIVE SCROLL-DRIVEN REVEALS
+   15. PROGRESSIVE SCROLL-DRIVEN REVEALS (Diagonal Blade Cut & Reg Slam)
    -------------------------------------------------------------------------- */
 @supports (animation-timeline: view()) {
-  .chapter-cut-primary,
   .chapter-cut-secondary,
   .index-col,
   .notes-band,
   .table-wrap {
-    animation: scrollCutIn linear both;
+    animation: scrollBladeReveal linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 24%;
+  }
+
+  .chapter-cut-primary {
+    animation: scrollRegSnap linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
   }
 }
 
@@ -2635,7 +2796,7 @@ main {
     display: inline-block;
   }
 
-  /* Themed Sumi-Ink Mobile Manga Chapter Index Drawer */
+  /* Themed Sumi-Ink Mobile Manga Koma Drawer (Diagonal Cuts + Cropped Kanji) */
   #primary-nav {
     display: none;
     width: calc(100% + var(--gutter) * 2);
@@ -2644,67 +2805,85 @@ main {
     border-top: 3px solid var(--crimson);
   }
 
+  #primary-nav::before {
+    display: none;
+  }
+
   #nav-toggle:checked ~ #primary-nav {
     display: block;
-    animation: noteOpen 200ms var(--ease-snap) both;
+    animation: noteSnap 160ms steps(2) both;
   }
 
   .nav-list {
     flex-direction: column;
-    border-right: none;
-    padding: 8px var(--gutter) 14px;
+    gap: 8px;
+    padding: 14px var(--gutter) 18px;
   }
 
   .nav-list li {
-    border-left: none;
-    border-bottom: 1.5px solid rgba(242, 239, 233, 0.16);
+    margin-left: 0;
   }
 
-  .nav-list li:last-child {
-    border-bottom: none;
+  .nav-list li:has(.is-active) {
+    filter: none;
   }
 
   .nav-link {
     width: 100%;
+    min-width: 0;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    padding: 15px 14px;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 16px 44px 16px 18px;
+    background-image: none;
+    background-color: rgba(242, 239, 233, 0.06);
     color: var(--paper);
-  }
-
-  .nav-link::after {
-    display: none;
-  }
-
-  .nav-meta {
-    gap: 10px;
-    align-items: center;
+    border-left: 4px solid rgba(242, 239, 233, 0.3);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
   }
 
   .nav-kanji {
-    font-size: 1.05rem;
-    color: var(--crimson);
+    right: 18px;
+    bottom: -8px;
+    font-size: 3.3rem;
+    color: rgba(242, 239, 233, 0.14);
   }
 
   .nav-num {
     font-size: 0.64rem;
-    opacity: 0.72;
+    color: var(--crimson);
   }
 
   .nav-label {
-    font-size: 0.84rem;
+    font-size: 0.86rem;
   }
 
   .nav-link:hover {
-    background-color: rgba(242, 239, 233, 0.08);
+    background-color: rgba(242, 239, 233, 0.14);
+    border-left-color: var(--crimson);
     color: var(--paper);
   }
 
+  .nav-link:hover .nav-kanji {
+    color: rgba(230, 25, 46, 0.65);
+  }
+
   .nav-link.is-active {
+    margin: 0;
+    padding: 16px 44px 16px 18px;
     background-color: var(--crimson);
     color: var(--paper);
-    border-left: 4px solid var(--paper);
+    border-bottom: none;
+    border-left: 5px solid var(--paper);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+    animation: none;
+  }
+
+  .nav-link.is-active .nav-kanji {
+    color: rgba(10, 10, 12, 0.28);
+    font-size: 3.4rem;
+    bottom: -8px;
   }
 
   .splash-header-row {
@@ -2802,6 +2981,7 @@ main {
 
   .hagaki-title-wrap {
     text-align: left;
+    justify-self: start;
   }
 
   #hagaki-address {
@@ -2869,6 +3049,10 @@ main {
     scroll-behavior: auto;
   }
 
+  .reveal-mask::after {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
@@ -2877,6 +3061,19 @@ main {
   }
 }
 
+/* Custom Diagonal Manga-Panel Shutter Page-to-Page Transition */
 @view-transition {
   navigation: auto;
+}
+
+::view-transition-group(manga-nav) {
+  z-index: 100;
+}
+
+::view-transition-old(root) {
+  animation: pageShutterOut 340ms cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: pageShutterIn 340ms cubic-bezier(0.77, 0, 0.175, 1) both;
 }
