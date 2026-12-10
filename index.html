@@ -3,175 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sevilla — 1-Bit Pixel Art &amp; Works Portfolio</title>
+  <title>CHAKEYY96 — 1-Bit Pixel Art &amp; Works</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body id="top">
-  <!-- Pure-CSS 1-Bit Palette Switcher Inputs (No JavaScript) -->
-  <input type="radio" name="palette" id="pal-volt" class="palette-input" checked>
-  <input type="radio" name="palette" id="pal-ink" class="palette-input">
-  <input type="radio" name="palette" id="pal-signal" class="palette-input">
-  <input type="radio" name="palette" id="pal-proof" class="palette-input">
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <div class="site-shell">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+  <!-- Shared Site Header & Navigation -->
+  <header id="site-header">
+    <div class="header-bar">
+      <a href="index.html" class="brand-mark-link">
+        <img src="images/logo-mark.png" alt="Chakeyy96 crimson 1-bit ink seal" class="brand-stamp" width="34" height="34">
+        <span class="brand-wordmark">Chakeyy96</span>
+      </a>
 
-    <!-- Shared Site Header & Navigation -->
-    <header id="site-header" class="site-header">
-      <div class="header-inner">
-        <a href="index.html" class="brand-link">
-          <img src="images/logo-mark.png" alt="Sevilla 1-bit mosaic monogram" class="brand-mark" width="34" height="34">
-          <span class="brand-text">
-            <!-- REPLACE: Your portfolio display name or handle -->
-            <span class="brand-name">Sevilla</span>
-            <span class="brand-sub">1-Bit &amp; Works</span>
-          </span>
+      <input type="checkbox" id="nav-toggle" class="toggle-input" aria-label="Toggle navigation menu">
+      <label for="nav-toggle" class="nav-toggle-btn">Menu</label>
+
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link is-active" aria-current="page">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Projects</a></li>
+          <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content: Tobira-e Opening Splash Spread -->
+  <main id="main-content">
+    <section id="splash-stage" aria-labelledby="hero-title">
+      <div class="crimson-slash-bg" aria-hidden="true"></div>
+      <div class="vertical-margin-stamp" aria-hidden="true">1-Bit Pixel Art &amp; Selected Works</div>
+
+      <!-- Giant Edge-Bleeding Display Title -->
+      <div class="splash-wordmark-wrap">
+        <h1 id="hero-title" class="splash-title">Chakeyy<span class="num-accent">96</span></h1>
+      </div>
+
+      <!-- Overlapping Diagonal Manga Splash & Editorial Lead -->
+      <div class="splash-canvas">
+        <div class="splash-lead">
+          <!-- REPLACE: Short personal subtitle -->
+          <p class="splash-subtitle">1-Bit Pixel Art, Ink &amp; Works.</p>
+          <!-- REPLACE: Your short intro paragraph -->
+          <p class="splash-copy">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, built on raw monochrome silhouettes, dithered ink skies, and sharp experimental projects.
+          </p>
+          <a href="gallery.html" class="slash-cta">Enter Gallery &rarr;</a>
+        </div>
+
+        <div class="splash-panel">
+          <!-- REPLACE: Swap images/hero-specimen.png with your signature 1-bit piece -->
+          <img src="images/hero-specimen.png" alt="1-bit manga-style splash illustration of a lone cloaked figure beneath a stark eclipse and diagonal rain slashes" width="880" height="600">
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Chapter Jump Strip -->
+    <section class="chapter-strip" aria-labelledby="chapters-heading">
+      <div class="chapter-strip-head">
+        <h2 id="chapters-heading">Chapters</h2>
+        <a href="services.html" class="text-link">All Projects &rarr;</a>
+      </div>
+
+      <div class="chapter-strip-grid">
+        <a href="gallery.html" class="chapter-cut-primary">
+          <div>
+            <h3>1-Bit Plates</h3>
+            <!-- REPLACE: Short gallery teaser -->
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eight full-bleed monochrome compositions arranged as an asymmetric print spread.</p>
+          </div>
+          <span class="chapter-cue">Open Spread &rarr;</span>
         </a>
 
-        <input type="checkbox" id="nav-toggle" class="toggle-input" aria-label="Toggle navigation menu">
-        <label for="nav-toggle" class="nav-toggle-label">Menu</label>
-
-        <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-          <ul class="nav-list">
-            <li><a href="index.html" class="nav-link is-active" aria-current="page"><span class="nav-index">01</span>Home</a></li>
-            <li><a href="about.html" class="nav-link"><span class="nav-index">02</span>About</a></li>
-            <li><a href="services.html" class="nav-link"><span class="nav-index">03</span>Projects</a></li>
-            <li><a href="gallery.html" class="nav-link"><span class="nav-index">04</span>Gallery</a></li>
-            <li><a href="contact.html" class="nav-link"><span class="nav-index">05</span>Contact</a></li>
-          </ul>
-        </nav>
-
-        <div class="palette-bar" role="group" aria-label="1-bit ink palette switcher">
-          <span class="palette-title">1-Bit Ink</span>
-          <label for="pal-volt" class="pal-btn" title="Fluorescent Volt on Deep Ink">Volt</label>
-          <label for="pal-ink" class="pal-btn" title="Inverted Night Mode">Ink</label>
-          <label for="pal-signal" class="pal-btn" title="Signal Vermilion on Midnight">Sig</label>
-          <label for="pal-proof" class="pal-btn" title="Archival Proof Paper">Proof</label>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main Page Content -->
-    <main id="main-content" class="container page-band">
-      <!-- Low, Off-Center Hero Stage -->
-      <section id="hero-stage" aria-labelledby="hero-heading">
-        <div class="hero-copy-col">
-          <div class="hero-top-spacer dither-field">
-            <span class="hero-coords">Edition 01 // Pure 1-Bit<br>No Anti-Aliasing</span>
-            <span class="tag tag-solid">Slot 00</span>
-          </div>
-
-          <div class="hero-copy-block">
-            <span class="kicker">Monograph Portfolio // Pixel Art &amp; Selected Works</span>
-            <!-- REPLACE: Your main headline -->
-            <h1 id="hero-heading" class="hero-title">Two states,<br><em>one</em> crisp grid.</h1>
-            <!-- REPLACE: Short introductory bio paragraph -->
-            <p class="hero-intro">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, crafting strictly binary 1-bit pixel art, dithered environments, and interactive builds.
-            </p>
-            <div class="hero-actions">
-              <a href="gallery.html" class="btn">Enter 1-Bit Gallery &rarr;</a>
-              <a href="services.html" class="btn btn-outline">View Projects</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-visual-col">
-          <!-- Pure-CSS Pixel Grid Overlay Toggle -->
-          <input type="checkbox" id="hero-grid-toggle" class="toggle-input">
-
-          <div class="specimen-toolbar">
-            <span>Featured Specimen // Placeholder</span>
-            <label for="hero-grid-toggle" class="grid-switch-label">Toggle Pixel Grid</label>
-          </div>
-
-          <div class="specimen-stage dither-field">
-            <div class="specimen-frame">
-              <!-- REPLACE: Swap images/hero-specimen.png with your featured 1-bit piece -->
-              <img src="images/hero-specimen.png" alt="1-bit pixel art placeholder study showing a stepped coastal monolith and dithered moonlit horizon" width="800" height="560">
-              <div class="pixel-grid-overlay" aria-hidden="true"></div>
-            </div>
-          </div>
-
-          <div class="specimen-meta">
-            <!-- REPLACE: Canvas resolution & title of featured artwork -->
-            <span>Plate 00 — Placeholder Horizon Study</span>
-            <span>160 &times; 112 px &middot; 1-Bit</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="dither-band" aria-hidden="true"></div>
-
-      <!-- Monograph Directory Strip -->
-      <section aria-labelledby="directory-heading">
-        <div class="section-header-tile">
-          <div>
-            <span class="kicker">Index of Plates</span>
-            <h2 id="directory-heading">Inside the Portfolio</h2>
-          </div>
-          <span class="tag">Pure HTML &amp; CSS</span>
-        </div>
-
-        <div class="index-mosaic">
-          <a href="about.html" class="index-tile">
+        <div class="chapter-stack">
+          <a href="services.html" class="chapter-cut-secondary accent-crimson">
             <div>
-              <div class="index-num">02</div>
-              <h3>About &amp; Practice</h3>
-              <!-- REPLACE: Short summary of your background -->
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
-            </div>
-            <span class="tile-arrow">Read Statement &rarr;</span>
-          </a>
-
-          <a href="services.html" class="index-tile">
-            <div>
-              <div class="index-num">03</div>
               <h3>Projects &amp; Scope</h3>
-              <!-- REPLACE: Short summary of your projects/services -->
-              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat.</p>
+              <!-- REPLACE: Short projects teaser -->
+              <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris across pixel art packs and other works.</p>
             </div>
-            <span class="tile-arrow">Inspect Projects &rarr;</span>
+            <span class="chapter-cue">Inspect Works &rarr;</span>
           </a>
 
-          <a href="gallery.html" class="index-tile">
+          <a href="about.html" class="chapter-cut-secondary">
             <div>
-              <div class="index-num">04</div>
-              <h3>1-Bit Contact Sheet</h3>
-              <!-- REPLACE: Short summary of your pixel art gallery -->
-              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+              <h3>Afterword &amp; Process</h3>
+              <!-- REPLACE: Short about teaser -->
+              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
             </div>
-            <span class="tile-arrow">Open Sprite Inspector &rarr;</span>
+            <span class="chapter-cue">Read About &rarr;</span>
           </a>
-        </div>
-      </section>
-    </main>
-
-    <!-- Shared Site Footer -->
-    <footer id="site-footer" class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-cell">
-          <div class="footer-title">Sevilla — 1-Bit Monograph</div>
-          <!-- REPLACE: Your footer colophon note -->
-          <div>Lorem ipsum dolor sit amet. Built strictly with semantic HTML5 and CSS3.</div>
-        </div>
-
-        <div class="footer-cell">
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Projects</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-cell">
-          <a href="#top" class="back-top">Top &uarr;</a>
-          <div>&copy; 2026 Sevilla &middot; IPT101</div>
         </div>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <footer id="site-footer">
+    <div class="footer-bar">
+      <div class="footer-mark">
+        <span class="footer-brand">Chakeyy96</span>
+        <span class="footer-sub">&copy; 2026 &middot; Pure HTML &amp; CSS Portfolio</span>
+      </div>
+
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Projects</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <a href="#top" class="footer-top-link">Top &uarr;</a>
+    </div>
+  </footer>
 </body>
 </html>
