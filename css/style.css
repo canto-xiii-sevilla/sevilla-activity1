@@ -148,15 +148,6 @@
   }
 }
 
-@keyframes pixelPulse {
-  0%, 72% {
-    opacity: 1;
-  }
-  73%, 100% {
-    opacity: 0.18;
-  }
-}
-
 @keyframes scrollCutIn {
   0% {
     opacity: 0;
@@ -414,14 +405,6 @@ label:focus-visible {
   border-right: 1.5px solid rgba(10, 10, 12, 0.45);
   border-top: 1.5px solid rgba(10, 10, 12, 0.45);
   display: inline-block;
-}
-
-.live-pip {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background-color: var(--crimson);
-  animation: pixelPulse 2.4s steps(2, end) infinite;
 }
 
 /* 1-Bit Bayer-Dithered Transition into Full-Bleed Sumi-Ink Bands */
