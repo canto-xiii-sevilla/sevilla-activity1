@@ -385,20 +385,19 @@ label:focus-visible {
   mask-image: linear-gradient(175deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.2) 52%, transparent 88%);
 }
 
-/* 1-Bit Radial Manga Focus-Lines (Shuchusen) Behind Key Focal Areas */
+/* 1-Bit Radial Manga Focus-Lines (Shuchusen) — Full-Bleed With Smooth Bottom Fade */
 .shuchusen-aura {
   position: absolute;
-  right: -6%;
-  top: -10%;
-  width: min(760px, 76vw);
-  height: min(760px, 76vw);
+  inset: 0;
   pointer-events: none;
   z-index: 0;
   background-image: url("../images/bg-shuchusen.png");
   background-repeat: no-repeat;
-  background-size: contain;
-  background-position: center;
+  background-size: cover;
+  background-position: 64% 38%;
   image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.88) 64%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.88) 64%, transparent 100%);
 }
 
 /* Oversized Ghosted Chapter Numeral */
@@ -1116,20 +1115,28 @@ main {
   z-index: 1;
 }
 
-.chapter-cut-secondary:hover {
+.chapter-cut-secondary.accent-crimson {
+  background-color: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--paper);
+}
+
+.chapter-cut-secondary.accent-crimson:hover,
+.chapter-cut-secondary.accent-crimson:focus-visible {
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+.chapter-cut-secondary:hover,
+.chapter-cut-secondary:focus-visible {
   border-color: var(--paper);
   color: var(--ink);
   transform: translateY(-4px);
 }
 
-.chapter-cut-secondary:hover::before {
+.chapter-cut-secondary:hover::before,
+.chapter-cut-secondary:focus-visible::before {
   transform: translateY(0);
-}
-
-.chapter-cut-secondary.accent-crimson {
-  background-color: var(--crimson);
-  border-color: var(--crimson);
-  color: var(--paper);
 }
 
 .chapter-cut-secondary h3 {

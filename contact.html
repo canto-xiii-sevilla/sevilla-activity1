@@ -37,8 +37,8 @@
   <!-- Main Content: Japanese Manga Insert Postcard (Hagaki) -->
   <main id="main-content">
     <div class="tonbo-row" aria-hidden="true">
-      <span class="tonbo-mark"><span class="tonbo-crop"></span>B4 Manuscript // Insert</span>
-      <span class="tonbo-mark">Hagaki Post Card<span class="tonbo-crop tonbo-crop-right"></span></span>
+      <span class="tonbo-mark"><span class="tonbo-crop"></span>Ch. 05 // Contact</span>
+      <span class="tonbo-mark">Post Card<span class="tonbo-crop tonbo-crop-right"></span></span>
     </div>
 
     <section class="hagaki-stage" aria-labelledby="postcard-title">
@@ -63,7 +63,7 @@
 
           <div class="hagaki-title-wrap reveal-mask">
             <h1 id="postcard-title" class="reveal-slice">Post Card<span class="red-dot">.</span></h1>
-            <div class="hagaki-sub">&#12300;Commission &amp; Correspondence Slip&#12301;</div>
+            <div class="hagaki-sub">&#12300;Commissions &amp; Inquiries&#12301;</div>
           </div>
 
           <div class="stamp-box">
@@ -76,7 +76,7 @@
         <div class="hagaki-grid">
           <aside id="hagaki-address" aria-labelledby="address-heading">
             <div>
-              <h2 id="address-heading">&#12300;Direct Lines&#12301;</h2>
+              <h2 id="address-heading">&#12300;Contact Info&#12301;</h2>
               <!-- REPLACE: Short note on availability -->
               <p class="hagaki-note">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Reach out for 1-bit pixel illustrations, sprite loops, tilesets, or monochrome cover collaborations.
@@ -108,11 +108,11 @@
           </aside>
 
           <div class="hagaki-form-wrap">
-            <h2 id="form-heading">&#12300;Commission Brief&#12301;</h2>
+            <h2 id="form-heading">&#12300;Send a Message&#12301;</h2>
 
             <!-- Confirmation Stamp on Form Submit -->
             <div id="sent" role="status">
-              <strong>POSTCARD LOGGED</strong> &mdash; Thank you for writing. Your commission brief is queued for review.
+              <strong>MESSAGE LOGGED</strong> &mdash; Thank you for writing. Your message has been received.
             </div>
 
             <form id="contact-form" action="#sent" method="get" aria-labelledby="form-heading">
@@ -127,23 +127,23 @@
               </div>
 
               <div class="form-field full">
-                <label for="inquiry-topic">Commission Format</label>
+                <label for="inquiry-topic">Commission Type</label>
                 <select id="inquiry-topic" name="topic" required>
-                  <option value="" disabled selected>Select a commission format...</option>
-                  <option value="1bit-plate">1-Bit Scene / Illustration Plate</option>
+                  <option value="" disabled selected>Select a commission type...</option>
+                  <option value="1bit-scene">1-Bit Scene / Illustration</option>
                   <option value="sprite-loop">Character Sprites &amp; Animation Loop</option>
                   <option value="tileset">Game Environment &amp; Modular Tileset</option>
-                  <option value="cover-art">Cover Art / Monograph Collaboration</option>
+                  <option value="cover-art">Cover Art / Collaboration</option>
                 </select>
               </div>
 
               <div class="form-field full">
-                <label for="sender-message">Brief / Message</label>
-                <textarea id="sender-message" name="message" placeholder="Share your canvas size, subject, references, and target timeline..." required></textarea>
+                <label for="sender-message">Message</label>
+                <textarea id="sender-message" name="message" placeholder="Share your canvas size, idea, references, and target timeline..." required></textarea>
               </div>
 
               <div class="form-submit-row">
-                <button type="submit" class="slash-cta"><span class="slash-cta-label">Mail Brief &rarr;</span></button>
+                <button type="submit" class="slash-cta"><span class="slash-cta-label">Send Message &rarr;</span></button>
                 <span class="pixel-meta">All fields required</span>
               </div>
             </form>
