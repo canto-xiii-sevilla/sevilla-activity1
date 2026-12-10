@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects &amp; Services — Sevilla 1-Bit Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <!-- Pure-CSS 1-Bit Palette Switcher Inputs -->
+  <input type="radio" name="palette" id="pal-volt" class="palette-input" checked>
+  <input type="radio" name="palette" id="pal-ink" class="palette-input">
+  <input type="radio" name="palette" id="pal-signal" class="palette-input">
+  <input type="radio" name="palette" id="pal-proof" class="palette-input">
+
+  <div class="site-shell">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- Shared Site Header & Navigation -->
+    <header id="site-header" class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand-link">
+          <img src="images/logo-mark.png" alt="Sevilla 1-bit mosaic monogram" class="brand-mark" width="34" height="34">
+          <span class="brand-text">
+            <span class="brand-name">Sevilla</span>
+            <span class="brand-sub">1-Bit &amp; Works</span>
+          </span>
+        </a>
+
+        <input type="checkbox" id="nav-toggle" class="toggle-input" aria-label="Toggle navigation menu">
+        <label for="nav-toggle" class="nav-toggle-label">Menu</label>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html" class="nav-link"><span class="nav-index">01</span>Home</a></li>
+            <li><a href="about.html" class="nav-link"><span class="nav-index">02</span>About</a></li>
+            <li><a href="services.html" class="nav-link is-active" aria-current="page"><span class="nav-index">03</span>Projects</a></li>
+            <li><a href="gallery.html" class="nav-link"><span class="nav-index">04</span>Gallery</a></li>
+            <li><a href="contact.html" class="nav-link"><span class="nav-index">05</span>Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="palette-bar" role="group" aria-label="1-bit ink palette switcher">
+          <span class="palette-title">1-Bit Ink</span>
+          <label for="pal-volt" class="pal-btn" title="Fluorescent Volt on Deep Ink">Volt</label>
+          <label for="pal-ink" class="pal-btn" title="Inverted Night Mode">Ink</label>
+          <label for="pal-signal" class="pal-btn" title="Signal Vermilion on Midnight">Sig</label>
+          <label for="pal-proof" class="pal-btn" title="Archival Proof Paper">Proof</label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main id="main-content" class="container page-band">
+      <section class="page-masthead" aria-labelledby="projects-heading">
+        <div class="masthead-main">
+          <span class="kicker">Section 03 // Projects &amp; Services</span>
+          <h1 id="projects-heading">Selected <em>Works</em></h1>
+        </div>
+        <div class="masthead-aside dither-field">
+          <span class="tag tag-solid">4 Active Slots</span>
+          <!-- REPLACE: Brief overview of your projects and services -->
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Filter between 1-bit pixel art commissions and other technical projects below.</p>
+        </div>
+      </section>
+
+      <div class="dither-band" aria-hidden="true"></div>
+
+      <!-- Filterable Project Cards Section (Pure CSS Radio Tabs) -->
+      <section class="projects-catalog" aria-labelledby="catalog-heading">
+        <!-- Hidden Radio Inputs for Zero-JS Category Filtering -->
+        <input type="radio" name="work-filter" id="filter-all" class="filter-input" checked>
+        <input type="radio" name="work-filter" id="filter-pixel" class="filter-input">
+        <input type="radio" name="work-filter" id="filter-other" class="filter-input">
+
+        <div class="filter-bar">
+          <h2 id="catalog-heading" class="sr-only">Project Cards</h2>
+          <div class="filter-tabs" role="group" aria-label="Filter projects by category">
+            <label for="filter-all" class="filter-tab">All Works (04)</label>
+            <label for="filter-pixel" class="filter-tab">1-Bit Pixel Art (03)</label>
+            <label for="filter-other" class="filter-tab">Other Works (01)</label>
+          </div>
+          <span class="mono">Hover any tile to invert 1-bit state</span>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Card 01 -->
+          <article class="work-card" data-cat="pixel">
+            <div class="card-media">
+              <!-- REPLACE: Project 01 preview image -->
+              <img src="images/project-01.png" alt="1-bit isometric block architecture placeholder artwork for Project 01" width="640" height="420">
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <span class="tag">1-Bit Pixel Art</span>
+                <span class="mono">PRJ-01</span>
+              </div>
+              <!-- REPLACE: Project 01 title and description -->
+              <h3>Placeholder Environment Pack</h3>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, built on modular 1-bit isometric tiles.</p>
+            </div>
+            <div class="card-meta">
+              <span>Canvas: 128 &times; 84 px</span>
+              <span>Status: Placeholder</span>
+            </div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="work-card" data-cat="pixel">
+            <div class="card-media">
+              <!-- REPLACE: Project 02 preview image -->
+              <img src="images/project-02.png" alt="1-bit UI tileset and icon sheet placeholder artwork for Project 02" width="640" height="420">
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <span class="tag">1-Bit Pixel Art</span>
+                <span class="mono">PRJ-02</span>
+              </div>
+              <!-- REPLACE: Project 02 title and description -->
+              <h3>Monochrome UI &amp; Icon Tileset</h3>
+              <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat for retro interfaces and indie HUDs.</p>
+            </div>
+            <div class="card-meta">
+              <span>Grid: 16 &times; 16 px</span>
+              <span>Status: Placeholder</span>
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="work-card" data-cat="pixel">
+            <div class="card-media">
+              <!-- REPLACE: Project 03 preview image -->
+              <img src="images/project-03.png" alt="1-bit character walk-cycle sprite sheet placeholder for Project 03" width="640" height="420">
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <span class="tag">1-Bit Pixel Art</span>
+                <span class="mono">PRJ-03</span>
+              </div>
+              <!-- REPLACE: Project 03 title and description -->
+              <h3>Character Sprites &amp; Loops</h3>
+              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur, featuring four-frame silhouette motion cycles.</p>
+            </div>
+            <div class="card-meta">
+              <span>Frames: 4&ndash;8 Cycle</span>
+              <span>Status: Placeholder</span>
+            </div>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="work-card" data-cat="other">
+            <div class="card-media">
+              <!-- REPLACE: Project 04 preview image -->
+              <img src="images/project-04.png" alt="1-bit technical waveform schematic placeholder for Project 04" width="640" height="420">
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <span class="tag">Other Works</span>
+                <span class="mono">PRJ-04</span>
+              </div>
+              <!-- REPLACE: Project 04 title and description -->
+              <h3>Experimental Build / Side Project</h3>
+              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Reserved for your non-pixel-art project.</p>
+            </div>
+            <div class="card-meta">
+              <span>Type: Prototype</span>
+              <span>Status: Placeholder</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Required HTML Table: Scope, Specs & Schedule Matrix -->
+      <section class="matrix-section" aria-labelledby="matrix-heading">
+        <span class="kicker">03.2 // Specifications &amp; Availability</span>
+        <h2 id="matrix-heading">Commission &amp; Project Matrix</h2>
+        <!-- REPLACE: Table introduction note -->
+        <p class="matrix-intro">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. All figures below are placeholder ranges ready to be replaced with your real commission tiers or project deliverables.
+        </p>
+
+        <div class="table-scroll">
+          <table id="work-matrix">
+            <caption>Table 01 — Placeholder project scope, native canvas sizes, and turnaround schedule</caption>
+            <thead>
+              <tr>
+                <th scope="col">Deliverable</th>
+                <th scope="col">Discipline</th>
+                <th scope="col">Native Grid</th>
+                <th scope="col">Est. Turnaround</th>
+                <th scope="col">Placeholder Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Single 1-Bit Plate</th>
+                <td>Illustration</td>
+                <td class="mono">128 &times; 128 px</td>
+                <td class="mono">2&ndash;3 Days</td>
+                <td class="mono">TBD / Slot A</td>
+              </tr>
+              <tr>
+                <th scope="row">Sprite Sheet Loop</th>
+                <td>Animation</td>
+                <td class="mono">32 &times; 32 px (&times;6)</td>
+                <td class="mono">3&ndash;5 Days</td>
+                <td class="mono">TBD / Slot B</td>
+              </tr>
+              <tr>
+                <th scope="row">Modular Tileset</th>
+                <td>Game Assets</td>
+                <td class="mono">16 &times; 16 px Grid</td>
+                <td class="mono">1&ndash;2 Weeks</td>
+                <td class="mono">TBD / Slot C</td>
+              </tr>
+              <tr>
+                <th scope="row">Custom Web / Tool</th>
+                <td>Other Works</td>
+                <td class="mono">Responsive Spec</td>
+                <td class="mono">1&ndash;3 Weeks</td>
+                <td class="mono">TBD / Slot D</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Site Footer -->
+    <footer id="site-footer" class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-cell">
+          <div class="footer-title">Sevilla — 1-Bit Monograph</div>
+          <div>Lorem ipsum dolor sit amet. Built strictly with semantic HTML5 and CSS3.</div>
+        </div>
+
+        <div class="footer-cell">
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Projects</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-cell">
+          <a href="#top" class="back-top">Top &uarr;</a>
+          <div>&copy; 2026 Sevilla &middot; IPT101</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Sevilla 1-Bit Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <!-- Pure-CSS 1-Bit Palette Switcher Inputs -->
+  <input type="radio" name="palette" id="pal-volt" class="palette-input" checked>
+  <input type="radio" name="palette" id="pal-ink" class="palette-input">
+  <input type="radio" name="palette" id="pal-signal" class="palette-input">
+  <input type="radio" name="palette" id="pal-proof" class="palette-input">
+
+  <div class="site-shell">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- Shared Site Header & Navigation -->
+    <header id="site-header" class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand-link">
+          <img src="images/logo-mark.png" alt="Sevilla 1-bit mosaic monogram" class="brand-mark" width="34" height="34">
+          <span class="brand-text">
+            <span class="brand-name">Sevilla</span>
+            <span class="brand-sub">1-Bit &amp; Works</span>
+          </span>
+        </a>
+
+        <input type="checkbox" id="nav-toggle" class="toggle-input" aria-label="Toggle navigation menu">
+        <label for="nav-toggle" class="nav-toggle-label">Menu</label>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html" class="nav-link"><span class="nav-index">01</span>Home</a></li>
+            <li><a href="about.html" class="nav-link"><span class="nav-index">02</span>About</a></li>
+            <li><a href="services.html" class="nav-link"><span class="nav-index">03</span>Projects</a></li>
+            <li><a href="gallery.html" class="nav-link"><span class="nav-index">04</span>Gallery</a></li>
+            <li><a href="contact.html" class="nav-link is-active" aria-current="page"><span class="nav-index">05</span>Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="palette-bar" role="group" aria-label="1-bit ink palette switcher">
+          <span class="palette-title">1-Bit Ink</span>
+          <label for="pal-volt" class="pal-btn" title="Fluorescent Volt on Deep Ink">Volt</label>
+          <label for="pal-ink" class="pal-btn" title="Inverted Night Mode">Ink</label>
+          <label for="pal-signal" class="pal-btn" title="Signal Vermilion on Midnight">Sig</label>
+          <label for="pal-proof" class="pal-btn" title="Archival Proof Paper">Proof</label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main id="main-content" class="container page-band">
+      <section class="page-masthead" aria-labelledby="contact-heading">
+        <div class="masthead-main">
+          <span class="kicker">Section 05 // Direct Correspondence</span>
+          <h1 id="contact-heading">Start a <em>Brief</em></h1>
+        </div>
+        <div class="masthead-aside dither-field">
+          <span class="tag tag-solid">Inquiries Open</span>
+          <!-- REPLACE: Your availability note -->
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Reach out for 1-bit pixel commissions, collaborations, or project inquiries.</p>
+        </div>
+      </section>
+
+      <div class="dither-band" aria-hidden="true"></div>
+
+      <!-- Split Contact Placard & Form -->
+      <div class="contact-layout">
+        <!-- Contact Details Column -->
+        <aside id="studio-placard" aria-labelledby="details-heading">
+          <div>
+            <span class="kicker">05.1 // Studio Placard</span>
+            <h2 id="details-heading">Contact Details</h2>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-label">Address</span>
+                <!-- REPLACE: Your preferred city/address placeholder -->
+                <span class="contact-value">Tagbilaran City, Bohol, Philippines (Placeholder)</span>
+              </li>
+              <li>
+                <span class="contact-label">Email</span>
+                <!-- REPLACE: Your real email address -->
+                <a href="mailto:hello@example.com" class="contact-value">hello@example.com</a>
+              </li>
+              <li>
+                <span class="contact-label">Phone</span>
+                <!-- REPLACE: Your contact phone placeholder -->
+                <span class="contact-value">+63 900 000 0000 (Placeholder)</span>
+              </li>
+              <li>
+                <span class="contact-label">GitHub</span>
+                <span class="contact-value">@canto-xiii-sevilla</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="placard-note dither-field">
+            <strong>Response Window //</strong> Lorem ipsum dolor sit amet. Typical replies within 24&ndash;48 hours (PST / UTC+8).
+          </div>
+        </aside>
+
+        <!-- Inquiry Form Column -->
+        <section class="form-panel" aria-labelledby="form-heading">
+          <span class="kicker">05.2 // Project Inquiry Form</span>
+          <h2 id="form-heading">Send a Message</h2>
+          <p class="form-intro">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Complete the fields below to outline your project scope or commission idea.
+          </p>
+
+          <!-- Pure-CSS :target confirmation state on form submit -->
+          <div id="submitted" role="status">
+            <strong>INQUIRY DRAFT CAPTURED //</strong> Form validation passed. Because this portfolio runs strictly on pure HTML and CSS without JavaScript or a backend server, no network email was sent.
+          </div>
+
+          <form id="contact-form" action="#submitted" method="get">
+            <div class="field">
+              <label for="sender-name">Full Name</label>
+              <input type="text" id="sender-name" name="name" placeholder="Juan Dela Cruz" required>
+            </div>
+
+            <div class="field">
+              <label for="sender-email">Email Address</label>
+              <input type="email" id="sender-email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="field field-full">
+              <label for="inquiry-type">Inquiry Category</label>
+              <select id="inquiry-type" name="inquiry_type" required>
+                <option value="" disabled selected>Select a topic...</option>
+                <option value="1bit-commission">1-Bit Pixel Art Commission</option>
+                <option value="tileset-sprites">Game Tileset or Sprite Sheet</option>
+                <option value="other-project">Other Creative / Technical Project</option>
+                <option value="general">General Question / Collaboration</option>
+              </select>
+            </div>
+
+            <div class="field field-full">
+              <label for="sender-message">Project Details / Message</label>
+              <textarea id="sender-message" name="message" placeholder="Describe your canvas dimensions, references, timeline, or idea..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn">Submit Inquiry &rarr;</button>
+              <span class="form-hint">All fields required &middot; Pure HTML5 validation</span>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- Shared Site Footer -->
+    <footer id="site-footer" class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-cell">
+          <div class="footer-title">Sevilla — 1-Bit Monograph</div>
+          <div>Lorem ipsum dolor sit amet. Built strictly with semantic HTML5 and CSS3.</div>
+        </div>
+
+        <div class="footer-cell">
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Projects</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-cell">
+          <a href="#top" class="back-top">Top &uarr;</a>
+          <div>&copy; 2026 Sevilla &middot; IPT101</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

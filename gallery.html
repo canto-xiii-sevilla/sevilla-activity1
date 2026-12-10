@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Sevilla 1-Bit Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <!-- Pure-CSS 1-Bit Palette Switcher Inputs -->
+  <input type="radio" name="palette" id="pal-volt" class="palette-input" checked>
+  <input type="radio" name="palette" id="pal-ink" class="palette-input">
+  <input type="radio" name="palette" id="pal-signal" class="palette-input">
+  <input type="radio" name="palette" id="pal-proof" class="palette-input">
+
+  <div class="site-shell">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- Shared Site Header & Navigation -->
+    <header id="site-header" class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand-link">
+          <img src="images/logo-mark.png" alt="Sevilla 1-bit mosaic monogram" class="brand-mark" width="34" height="34">
+          <span class="brand-text">
+            <span class="brand-name">Sevilla</span>
+            <span class="brand-sub">1-Bit &amp; Works</span>
+          </span>
+        </a>
+
+        <input type="checkbox" id="nav-toggle" class="toggle-input" aria-label="Toggle navigation menu">
+        <label for="nav-toggle" class="nav-toggle-label">Menu</label>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a href="index.html" class="nav-link"><span class="nav-index">01</span>Home</a></li>
+            <li><a href="about.html" class="nav-link"><span class="nav-index">02</span>About</a></li>
+            <li><a href="services.html" class="nav-link"><span class="nav-index">03</span>Projects</a></li>
+            <li><a href="gallery.html" class="nav-link is-active" aria-current="page"><span class="nav-index">04</span>Gallery</a></li>
+            <li><a href="contact.html" class="nav-link"><span class="nav-index">05</span>Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="palette-bar" role="group" aria-label="1-bit ink palette switcher">
+          <span class="palette-title">1-Bit Ink</span>
+          <label for="pal-volt" class="pal-btn" title="Fluorescent Volt on Deep Ink">Volt</label>
+          <label for="pal-ink" class="pal-btn" title="Inverted Night Mode">Ink</label>
+          <label for="pal-signal" class="pal-btn" title="Signal Vermilion on Midnight">Sig</label>
+          <label for="pal-proof" class="pal-btn" title="Archival Proof Paper">Proof</label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main id="main-content" class="container page-band">
+      <section class="page-masthead" aria-labelledby="gallery-heading">
+        <div class="masthead-main">
+          <span class="kicker">Section 04 // 1-Bit Archive</span>
+          <h1 id="gallery-heading">Contact <em>Sheet</em></h1>
+        </div>
+        <div class="masthead-aside dither-field">
+          <span class="tag tag-solid">8 Placeholder Plates</span>
+          <p>Select any artwork tile below to open the pure-CSS sprite inspector with 2&times; zoom and pixel-grid controls.</p>
+        </div>
+      </section>
+
+      <div class="dither-band" aria-hidden="true"></div>
+
+      <!-- 8-Plate Contact Sheet Grid (<figure> + <figcaption>) -->
+      <section class="gallery-section" aria-labelledby="plates-heading">
+        <div class="gallery-bar">
+          <h2 id="plates-heading">Archive Plates 01&ndash;08</h2>
+          <span class="tag">Click Plate to Inspect</span>
+        </div>
+
+        <div id="gallery-grid">
+          <!-- Plate 01 -->
+          <figure class="gallery-tile">
+            <a href="#plate-01" class="tile-link" aria-label="Inspect Plate 01: Monolith Study">
+              <!-- REPLACE: Swap images/gallery-01.png with your real 1-bit pixel art -->
+              <img src="images/gallery-01.png" alt="1-bit pixel art placeholder plate 01 depicting a dark monolith in dithered fog" width="560" height="560">
+              <span class="inspect-badge">Inspect +</span>
+            </a>
+            <figcaption>
+              <span class="caption-title">01. Monolith in Fog</span>
+              <span class="caption-meta">112 &times; 112 px &middot; Lorem ipsum</span>
+            </figcaption>
+          </figure>
+
+          <!-- Plate 02 -->
+          <figure class="gallery-tile">
+            <a href="#plate-02" class="tile-link" aria-label="Inspect Plate 02: Coastal Beacon">
+              <!-- REPLACE: Swap images/gallery-02.png with your real 1-bit pixel art -->
+              <img src="images/gallery-02.png" alt="1-bit pixel art placeholder plate 02 depicting a coastal lighthouse beam over dithered waves" width="560" height="560">
+              <span class="inspect-badge">Inspect +</span>
+            </a>
+            <figcaption>
+              <span class="caption-title">02. Coastal Beacon</span>
+              <span class="caption-meta">112 &times; 112 px &middot; Dolor sit</span>
+            </figcaption>
+          </figure>
+
+          <!-- Plate 03 -->
+          <figure class="gallery-tile">
+            <a href="#plate-03" class="tile-link" aria-label="Inspect Plate 03: Concentric Portal">
+              <!-- REPLACE: Swap images/gallery-03.png with your real 1-bit pixel art -->
+              <img src="images/gallery-03.png" alt="1-bit pixel art placeholder plate 03 depicting concentric Bayer dithered rings" width="560" height="560">
+              <span class="inspect-badge">Inspect +</span>
+            </a>
+            <figcaption>
+              <span class="caption-title">03. Bayer Portal</span>
+              <span class="caption-meta">112 &times; 112 px &middot; Amet elit</span>
+            </figcaption>
+          </figure>
+
+          <!-- Plate 04 -->
+          <figure class="gallery-tile">
+            <a href="#plate-04" class="tile-link" aria-label="Inspect Plate 04: Stepped Shrine">
+              <!-- REPLACE: Swap images/gallery-04.png with your real 1-bit pixel art -->
+              <img src="images/gallery-04.png" alt="1-bit pixel art placeholder plate 04 depicting stepped shrine stairs beneath a pale moon" width="560" height="560">
+              <span class="inspect-badge">Inspect +</span>
+            </a>
+            <figcaption>
+              <span class="caption-title">04. Stepped Shrine</span>
+              <span class="caption-meta">112 &times; 112 px &middot; Sed tempor</span>
+            </figcaption>
+          </figure>
+
+          <!-- Plate 05 -->
+          <figure class="gallery-tile">
+            <a href="#plate-05" class="tile-link" aria-label="Inspect Plate 05: Night Facade">
+              <!-- REPLACE: Swap images/gallery-05.png with your real 1-bit pixel art -->
+              <img src="images/gallery-05.png" alt="1-bit pixel art placeholder plate 05 depicting illuminated apartment windows at night" width="560" height="560">
+              <span class="inspect-badge">Inspect +</span>
+            </a>
+            <figcaption>
+              <span class="caption-title">05. Night Facade</span>
+              <span class="caption-meta">112 &times; 112 px &middot; Ut labore</span>
+            </figcaption>
+          </figure>
+
+          <!-- Plate 06 -->
+          <figure class="gallery-tile">
+            <a href="#plate-06" class="tile-link" aria-label="Inspect Plate 06: Mosaic Weave">
+              <!-- REPLACE: Swap images/gallery-06.png with your real 1-bit pixel art -->
+              <img src="images/gallery-06.png" alt="1-bit pixel art placeholder plate 06 depicting a diagonal geometric mosaic weave" width="560" height="560">
+              <span class="inspect-badge">Inspect +</span>
+            </a>
+            <figcaption>
+              <span class="caption-title">06. Diagonal Weave</span>
+              <span class="caption-meta">112 &times; 112 px &middot; Magna aliqua</span>
+            </figcaption>
+          </figure>
+
+          <!-- Plate 07 -->
+          <figure class="gallery-tile">
+            <a href="#plate-07" class="tile-link" aria-label="Inspect Plate 07: Sunburst Peak">
+              <!-- REPLACE: Swap images/gallery-07.png with your real 1-bit pixel art -->
+              <img src="images/gallery-07.png" alt="1-bit pixel art placeholder plate 07 depicting a silhouetted mountain peak against dithered rays" width="560" height="560">
+              <span class="inspect-badge">Inspect +</span>
+            </a>
+            <figcaption>
+              <span class="caption-title">07. Sunburst Peak</span>
+              <span class="caption-meta">112 &times; 112 px &middot; Minim veniam</span>
+            </figcaption>
+          </figure>
+
+          <!-- Plate 08 -->
+          <figure class="gallery-tile">
+            <a href="#plate-08" class="tile-link" aria-label="Inspect Plate 08: Isometric Cube">
+              <!-- REPLACE: Swap images/gallery-08.png with your real 1-bit pixel art -->
+              <img src="images/gallery-08.png" alt="1-bit pixel art placeholder plate 08 depicting a three-tone dithered isometric cube" width="560" height="560">
+              <span class="inspect-badge">Inspect +</span>
+            </a>
+            <figcaption>
+              <span class="caption-title">08. Isometric Cube</span>
+              <span class="caption-meta">112 &times; 112 px &middot; Quis nostrud</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           PURE-CSS :TARGET SPRITE INSPECTOR LIGHTBOXES (PLATES 01 - 08)
+           ================================================================ -->
+      <div id="plate-01" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-01">
+        <div class="lightbox-dialog">
+          <div class="lightbox-header">
+            <h3 id="lb-title-01">Plate 01 — Monolith in Fog</h3>
+            <a href="#gallery-grid" class="lb-close">Close &times;</a>
+          </div>
+          <input type="checkbox" id="zoom-01" class="toggle-input lb-zoom-toggle">
+          <input type="checkbox" id="grid-01" class="toggle-input lb-grid-toggle">
+          <div class="lightbox-controls">
+            <span class="mono">112 &times; 112 px &middot; 1-Bit Placeholder</span>
+            <div class="lb-toggle-group">
+              <label for="zoom-01" class="lb-btn lb-zoom-label">2&times; Zoom</label>
+              <label for="grid-01" class="lb-btn lb-grid-label">Pixel Grid</label>
+            </div>
+          </div>
+          <div class="lightbox-stage dither-field">
+            <div class="lb-canvas">
+              <img src="images/gallery-01.png" alt="Enlarged view of Plate 01: 1-bit monolith in dithered fog" width="560" height="560">
+              <div class="lb-grid-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="lightbox-footer">
+            <p class="lb-caption-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder notes for your first 1-bit piece.</p>
+            <div class="lb-nav">
+              <a href="#plate-08" class="lb-btn">&larr; Prev</a>
+              <a href="#plate-02" class="lb-btn">Next &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="plate-02" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-02">
+        <div class="lightbox-dialog">
+          <div class="lightbox-header">
+            <h3 id="lb-title-02">Plate 02 — Coastal Beacon</h3>
+            <a href="#gallery-grid" class="lb-close">Close &times;</a>
+          </div>
+          <input type="checkbox" id="zoom-02" class="toggle-input lb-zoom-toggle">
+          <input type="checkbox" id="grid-02" class="toggle-input lb-grid-toggle">
+          <div class="lightbox-controls">
+            <span class="mono">112 &times; 112 px &middot; 1-Bit Placeholder</span>
+            <div class="lb-toggle-group">
+              <label for="zoom-02" class="lb-btn lb-zoom-label">2&times; Zoom</label>
+              <label for="grid-02" class="lb-btn lb-grid-label">Pixel Grid</label>
+            </div>
+          </div>
+          <div class="lightbox-stage dither-field">
+            <div class="lb-canvas">
+              <img src="images/gallery-02.png" alt="Enlarged view of Plate 02: 1-bit coastal lighthouse beam" width="560" height="560">
+              <div class="lb-grid-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="lightbox-footer">
+            <p class="lb-caption-text">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Placeholder notes for Plate 02.</p>
+            <div class="lb-nav">
+              <a href="#plate-01" class="lb-btn">&larr; Prev</a>
+              <a href="#plate-03" class="lb-btn">Next &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="plate-03" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-03">
+        <div class="lightbox-dialog">
+          <div class="lightbox-header">
+            <h3 id="lb-title-03">Plate 03 — Bayer Portal</h3>
+            <a href="#gallery-grid" class="lb-close">Close &times;</a>
+          </div>
+          <input type="checkbox" id="zoom-03" class="toggle-input lb-zoom-toggle">
+          <input type="checkbox" id="grid-03" class="toggle-input lb-grid-toggle">
+          <div class="lightbox-controls">
+            <span class="mono">112 &times; 112 px &middot; 1-Bit Placeholder</span>
+            <div class="lb-toggle-group">
+              <label for="zoom-03" class="lb-btn lb-zoom-label">2&times; Zoom</label>
+              <label for="grid-03" class="lb-btn lb-grid-label">Pixel Grid</label>
+            </div>
+          </div>
+          <div class="lightbox-stage dither-field">
+            <div class="lb-canvas">
+              <img src="images/gallery-03.png" alt="Enlarged view of Plate 03: concentric 1-bit Bayer dithered rings" width="560" height="560">
+              <div class="lb-grid-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="lightbox-footer">
+            <p class="lb-caption-text">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Placeholder notes for Plate 03.</p>
+            <div class="lb-nav">
+              <a href="#plate-02" class="lb-btn">&larr; Prev</a>
+              <a href="#plate-04" class="lb-btn">Next &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="plate-04" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-04">
+        <div class="lightbox-dialog">
+          <div class="lightbox-header">
+            <h3 id="lb-title-04">Plate 04 — Stepped Shrine</h3>
+            <a href="#gallery-grid" class="lb-close">Close &times;</a>
+          </div>
+          <input type="checkbox" id="zoom-04" class="toggle-input lb-zoom-toggle">
+          <input type="checkbox" id="grid-04" class="toggle-input lb-grid-toggle">
+          <div class="lightbox-controls">
+            <span class="mono">112 &times; 112 px &middot; 1-Bit Placeholder</span>
+            <div class="lb-toggle-group">
+              <label for="zoom-04" class="lb-btn lb-zoom-label">2&times; Zoom</label>
+              <label for="grid-04" class="lb-btn lb-grid-label">Pixel Grid</label>
+            </div>
+          </div>
+          <div class="lightbox-stage dither-field">
+            <div class="lb-canvas">
+              <img src="images/gallery-04.png" alt="Enlarged view of Plate 04: stepped 1-bit shrine beneath moon" width="560" height="560">
+              <div class="lb-grid-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="lightbox-footer">
+            <p class="lb-caption-text">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum. Placeholder notes for Plate 04.</p>
+            <div class="lb-nav">
+              <a href="#plate-03" class="lb-btn">&larr; Prev</a>
+              <a href="#plate-05" class="lb-btn">Next &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="plate-05" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-05">
+        <div class="lightbox-dialog">
+          <div class="lightbox-header">
+            <h3 id="lb-title-05">Plate 05 — Night Facade</h3>
+            <a href="#gallery-grid" class="lb-close">Close &times;</a>
+          </div>
+          <input type="checkbox" id="zoom-05" class="toggle-input lb-zoom-toggle">
+          <input type="checkbox" id="grid-05" class="toggle-input lb-grid-toggle">
+          <div class="lightbox-controls">
+            <span class="mono">112 &times; 112 px &middot; 1-Bit Placeholder</span>
+            <div class="lb-toggle-group">
+              <label for="zoom-05" class="lb-btn lb-zoom-label">2&times; Zoom</label>
+              <label for="grid-05" class="lb-btn lb-grid-label">Pixel Grid</label>
+            </div>
+          </div>
+          <div class="lightbox-stage dither-field">
+            <div class="lb-canvas">
+              <img src="images/gallery-05.png" alt="Enlarged view of Plate 05: 1-bit illuminated night building facade" width="560" height="560">
+              <div class="lb-grid-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="lightbox-footer">
+            <p class="lb-caption-text">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia. Placeholder notes for Plate 05.</p>
+            <div class="lb-nav">
+              <a href="#plate-04" class="lb-btn">&larr; Prev</a>
+              <a href="#plate-06" class="lb-btn">Next &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="plate-06" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-06">
+        <div class="lightbox-dialog">
+          <div class="lightbox-header">
+            <h3 id="lb-title-06">Plate 06 — Diagonal Weave</h3>
+            <a href="#gallery-grid" class="lb-close">Close &times;</a>
+          </div>
+          <input type="checkbox" id="zoom-06" class="toggle-input lb-zoom-toggle">
+          <input type="checkbox" id="grid-06" class="toggle-input lb-grid-toggle">
+          <div class="lightbox-controls">
+            <span class="mono">112 &times; 112 px &middot; 1-Bit Placeholder</span>
+            <div class="lb-toggle-group">
+              <label for="zoom-06" class="lb-btn lb-zoom-label">2&times; Zoom</label>
+              <label for="grid-06" class="lb-btn lb-grid-label">Pixel Grid</label>
+            </div>
+          </div>
+          <div class="lightbox-stage dither-field">
+            <div class="lb-canvas">
+              <img src="images/gallery-06.png" alt="Enlarged view of Plate 06: 1-bit diagonal mosaic weave pattern" width="560" height="560">
+              <div class="lb-grid-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="lightbox-footer">
+            <p class="lb-caption-text">Curabitur pretium tincidunt lacus, nulla gravida orci a odio. Placeholder notes for Plate 06.</p>
+            <div class="lb-nav">
+              <a href="#plate-05" class="lb-btn">&larr; Prev</a>
+              <a href="#plate-07" class="lb-btn">Next &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="plate-07" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-07">
+        <div class="lightbox-dialog">
+          <div class="lightbox-header">
+            <h3 id="lb-title-07">Plate 07 — Sunburst Peak</h3>
+            <a href="#gallery-grid" class="lb-close">Close &times;</a>
+          </div>
+          <input type="checkbox" id="zoom-07" class="toggle-input lb-zoom-toggle">
+          <input type="checkbox" id="grid-07" class="toggle-input lb-grid-toggle">
+          <div class="lightbox-controls">
+            <span class="mono">112 &times; 112 px &middot; 1-Bit Placeholder</span>
+            <div class="lb-toggle-group">
+              <label for="zoom-07" class="lb-btn lb-zoom-label">2&times; Zoom</label>
+              <label for="grid-07" class="lb-btn lb-grid-label">Pixel Grid</label>
+            </div>
+          </div>
+          <div class="lightbox-stage dither-field">
+            <div class="lb-canvas">
+              <img src="images/gallery-07.png" alt="Enlarged view of Plate 07: 1-bit mountain silhouette with radial dither" width="560" height="560">
+              <div class="lb-grid-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="lightbox-footer">
+            <p class="lb-caption-text">Nullam varius, turpis et commodo pharetra, est eros bibendum elit. Placeholder notes for Plate 07.</p>
+            <div class="lb-nav">
+              <a href="#plate-06" class="lb-btn">&larr; Prev</a>
+              <a href="#plate-08" class="lb-btn">Next &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="plate-08" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title-08">
+        <div class="lightbox-dialog">
+          <div class="lightbox-header">
+            <h3 id="lb-title-08">Plate 08 — Isometric Cube</h3>
+            <a href="#gallery-grid" class="lb-close">Close &times;</a>
+          </div>
+          <input type="checkbox" id="zoom-08" class="toggle-input lb-zoom-toggle">
+          <input type="checkbox" id="grid-08" class="toggle-input lb-grid-toggle">
+          <div class="lightbox-controls">
+            <span class="mono">112 &times; 112 px &middot; 1-Bit Placeholder</span>
+            <div class="lb-toggle-group">
+              <label for="zoom-08" class="lb-btn lb-zoom-label">2&times; Zoom</label>
+              <label for="grid-08" class="lb-btn lb-grid-label">Pixel Grid</label>
+            </div>
+          </div>
+          <div class="lightbox-stage dither-field">
+            <div class="lb-canvas">
+              <img src="images/gallery-08.png" alt="Enlarged view of Plate 08: 1-bit isometric cube with three-tone dithering" width="560" height="560">
+              <div class="lb-grid-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="lightbox-footer">
+            <p class="lb-caption-text">Integer in mauris eu nibh euismod gravida. Duis ac tellus et risus vulputate vehicula. Placeholder notes for Plate 08.</p>
+            <div class="lb-nav">
+              <a href="#plate-07" class="lb-btn">&larr; Prev</a>
+              <a href="#plate-01" class="lb-btn">Next &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Shared Site Footer -->
+    <footer id="site-footer" class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-cell">
+          <div class="footer-title">Sevilla — 1-Bit Monograph</div>
+          <div>Lorem ipsum dolor sit amet. Built strictly with semantic HTML5 and CSS3.</div>
+        </div>
+
+        <div class="footer-cell">
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Projects</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-cell">
+          <a href="#top" class="back-top">Top &uarr;</a>
+          <div>&copy; 2026 Sevilla &middot; IPT101</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
