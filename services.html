@@ -9,11 +9,11 @@
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Shared Site Header & Navigation -->
+  <!-- Shared Right-Edge Vertical Manga Book Spine (<header> + <nav>) -->
   <header id="site-header">
     <div class="header-bar">
       <a href="index.html" class="brand-mark-link">
-        <img src="images/logo-mark.png" alt="96 crimson pixel hanko seal" class="brand-stamp" width="38" height="38">
+        <img src="images/logo-mark.png" alt="96 crimson pixel hanko seal" class="brand-stamp" width="40" height="40">
         <span class="brand-wordmark">Chakeyy96</span>
       </a>
 
@@ -29,14 +29,16 @@
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
       </nav>
+
+      <span class="spine-vol" aria-hidden="true">Vol. 01</span>
     </div>
   </header>
 
-  <!-- Main Content: Pure 1-Bit Pixel Art Panels + Sumi-Ink Commission Matrix -->
+  <!-- Main Content: Accordion-Blade Manga Panels + Tankobon Back-Cover Colophon Table -->
   <main id="main-content">
     <div class="tonbo-row" aria-hidden="true">
-      <span class="tonbo-mark">Ch. 03</span>
-      <span class="tonbo-mark tonbo-mark-right">Series &amp; Rates</span>
+      <span class="tonbo-mark">p.05 &mdash; Ch. 03</span>
+      <span class="tonbo-mark tonbo-mark-right">Series &amp; Rates &mdash; p.06</span>
     </div>
 
     <section class="chapter-banner" aria-labelledby="works-title">
@@ -47,7 +49,7 @@
           <h1 id="works-title" class="reveal-slice">Works<span class="red-dot">.</span></h1>
         </div>
         <!-- REPLACE: Short overview of your pixel art series & commissions -->
-        <p class="chapter-lead-note">Lorem ipsum dolor sit amet — 1-bit scenes, cover plates, tilesets, and frame-by-frame sprite animation.</p>
+        <p class="chapter-lead-note">Lorem ipsum dolor sit amet — hover any blade below to widen the panel, or inspect commission specs.</p>
       </div>
     </section>
 
@@ -55,7 +57,7 @@
       <div class="tone-wash tone-wash-right" aria-hidden="true"></div>
       <h2 id="series-heading" class="sr-only">Selected Pixel Art Series</h2>
 
-      <!-- Category Filter Radios -->
+      <!-- Radio Category Filters -->
       <input type="radio" name="work-cat" id="cat-all" class="filter-input" checked>
       <input type="radio" name="work-cat" id="cat-scenes" class="filter-input">
       <input type="radio" name="work-cat" id="cat-sprites" class="filter-input">
@@ -66,78 +68,93 @@
           <label for="cat-scenes" class="filter-label">Scenes &amp; Covers</label>
           <label for="cat-sprites" class="filter-label">Sprites &amp; Tiles</label>
         </div>
-        <span class="pixel-meta">04 Selected Series</span>
+        <span class="pixel-meta">Hover Blade to Expand</span>
       </div>
 
-      <!-- Staggered Asymmetric Manga Panel Grid -->
-      <div class="manga-projects-grid">
-        <!-- Panel 01: Wide Establishing Scene -->
-        <article class="project-panel panel-wide" data-cat="scenes">
-          <div class="panel-img">
+      <!-- Expanding Accordion-Blade Flexbox Manga Panels -->
+      <div class="blade-strip">
+        <!-- Blade 01 -->
+        <article class="blade-panel" data-cat="scenes" tabindex="0">
+          <div class="blade-media">
             <!-- REPLACE: Series 01 artwork -->
             <img src="images/project-01.png" alt="1-bit manga canyon bridge silhouetted with radial speed lines" width="720" height="440">
-            <span class="panel-tag">1-Bit Scene</span>
           </div>
-          <div class="panel-copy">
+          <div class="blade-top-bar">
+            <span class="blade-index">01</span>
+            <span class="blade-tag">1-Bit Scene</span>
+          </div>
+          <div class="blade-drawer">
             <!-- REPLACE: Series 01 title & description -->
             <h3>Canyon Crossing</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, built from severe black cliff silhouettes and thin cable perspective.</p>
+            <p class="blade-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Severe black cliff silhouettes and thin cable perspective across a deep monochrome ravine.</p>
           </div>
         </article>
 
-        <!-- Panel 02: Tall Vertical Tileset Study -->
-        <article class="project-panel panel-tall" data-cat="sprites">
-          <div class="panel-img">
+        <!-- Blade 02 -->
+        <article class="blade-panel" data-cat="sprites" tabindex="0">
+          <div class="blade-media">
             <!-- REPLACE: Series 02 artwork -->
             <img src="images/project-02.png" alt="Tall vertical 1-bit illustration of dark shrine gates framing a blinding stair light shaft" width="400" height="680">
-            <span class="panel-tag">Modular Tileset</span>
           </div>
-          <div class="panel-copy">
+          <div class="blade-top-bar">
+            <span class="blade-index">02</span>
+            <span class="blade-tag">Modular Tileset</span>
+          </div>
+          <div class="blade-drawer">
             <!-- REPLACE: Series 02 title & description -->
             <h3>Ascending Gates</h3>
-            <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat across repeating 16&times;16 monochrome environment tiles.</p>
+            <p class="blade-desc">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris across repeating 16&times;16 monochrome environment tiles and vertical shafts.</p>
           </div>
         </article>
 
-        <!-- Panel 03: Compact Action Sprite FX -->
-        <article class="project-panel panel-compact" data-cat="sprites">
-          <div class="panel-img">
+        <!-- Blade 03 -->
+        <article class="blade-panel" data-cat="sprites" tabindex="0">
+          <div class="blade-media">
             <!-- REPLACE: Series 03 artwork -->
             <img src="images/project-03.png" alt="1-bit white crescent blade slash cutting across a pitch-black frame with halftone sparks" width="480" height="440">
-            <span class="panel-tag">Sprite Loop</span>
           </div>
-          <div class="panel-copy">
+          <div class="blade-top-bar">
+            <span class="blade-index">03</span>
+            <span class="blade-tag">Sprite Loop</span>
+          </div>
+          <div class="blade-drawer">
             <!-- REPLACE: Series 03 title & description -->
             <h3>Blade Arc FX</h3>
-            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+            <p class="blade-desc">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur, animated in razor-sharp 1-bit impact smears.</p>
           </div>
         </article>
 
-        <!-- Panel 04: Horizontal Cover & Key Art -->
-        <article class="project-panel panel-strip" data-cat="scenes">
-          <div class="panel-img">
+        <!-- Blade 04 -->
+        <article class="blade-panel" data-cat="scenes" tabindex="0">
+          <div class="blade-media">
             <!-- REPLACE: Series 04 artwork -->
             <img src="images/project-04.png" alt="1-bit manga cover illustration of a cloaked figure with a windblown scarf before a giant crescent moon" width="720" height="384">
-            <span class="panel-tag">Cover Art</span>
           </div>
-          <div class="panel-copy">
+          <div class="blade-top-bar">
+            <span class="blade-index">04</span>
+            <span class="blade-tag">Cover Art</span>
+          </div>
+          <div class="blade-drawer">
             <!-- REPLACE: Series 04 title & description -->
             <h3>Crescent Watch</h3>
-            <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum, composed for stark monochrome key art.</p>
+            <p class="blade-desc">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum, composed for full-bleed cover plates.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 1-Bit Bayer Dither Transition into Full-Bleed Sumi-Ink Spec Band -->
+    <!-- 1-Bit Bayer Dither Transition into Tankobon Back-Cover Colophon Table -->
     <div class="dither-edge-top" aria-hidden="true"></div>
 
     <section class="ink-band" aria-labelledby="spec-heading">
       <div class="ink-tone-bg" aria-hidden="true"></div>
       <div class="ink-band-inner">
-        <div class="spec-head">
-          <h2 id="spec-heading">Commission Specs<span class="red-dot">.</span></h2>
-          <span class="pixel-meta">Formats &amp; Turnaround</span>
+        <div class="colophon-head">
+          <h2 id="spec-heading">Commission Colophon<span class="red-dot">.</span></h2>
+          <div class="isbn-block" aria-hidden="true">
+            <div class="barcode-bars"></div>
+            <span class="pixel-meta">ISSN 0096-1BIT // VOL.01</span>
+          </div>
         </div>
 
         <div class="table-wrap">

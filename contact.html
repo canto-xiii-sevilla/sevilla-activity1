@@ -9,11 +9,11 @@
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Shared Site Header & Navigation -->
+  <!-- Shared Right-Edge Vertical Manga Book Spine (<header> + <nav>) -->
   <header id="site-header">
     <div class="header-bar">
       <a href="index.html" class="brand-mark-link">
-        <img src="images/logo-mark.png" alt="96 crimson pixel hanko seal" class="brand-stamp" width="38" height="38">
+        <img src="images/logo-mark.png" alt="96 crimson pixel hanko seal" class="brand-stamp" width="40" height="40">
         <span class="brand-wordmark">Chakeyy96</span>
       </a>
 
@@ -29,94 +29,126 @@
           <li><a href="contact.html" class="nav-link is-active" aria-current="page">Contact</a></li>
         </ul>
       </nav>
+
+      <span class="spine-vol" aria-hidden="true">Vol. 01</span>
     </div>
   </header>
 
-  <!-- Main Content: Vertical Spine, Crimson Obi & Commission Inquiry Slip -->
+  <!-- Main Content: Japanese Manga Insert Postcard (Hagaki) -->
   <main id="main-content">
     <div class="tonbo-row" aria-hidden="true">
-      <span class="tonbo-mark">Ch. 05</span>
-      <span class="tonbo-mark tonbo-mark-right">Commissions</span>
+      <span class="tonbo-mark">p.13 &mdash; Insert Card</span>
+      <span class="tonbo-mark tonbo-mark-right">Hagaki &mdash; p.14</span>
     </div>
 
-    <div class="contact-spread">
+    <section class="hagaki-stage" aria-labelledby="postcard-title">
       <div class="tone-wash tone-wash-top" aria-hidden="true"></div>
-      <div class="ghost-bg" aria-hidden="true">V</div>
+      <div class="ghost-bg" aria-hidden="true">POST</div>
 
-      <!-- Giant Vertical Edge-Bleeding Spine Title -->
-      <h1 class="contact-spine">Contact<span class="crimson-mark">.</span></h1>
-
-      <div class="contact-body">
-        <!-- Bold Signal-Crimson Manga Obi Band (Contact Details) -->
-        <aside id="contact-obi" aria-labelledby="obi-heading">
-          <h2 id="obi-heading">Direct Lines</h2>
-          <ul class="obi-details">
-            <li>
-              <span class="obi-key">Address</span>
-              <!-- REPLACE: Your preferred studio city/address -->
-              <span class="obi-val">Tagbilaran City, Bohol, PH</span>
-            </li>
-            <li>
-              <span class="obi-key">Email</span>
-              <!-- REPLACE: Your real email address -->
-              <a href="mailto:hello@example.com" class="obi-val">hello@example.com</a>
-            </li>
-            <li>
-              <span class="obi-key">Phone</span>
-              <!-- REPLACE: Your contact number -->
-              <span class="obi-val">+63 900 000 0000</span>
-            </li>
-          </ul>
-        </aside>
-
-        <!-- Print-Slip Commission Form -->
-        <section class="inquiry-section" aria-labelledby="form-heading">
-          <h2 id="form-heading">Commission Inquiry</h2>
-          <!-- REPLACE: Your availability or commission lead-in -->
-          <p class="inquiry-lead">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Send a brief below for 1-bit pixel illustrations, sprite loops, tilesets, or cover art collaborations.
-          </p>
-
-          <!-- Confirmation Banner -->
-          <div id="sent" role="status">
-            <strong>INQUIRY LOGGED</strong> &mdash; Thank you for reaching out. Your commission brief is ready for review.
+      <div id="hagaki-card">
+        <!-- Postcard Top Bar: Vermilion Postal Boxes + Title + 96 Hanko Stamp Box -->
+        <div class="hagaki-head">
+          <div class="postal-boxes" aria-hidden="true">
+            <span class="postal-box">6</span>
+            <span class="postal-box">3</span>
+            <span class="postal-box">0</span>
+            <span class="postal-dash"></span>
+            <span class="postal-box">0</span>
+            <span class="postal-box">0</span>
+            <span class="postal-box">9</span>
+            <span class="postal-box">6</span>
           </div>
 
-          <form id="contact-form" action="#sent" method="get">
-            <div class="form-field">
-              <label for="sender-name">Name</label>
-              <input type="text" id="sender-name" name="name" placeholder="Your name" required>
+          <div class="hagaki-title-wrap reveal-mask">
+            <h1 id="postcard-title" class="reveal-slice">Post Card<span class="red-dot">.</span></h1>
+            <div class="hagaki-sub">Commission &amp; Correspondence Slip</div>
+          </div>
+
+          <div class="stamp-box">
+            <img src="images/logo-mark.png" alt="96 crimson hanko postage mark" width="44" height="44">
+            <span class="stamp-caption">Stamp</span>
+          </div>
+        </div>
+
+        <!-- Two-Column Postcard Body: Studio Address Left | Inquiry Form Right -->
+        <div class="hagaki-grid">
+          <aside id="hagaki-address" aria-labelledby="address-heading">
+            <div>
+              <h2 id="address-heading">Direct Lines</h2>
+              <!-- REPLACE: Short note on availability -->
+              <p class="hagaki-note">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Reach out for 1-bit pixel illustrations, sprite loops, tilesets, or monochrome cover collaborations.
+              </p>
+
+              <ul class="address-lines">
+                <li>
+                  <span class="addr-key">Address</span>
+                  <!-- REPLACE: Your preferred studio city/address -->
+                  <span class="addr-val">Tagbilaran City, Bohol, Philippines</span>
+                </li>
+                <li>
+                  <span class="addr-key">Email</span>
+                  <!-- REPLACE: Your real email address -->
+                  <a href="mailto:hello@example.com" class="addr-val">hello@example.com</a>
+                </li>
+                <li>
+                  <span class="addr-key">Phone</span>
+                  <!-- REPLACE: Your contact phone number -->
+                  <span class="addr-val">+63 900 000 0000</span>
+                </li>
+              </ul>
             </div>
 
-            <div class="form-field">
-              <label for="sender-email">Email</label>
-              <input type="email" id="sender-email" name="email" placeholder="you@example.com" required>
+            <div class="hagaki-stamp-note">
+              Chakeyy96 Studio // UTC+8<br>
+              Replies within 24&ndash;48 Hours
+            </div>
+          </aside>
+
+          <div class="hagaki-form-wrap">
+            <h2 id="form-heading">Commission Brief</h2>
+
+            <!-- Confirmation Stamp on Form Submit -->
+            <div id="sent" role="status">
+              <strong>POSTCARD LOGGED</strong> &mdash; Thank you for writing. Your commission brief is queued for review.
             </div>
 
-            <div class="form-field full">
-              <label for="inquiry-topic">Commission Type</label>
-              <select id="inquiry-topic" name="topic" required>
-                <option value="" disabled selected>Select a commission format...</option>
-                <option value="1bit-plate">1-Bit Scene / Illustration Plate</option>
-                <option value="sprite-loop">Character Sprites &amp; Animation Loop</option>
-                <option value="tileset">Game Environment &amp; Modular Tileset</option>
-                <option value="cover-art">Cover Art / Monograph Collaboration</option>
-              </select>
-            </div>
+            <form id="contact-form" action="#sent" method="get" aria-labelledby="form-heading">
+              <div class="form-field">
+                <label for="sender-name">Name</label>
+                <input type="text" id="sender-name" name="name" placeholder="Your name" required>
+              </div>
 
-            <div class="form-field full">
-              <label for="sender-message">Brief / Message</label>
-              <textarea id="sender-message" name="message" placeholder="Share your canvas size, subject, references, and target timeline..." required></textarea>
-            </div>
+              <div class="form-field">
+                <label for="sender-email">Email</label>
+                <input type="email" id="sender-email" name="email" placeholder="you@example.com" required>
+              </div>
 
-            <div class="form-submit-row">
-              <button type="submit" class="slash-cta"><span class="slash-cta-label">Send Brief &rarr;</span></button>
-              <span class="pixel-meta">Replies within 24&ndash;48h (UTC+8)</span>
-            </div>
-          </form>
-        </section>
+              <div class="form-field full">
+                <label for="inquiry-topic">Commission Format</label>
+                <select id="inquiry-topic" name="topic" required>
+                  <option value="" disabled selected>Select a commission format...</option>
+                  <option value="1bit-plate">1-Bit Scene / Illustration Plate</option>
+                  <option value="sprite-loop">Character Sprites &amp; Animation Loop</option>
+                  <option value="tileset">Game Environment &amp; Modular Tileset</option>
+                  <option value="cover-art">Cover Art / Monograph Collaboration</option>
+                </select>
+              </div>
+
+              <div class="form-field full">
+                <label for="sender-message">Brief / Message</label>
+                <textarea id="sender-message" name="message" placeholder="Share your canvas size, subject, references, and target timeline..." required></textarea>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="slash-cta"><span class="slash-cta-label">Mail Brief &rarr;</span></button>
+                <span class="pixel-meta">All fields required</span>
+              </div>
+            </form>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
 
     <div class="dither-edge-top" aria-hidden="true"></div>
   </main>
