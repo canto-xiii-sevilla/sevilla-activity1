@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects — CHAKEYY96</title>
+  <title>Works &amp; Commissions — CHAKEYY96</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body id="top">
@@ -24,7 +24,7 @@
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="services.html" class="nav-link is-active" aria-current="page">Projects</a></li>
+          <li><a href="services.html" class="nav-link is-active" aria-current="page">Works</a></li>
           <li><a href="gallery.html" class="nav-link">Gallery</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
         </ul>
@@ -32,147 +32,158 @@
     </div>
   </header>
 
-  <!-- Main Content: Dynamic Manga Project Panels + Spec Table -->
+  <!-- Main Content: Pure 1-Bit Pixel Art Panels + Sumi-Ink Commission Matrix -->
   <main id="main-content">
-    <section class="chapter-banner" aria-labelledby="projects-title">
+    <div class="tonbo-row" aria-hidden="true">
+      <span class="tonbo-mark">Ch. 03</span>
+      <span class="tonbo-mark tonbo-mark-right">Series &amp; Rates</span>
+    </div>
+
+    <section class="chapter-banner" aria-labelledby="works-title">
+      <div class="tone-wash tone-wash-top" aria-hidden="true"></div>
+      <div class="ghost-bg" aria-hidden="true">III</div>
       <div class="chapter-banner-inner">
-        <h1 id="projects-title">Projects<span class="red-dot">.</span></h1>
-        <!-- REPLACE: Short projects overview -->
-        <p class="chapter-lead-note">Lorem ipsum dolor sit amet — 1-bit worlds, action sprite sets, and experimental side builds.</p>
+        <h1 id="works-title">Works<span class="red-dot">.</span></h1>
+        <!-- REPLACE: Short overview of your pixel art series & commissions -->
+        <p class="chapter-lead-note">Lorem ipsum dolor sit amet — 1-bit scenes, cover plates, tilesets, and frame-by-frame sprite animation.</p>
       </div>
     </section>
 
-    <div class="works-wrap">
-      <!-- Pure-CSS Radio Category Filter (Zero JavaScript) -->
-      <section aria-labelledby="works-heading">
-        <h2 id="works-heading" class="sr-only">Selected Projects</h2>
+    <section class="works-wrap" aria-labelledby="series-heading">
+      <div class="tone-wash tone-wash-right" aria-hidden="true"></div>
+      <h2 id="series-heading" class="sr-only">Selected Pixel Art Series</h2>
 
-        <input type="radio" name="work-cat" id="cat-all" class="filter-input" checked>
-        <input type="radio" name="work-cat" id="cat-pixel" class="filter-input">
-        <input type="radio" name="work-cat" id="cat-other" class="filter-input">
+      <!-- Category Filter Radios -->
+      <input type="radio" name="work-cat" id="cat-all" class="filter-input" checked>
+      <input type="radio" name="work-cat" id="cat-scenes" class="filter-input">
+      <input type="radio" name="work-cat" id="cat-sprites" class="filter-input">
 
-        <div class="filter-strip">
-          <div class="filter-controls" role="group" aria-label="Filter works">
-            <label for="cat-all" class="filter-label">All Works</label>
-            <label for="cat-pixel" class="filter-label">1-Bit Art</label>
-            <label for="cat-other" class="filter-label">Other Works</label>
+      <div class="filter-strip">
+        <div class="filter-controls" role="group" aria-label="Filter pixel art works">
+          <label for="cat-all" class="filter-label">All Works</label>
+          <label for="cat-scenes" class="filter-label">Scenes &amp; Covers</label>
+          <label for="cat-sprites" class="filter-label">Sprites &amp; Tiles</label>
+        </div>
+        <span class="mono">04 Selected Series</span>
+      </div>
+
+      <!-- Staggered Asymmetric Manga Panel Grid -->
+      <div class="manga-projects-grid">
+        <!-- Panel 01: Wide Establishing Scene -->
+        <article class="project-panel panel-wide" data-cat="scenes">
+          <div class="panel-img">
+            <!-- REPLACE: Series 01 artwork -->
+            <img src="images/project-01.png" alt="1-bit manga canyon bridge silhouetted with radial speed lines" width="720" height="440">
+            <span class="panel-tag">1-Bit Scene</span>
           </div>
-          <span class="mono">4 Selected Entries</span>
-        </div>
+          <div class="panel-copy">
+            <!-- REPLACE: Series 01 title & description -->
+            <h3>Canyon Crossing</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, built from severe black cliff silhouettes and thin cable perspective.</p>
+          </div>
+        </article>
 
-        <!-- Staggered Asymmetric Manga Panel Grid -->
-        <div class="manga-projects-grid">
-          <!-- Panel 01: Wide Establishing Cut -->
-          <article class="project-panel panel-wide" data-cat="pixel">
-            <div class="panel-img">
-              <!-- REPLACE: Project 01 artwork -->
-              <img src="images/project-01.png" alt="1-bit manga canyon bridge silhouetted with radial speed lines for Project 01" width="720" height="440">
-              <span class="panel-tag">1-Bit Environment</span>
-            </div>
-            <div class="panel-copy">
-              <!-- REPLACE: Project 01 title & copy -->
-              <h3>Canyon Crossing</h3>
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, built around severe black cliff silhouettes and razor-thin wire perspective.</p>
-            </div>
-          </article>
+        <!-- Panel 02: Tall Vertical Tileset Study -->
+        <article class="project-panel panel-tall" data-cat="sprites">
+          <div class="panel-img">
+            <!-- REPLACE: Series 02 artwork -->
+            <img src="images/project-02.png" alt="Tall vertical 1-bit illustration of dark shrine gates framing a blinding stair light shaft" width="400" height="680">
+            <span class="panel-tag">Modular Tileset</span>
+          </div>
+          <div class="panel-copy">
+            <!-- REPLACE: Series 02 title & description -->
+            <h3>Ascending Gates</h3>
+            <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat across repeating 16&times;16 monochrome environment tiles.</p>
+          </div>
+        </article>
 
-          <!-- Panel 02: Tall Vertical Tension Cut -->
-          <article class="project-panel panel-tall" data-cat="pixel">
-            <div class="panel-img">
-              <!-- REPLACE: Project 02 artwork -->
-              <img src="images/project-02.png" alt="Tall vertical 1-bit illustration of dark shrine gates framing a blinding stair light shaft" width="400" height="680">
-              <span class="panel-tag">Tileset Study</span>
-            </div>
-            <div class="panel-copy">
-              <!-- REPLACE: Project 02 title & copy -->
-              <h3>Ascending Gates</h3>
-              <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat across modular vertical architecture.</p>
-            </div>
-          </article>
+        <!-- Panel 03: Compact Action Sprite FX -->
+        <article class="project-panel panel-compact" data-cat="sprites">
+          <div class="panel-img">
+            <!-- REPLACE: Series 03 artwork -->
+            <img src="images/project-03.png" alt="1-bit white crescent blade slash cutting across a pitch-black frame with halftone sparks" width="480" height="440">
+            <span class="panel-tag">Sprite Loop</span>
+          </div>
+          <div class="panel-copy">
+            <!-- REPLACE: Series 03 title & description -->
+            <h3>Blade Arc FX</h3>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+          </div>
+        </article>
 
-          <!-- Panel 03: Compact Action Slash Cut -->
-          <article class="project-panel panel-compact" data-cat="pixel">
-            <div class="panel-img">
-              <!-- REPLACE: Project 03 artwork -->
-              <img src="images/project-03.png" alt="1-bit white crescent blade slash cutting across a pitch-black frame with halftone sparks" width="480" height="440">
-              <span class="panel-tag">Sprite Motion</span>
-            </div>
-            <div class="panel-copy">
-              <!-- REPLACE: Project 03 title & copy -->
-              <h3>Blade Arc FX</h3>
-              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-            </div>
-          </article>
+        <!-- Panel 04: Horizontal Cover & Key Art -->
+        <article class="project-panel panel-strip" data-cat="scenes">
+          <div class="panel-img">
+            <!-- REPLACE: Series 04 artwork -->
+            <img src="images/project-04.png" alt="1-bit manga cover illustration of a cloaked figure with a windblown scarf before a giant crescent moon" width="720" height="384">
+            <span class="panel-tag">Cover Art</span>
+          </div>
+          <div class="panel-copy">
+            <!-- REPLACE: Series 04 title & description -->
+            <h3>Crescent Watch</h3>
+            <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum, composed for stark monochrome key art.</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-          <!-- Panel 04: Horizontal Strip (Other Works) -->
-          <article class="project-panel panel-strip" data-cat="other">
-            <div class="panel-img">
-              <!-- REPLACE: Project 04 artwork -->
-              <img src="images/project-04.png" alt="1-bit perspective wire corridor converging to a dark vanishing point for Project 04" width="720" height="384">
-              <span class="panel-tag">Other Works</span>
-            </div>
-            <div class="panel-copy">
-              <!-- REPLACE: Project 04 title & copy -->
-              <h3>Interactive Build</h3>
-              <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Slot reserved for non-pixel projects.</p>
-            </div>
-          </article>
-        </div>
-      </section>
+    <!-- Authentic 1-Bit Dither Transition into Full-Bleed Sumi-Ink Spec Band -->
+    <div class="dither-edge-top" aria-hidden="true"></div>
 
-      <!-- Required HTML Table: Print Specification & Commission Matrix -->
-      <section class="spec-section" aria-labelledby="spec-heading">
+    <section class="ink-band" aria-labelledby="spec-heading">
+      <div class="ink-tone-bg" aria-hidden="true"></div>
+      <div class="ink-band-inner">
         <div class="spec-head">
-          <h2 id="spec-heading">Scope &amp; Specs</h2>
-          <span class="mono">Placeholder Schedule &amp; Tiers</span>
+          <h2 id="spec-heading">Commission Specs<span class="red-dot">.</span></h2>
+          <span class="mono">Formats &amp; Turnaround</span>
         </div>
 
         <div class="table-wrap">
           <table id="spec-table">
-            <caption>Placeholder commission &amp; project specification sheet — replace with your real deliverables</caption>
+            <caption>1-bit pixel art commission formats, base canvas grids, and estimated turnaround windows</caption>
             <thead>
               <tr>
-                <th scope="col">Work Type</th>
-                <th scope="col">Medium</th>
+                <th scope="col">Commission Tier</th>
+                <th scope="col">Focus</th>
                 <th scope="col">Base Canvas</th>
                 <th scope="col">Turnaround</th>
-                <th scope="col">Availability</th>
+                <th scope="col">Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">Single 1-Bit Plate</th>
-                <td>Monochrome Illustration</td>
+                <td>Scene / Vignette Illustration</td>
                 <td class="mono">160 &times; 120 px</td>
                 <td class="mono">2&ndash;4 Days</td>
                 <td class="mono">Open</td>
               </tr>
               <tr>
-                <th scope="row">Sprite Sheet Loop</th>
-                <td>Character / FX Animation</td>
+                <th scope="row">Character Sprite Loop</th>
+                <td>Idle, Walk, or Action Cycle</td>
                 <td class="mono">32 &times; 32 px (&times;8)</td>
                 <td class="mono">4&ndash;6 Days</td>
                 <td class="mono">Open</td>
               </tr>
               <tr>
-                <th scope="row">Scene &amp; Tileset</th>
-                <td>Game Environment Pack</td>
+                <th scope="row">Environment Tileset</th>
+                <td>Modular Game World Pack</td>
                 <td class="mono">16 &times; 16 px Grid</td>
                 <td class="mono">1&ndash;2 Weeks</td>
                 <td class="mono">By Inquiry</td>
               </tr>
               <tr>
-                <th scope="row">Custom Prototype</th>
-                <td>Other Works / Code</td>
-                <td class="mono">Custom Spec</td>
-                <td class="mono">1&ndash;3 Weeks</td>
+                <th scope="row">Cover &amp; Key Art</th>
+                <td>Full-Bleed Manga Spread</td>
+                <td class="mono">320 &times; 240 px</td>
+                <td class="mono">1&ndash;2 Weeks</td>
                 <td class="mono">By Inquiry</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <!-- Shared Site Footer -->
@@ -180,13 +191,13 @@
     <div class="footer-bar">
       <div class="footer-mark">
         <span class="footer-brand">Chakeyy96</span>
-        <span class="footer-sub">&copy; 2026 &middot; Pure HTML &amp; CSS Portfolio</span>
+        <span class="footer-sub">&copy; 2026 Chakeyy96 &middot; 1-Bit Pixel Art</span>
       </div>
 
       <ul class="footer-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Projects</a></li>
+        <li><a href="services.html">Works</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>

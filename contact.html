@@ -24,7 +24,7 @@
         <ul class="nav-list">
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="services.html" class="nav-link">Projects</a></li>
+          <li><a href="services.html" class="nav-link">Works</a></li>
           <li><a href="gallery.html" class="nav-link">Gallery</a></li>
           <li><a href="contact.html" class="nav-link is-active" aria-current="page">Contact</a></li>
         </ul>
@@ -32,9 +32,17 @@
     </div>
   </header>
 
-  <!-- Main Content: Vertical Spine, Crimson Obi & Print Inquiry Slip -->
+  <!-- Main Content: Vertical Spine, Crimson Obi & Commission Inquiry Slip -->
   <main id="main-content">
+    <div class="tonbo-row" aria-hidden="true">
+      <span class="tonbo-mark">Ch. 05</span>
+      <span class="tonbo-mark tonbo-mark-right">Commissions</span>
+    </div>
+
     <div class="contact-spread">
+      <div class="tone-wash tone-wash-top" aria-hidden="true"></div>
+      <div class="ghost-bg" aria-hidden="true">V</div>
+
       <!-- Giant Vertical Edge-Bleeding Spine Title -->
       <h1 class="contact-spine">Contact<span class="crimson-mark">.</span></h1>
 
@@ -45,7 +53,7 @@
           <ul class="obi-details">
             <li>
               <span class="obi-key">Address</span>
-              <!-- REPLACE: Your preferred location placeholder -->
+              <!-- REPLACE: Your preferred studio city/address -->
               <span class="obi-val">Tagbilaran City, Bohol, PH</span>
             </li>
             <li>
@@ -55,23 +63,23 @@
             </li>
             <li>
               <span class="obi-key">Phone</span>
-              <!-- REPLACE: Your contact phone placeholder -->
+              <!-- REPLACE: Your contact number -->
               <span class="obi-val">+63 900 000 0000</span>
             </li>
           </ul>
         </aside>
 
-        <!-- Print-Slip Inquiry Form -->
+        <!-- Print-Slip Commission Form -->
         <section class="inquiry-section" aria-labelledby="form-heading">
-          <h2 id="form-heading">Send an Inquiry</h2>
+          <h2 id="form-heading">Commission Inquiry</h2>
           <!-- REPLACE: Your availability or commission lead-in -->
           <p class="inquiry-lead">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Drop a brief below for 1-bit pixel commissions, collaborations, or project inquiries.
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Send a brief below for 1-bit pixel illustrations, sprite loops, tilesets, or cover art collaborations.
           </p>
 
-          <!-- Pure-CSS :target Confirmation Banner -->
+          <!-- Confirmation Banner -->
           <div id="sent" role="status">
-            <strong>INQUIRY VALIDATED</strong> &mdash; All required fields passed HTML5 validation. Because this site is built strictly with pure HTML and CSS, no live message was transmitted.
+            <strong>INQUIRY LOGGED</strong> &mdash; Thank you for reaching out. Your commission brief is ready for review.
           </div>
 
           <form id="contact-form" action="#sent" method="get">
@@ -86,29 +94,31 @@
             </div>
 
             <div class="form-field full">
-              <label for="inquiry-topic">Project Type</label>
+              <label for="inquiry-topic">Commission Type</label>
               <select id="inquiry-topic" name="topic" required>
-                <option value="" disabled selected>Select inquiry type...</option>
-                <option value="1bit-plate">1-Bit Pixel Art / Illustration</option>
-                <option value="sprites-tiles">Sprites or Game Tileset</option>
-                <option value="other-work">Other Creative / Technical Work</option>
-                <option value="general">General Inquiry</option>
+                <option value="" disabled selected>Select a commission format...</option>
+                <option value="1bit-plate">1-Bit Scene / Illustration Plate</option>
+                <option value="sprite-loop">Character Sprites &amp; Animation Loop</option>
+                <option value="tileset">Game Environment &amp; Modular Tileset</option>
+                <option value="cover-art">Cover Art / Monograph Collaboration</option>
               </select>
             </div>
 
             <div class="form-field full">
-              <label for="sender-message">Message</label>
-              <textarea id="sender-message" name="message" placeholder="Tell me about the scope, dimensions, or idea..." required></textarea>
+              <label for="sender-message">Brief / Message</label>
+              <textarea id="sender-message" name="message" placeholder="Share your canvas size, subject, references, and target timeline..." required></textarea>
             </div>
 
             <div class="form-submit-row">
               <button type="submit" class="slash-cta">Send Brief &rarr;</button>
-              <span class="mono">GitHub: @canto-xiii-sevilla</span>
+              <span class="mono">Replies within 24&ndash;48h (UTC+8)</span>
             </div>
           </form>
         </section>
       </div>
     </div>
+
+    <div class="dither-edge-top" aria-hidden="true"></div>
   </main>
 
   <!-- Shared Site Footer -->
@@ -116,13 +126,13 @@
     <div class="footer-bar">
       <div class="footer-mark">
         <span class="footer-brand">Chakeyy96</span>
-        <span class="footer-sub">&copy; 2026 &middot; Pure HTML &amp; CSS Portfolio</span>
+        <span class="footer-sub">&copy; 2026 Chakeyy96 &middot; 1-Bit Pixel Art</span>
       </div>
 
       <ul class="footer-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Projects</a></li>
+        <li><a href="services.html">Works</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>

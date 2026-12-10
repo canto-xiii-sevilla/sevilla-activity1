@@ -1,15 +1,11 @@
 /* ==========================================================================
-   CHAKEYY96 — 1-BIT PIXEL ART & WORKS
-   Seinen Manga / Tankobon Two-Color Spread Architecture
-   Pure CSS3 — Zero JavaScript, Zero Frameworks, Zero Inline Styles
+   CHAKEYY96 — 1-BIT PIXEL ART MONOGRAPH
+   Seinen Manga Tankobon Print Architecture
+   Textured Paper Ground + Scraped Screentone + Sumi-Ink Dither Bands + Signal Crimson
    ========================================================================== */
 
-@view-transition {
-  navigation: auto;
-}
-
 /* --------------------------------------------------------------------------
-   1. BUNDLED TYPOGRAPHY (@font-face — self-hosted Google Fonts)
+   1. SELF-HOSTED STATIC TYPOGRAPHY (Placed first for maximum browser reliability)
    -------------------------------------------------------------------------- */
 @font-face {
   font-family: "Anton";
@@ -44,9 +40,41 @@
 }
 
 @font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("fonts/bricolage-grotesque.ttf") format("truetype");
-  font-weight: 200 800;
+  font-family: "Barlow";
+  src: url("fonts/barlow-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("fonts/barlow-italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("fonts/barlow-medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("fonts/barlow-semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow";
+  src: url("fonts/barlow-bold.ttf") format("truetype");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -68,19 +96,19 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. COMMITTED TWO-COLOR + CRIMSON INK TOKENS
+   2. DESIGN TOKENS — TANKOBON PAPER, SUMI INK & SIGNAL CRIMSON
    -------------------------------------------------------------------------- */
 :root {
   --paper: #F2EFE9;
-  --paper-deep: #E7E2D8;
+  --paper-deep: #E5E0D5;
   --ink: #0A0A0C;
+  --ink-soft: #1B1B20;
   --crimson: #E6192E;
-  --white: #FAF8F4;
 
-  --font-display: "Anton", "Archivo Black", Impact, sans-serif;
+  --font-display: "Anton", Impact, sans-serif;
   --font-impact: "Archivo Black", "Anton", sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
-  --font-body: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, sans-serif;
   --font-mono: "Space Mono", ui-monospace, Menlo, monospace;
 
   --gutter: clamp(18px, 3vw, 44px);
@@ -88,7 +116,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. RESET & BASE ELEMENTS
+   3. BASE ELEMENTS & TEXTURED MANUSCRIPT SHEET GROUND
    -------------------------------------------------------------------------- */
 *,
 *::before,
@@ -104,14 +132,31 @@ html {
 body {
   margin: 0;
   padding: 0;
+  position: relative;
   background-color: var(--paper);
+  background-image: url("../images/bg-paper-grain.png");
+  background-repeat: repeat;
+  background-size: 160px 160px;
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.04rem;
+  font-size: 1.06rem;
   font-weight: 400;
   line-height: 1.62;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Faint B4 Manga Manuscript Outer Trim Guides */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  border-left: 1px solid rgba(10, 10, 12, 0.08);
+  border-right: 1px solid rgba(10, 10, 12, 0.08);
+  pointer-events: none;
+  z-index: 1;
 }
 
 img {
@@ -147,7 +192,6 @@ p:last-child {
   color: var(--paper);
 }
 
-/* Focus & Accessibility */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -192,29 +236,156 @@ label:focus-visible {
   top: 12px;
 }
 
-/* Screentone halftone utilities (subtle manga print texture) */
-.screentone {
-  background-image: radial-gradient(var(--ink) 1.05px, transparent 1.05px);
-  background-size: 6px 6px;
-}
-
-.screentone-crimson {
-  background-image: radial-gradient(var(--crimson) 1.1px, transparent 1.1px);
-  background-size: 7px 7px;
-}
-
 .mono {
   font-family: var(--font-mono);
 }
 
 /* --------------------------------------------------------------------------
-   4. SHARED HEADER & NAVIGATION (Consistent across all 5 pages)
+   4. PRINT ATMOSPHERE: SCRAPED SCREENTONE, TONBO MARKS & DITHER BANDS
+   -------------------------------------------------------------------------- */
+/* Scraped halftone screentone wash positioned behind content */
+.tone-wash {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(10, 10, 12, 0.24) 1.25px, transparent 1.25px);
+  background-size: 6px 6px;
+}
+
+.tone-wash-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 360px;
+  -webkit-mask-image: linear-gradient(155deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.22) 48%, transparent 80%);
+  mask-image: linear-gradient(155deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.22) 48%, transparent 80%);
+}
+
+.tone-wash-right {
+  top: 0;
+  right: 0;
+  width: min(560px, 60vw);
+  height: 100%;
+  -webkit-mask-image: linear-gradient(245deg, rgba(0, 0, 0, 0.75) 0%, transparent 72%);
+  mask-image: linear-gradient(245deg, rgba(0, 0, 0, 0.75) 0%, transparent 72%);
+}
+
+/* Oversized ghosted background display glyph for graphic mass */
+.ghost-bg {
+  position: absolute;
+  right: -0.04em;
+  top: -0.14em;
+  z-index: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(11rem, 30vw, 27rem);
+  line-height: 0.78;
+  color: rgba(10, 10, 12, 0.048);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Manga Manuscript Tonbo Registration Bar */
+.tonbo-row {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 10px var(--gutter) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 12, 0.42);
+  user-select: none;
+}
+
+.tonbo-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tonbo-mark::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-left: 1.5px solid rgba(10, 10, 12, 0.45);
+  border-top: 1.5px solid rgba(10, 10, 12, 0.45);
+  display: inline-block;
+}
+
+.tonbo-mark-right::before {
+  display: none;
+}
+
+.tonbo-mark-right::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-right: 1.5px solid rgba(10, 10, 12, 0.45);
+  border-top: 1.5px solid rgba(10, 10, 12, 0.45);
+  display: inline-block;
+}
+
+/* Authentic 1-Bit Bayer-Dithered Transition into Full-Bleed Sumi-Ink Bands */
+.dither-edge-top {
+  width: 100%;
+  height: 60px;
+  background-image: url("../images/bg-dither-edge.png");
+  background-repeat: repeat-x;
+  background-position: bottom left;
+  background-size: 48px 60px;
+  image-rendering: pixelated;
+}
+
+.dither-edge-bottom {
+  width: 100%;
+  height: 60px;
+  background-image: url("../images/bg-dither-edge-flip.png");
+  background-repeat: repeat-x;
+  background-position: top left;
+  background-size: 48px 60px;
+  image-rendering: pixelated;
+}
+
+/* Full-Bleed Sumi-Ink Contrast Band (Black-Gutter Manga Spread Pacing) */
+.ink-band {
+  position: relative;
+  z-index: 2;
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.ink-band-inner {
+  position: relative;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 72px) var(--gutter) clamp(56px, 7vw, 96px);
+}
+
+.ink-tone-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(242, 239, 233, 0.09) 1.1px, transparent 1.1px);
+  background-size: 8px 8px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 42%, transparent 72%, rgba(0, 0, 0, 0.5) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, transparent 42%, transparent 72%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   5. SHARED HEADER & NAVIGATION
    -------------------------------------------------------------------------- */
 #site-header {
   position: sticky;
   top: 0;
   z-index: 200;
   background-color: var(--paper);
+  background-image: url("../images/bg-paper-grain.png");
+  background-size: 160px 160px;
   border-bottom: 2px solid var(--ink);
 }
 
@@ -249,6 +420,7 @@ label:focus-visible {
 
 .brand-wordmark {
   font-family: var(--font-display);
+  font-weight: 400;
   font-size: 1.65rem;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -282,7 +454,7 @@ label:focus-visible {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  transition: color 120ms ease, background-color 120ms ease;
+  transition: color 120ms ease;
 }
 
 .nav-link::after {
@@ -307,11 +479,6 @@ label:focus-visible {
   transform: scaleX(1) skewX(-22deg);
 }
 
-.nav-link.is-active {
-  color: var(--ink);
-}
-
-/* Mobile Menu Trigger (hidden on desktop) */
 .nav-toggle-btn {
   display: none;
   padding: 8px 14px;
@@ -332,14 +499,13 @@ label:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   5. SHARED ACTION LINK / CUT BUTTON
+   6. SHARED BUTTONS & LINKS
    -------------------------------------------------------------------------- */
 .slash-cta {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  padding: 15px 28px;
+  padding: 15px 30px;
   background-color: var(--ink);
   color: var(--paper);
   font-family: var(--font-mono);
@@ -356,7 +522,7 @@ label:focus-visible {
 .slash-cta:hover {
   background-color: var(--crimson);
   color: var(--paper);
-  padding-right: 36px;
+  padding-right: 38px;
   transform: translateX(4px);
 }
 
@@ -369,7 +535,7 @@ label:focus-visible {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid currentColor;
   padding-bottom: 3px;
   transition: color 120ms ease, border-color 120ms ease, gap 140ms ease;
 }
@@ -381,45 +547,44 @@ label:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   6. HOME PAGE (index.html) — TOBIRA-E CHAPTER SPLASH SPREAD
-   Monumental edge-bleed typography colliding with diagonal 1-bit panel
+   7. HOME PAGE (index.html) — TOBIRA-E SPLASH + SUMI-INK CHAPTER SPREAD
    -------------------------------------------------------------------------- */
 main {
-  min-height: calc(100vh - 220px);
+  position: relative;
+  z-index: 2;
 }
 
 #splash-stage {
   position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(22px, 3.5vw, 44px) var(--gutter) clamp(48px, 6vw, 84px);
+  padding: clamp(14px, 2.5vw, 32px) var(--gutter) clamp(38px, 5vw, 72px);
   overflow: hidden;
 }
 
-/* Oblique Crimson Ink Ribbon slicing diagonally behind the spread */
 .crimson-slash-bg {
   position: absolute;
   top: -12%;
-  right: 20%;
-  width: clamp(90px, 12vw, 180px);
-  height: 130%;
+  right: 19%;
+  width: clamp(92px, 12.5vw, 184px);
+  height: 132%;
   background-color: var(--crimson);
   transform: skewX(-16deg);
   z-index: 0;
   pointer-events: none;
 }
 
-/* Monumental Poster-Scale Display Title bleeding across viewport */
 .splash-wordmark-wrap {
   position: relative;
   z-index: 3;
   margin-left: -0.04em;
-  margin-bottom: clamp(-38px, -4.5vw, -76px);
+  margin-bottom: clamp(-36px, -4.5vw, -76px);
   pointer-events: none;
 }
 
 .splash-title {
   font-family: var(--font-display);
+  font-weight: 400;
   font-size: clamp(4.8rem, 18.2vw, 16.5rem);
   line-height: 0.82;
   letter-spacing: -0.02em;
@@ -432,17 +597,14 @@ main {
   color: var(--crimson);
 }
 
-/* Overlapping Asymmetric Spread Canvas */
 .splash-canvas {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   align-items: end;
-  gap: 0;
 }
 
-/* Diagonal Cut Manga Splash Panel (Cols 4 to 13) */
 .splash-panel {
   grid-column: 4 / -1;
   grid-row: 1;
@@ -464,35 +626,36 @@ main {
   transform: scale(1.025);
 }
 
-/* Quiet Grounded Editorial Block tucked low-left, colliding with panel edge */
 .splash-lead {
   grid-column: 1 / 6;
   grid-row: 1;
   position: relative;
   z-index: 4;
   background-color: var(--paper);
+  background-image: url("../images/bg-paper-grain.png");
+  background-size: 160px 160px;
   border-top: 4px solid var(--ink);
   border-right: 4px solid var(--ink);
-  padding: clamp(22px, 2.8vw, 34px) clamp(22px, 3vw, 38px) 10px 0;
+  padding: clamp(22px, 2.8vw, 34px) clamp(22px, 3vw, 38px) 12px 0;
   margin-bottom: -4px;
 }
 
 .splash-subtitle {
   font-family: var(--font-serif);
+  font-weight: 400;
   font-style: italic;
-  font-size: clamp(1.65rem, 2.8vw, 2.45rem);
-  line-height: 1.06;
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  line-height: 1.04;
   margin-bottom: 14px;
 }
 
 .splash-copy {
   max-width: 36ch;
-  font-size: 0.98rem;
-  color: #26262B;
+  font-size: 1rem;
+  color: #242429;
   margin-bottom: 24px;
 }
 
-/* Vertical Spine Stamp along the right gutter */
 .vertical-margin-stamp {
   position: absolute;
   top: clamp(110px, 16vw, 210px);
@@ -510,72 +673,79 @@ main {
   border: 2px solid var(--ink);
 }
 
-/* Home Asymmetric Chapter Strip (Replaces boring 3-card row) */
-.chapter-strip {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 var(--gutter) clamp(64px, 8vw, 110px);
-}
-
+/* Home Lower Full-Bleed Sumi-Ink Chapter Spread */
 .chapter-strip-head {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 20px;
-  border-top: 3px solid var(--ink);
-  padding-top: 18px;
-  margin-bottom: 28px;
+  border-bottom: 2px solid rgba(242, 239, 233, 0.28);
+  padding-bottom: 18px;
+  margin-bottom: 32px;
 }
 
 .chapter-strip-head h2 {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 4.4rem);
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  line-height: 0.95;
+  line-height: 0.92;
+  color: var(--paper);
+}
+
+.chapter-strip-head h2 .red-dot {
+  color: var(--crimson);
 }
 
 .chapter-strip-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1.35fr 1fr;
-  gap: 20px;
+  gap: 22px;
 }
 
 .chapter-cut-primary {
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 310px;
-  padding: 34px 36px;
-  background-color: var(--ink);
-  color: var(--paper);
+  min-height: 320px;
+  padding: 36px 38px;
+  background-color: var(--paper);
+  background-image: url("../images/bg-paper-grain.png");
+  background-size: 160px 160px;
+  color: var(--ink);
   clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
-  transition: background-color 160ms ease, transform 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
 
 .chapter-cut-primary:hover {
+  background-image: none;
   background-color: var(--crimson);
+  color: var(--paper);
   transform: translateY(-4px);
 }
 
 .chapter-cut-primary h3 {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4.5vw, 4.1rem);
-  line-height: 0.92;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.8vw, 4.4rem);
+  line-height: 0.9;
   text-transform: uppercase;
   margin-bottom: 14px;
 }
 
 .chapter-cut-primary p {
   max-width: 40ch;
-  opacity: 0.88;
 }
 
 .chapter-stack {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
 }
 
 .chapter-cut-secondary {
@@ -583,15 +753,17 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 26px 30px;
-  border: 3px solid var(--ink);
-  background-color: var(--paper);
+  padding: 28px 32px;
+  border: 2px solid rgba(242, 239, 233, 0.35);
+  background-color: rgba(242, 239, 233, 0.04);
+  color: var(--paper);
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .chapter-cut-secondary:hover {
-  background-color: var(--ink);
-  color: var(--paper);
+  background-color: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
 }
 
 .chapter-cut-secondary.accent-crimson {
@@ -601,14 +773,16 @@ main {
 }
 
 .chapter-cut-secondary.accent-crimson:hover {
-  background-color: var(--ink);
-  border-color: var(--ink);
+  background-color: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
 }
 
 .chapter-cut-secondary h3 {
   font-family: var(--font-serif);
+  font-weight: 400;
   font-style: italic;
-  font-size: clamp(1.8rem, 2.8vw, 2.45rem);
+  font-size: clamp(2rem, 3vw, 2.65rem);
   line-height: 1;
   margin-bottom: 10px;
 }
@@ -624,18 +798,19 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   7. SUBPAGE BLEEDING CHAPTER HEADERS
+   8. SUBPAGE BLEEDING CHAPTER HEADERS (WITH SCREENTONE & GHOSTED NUMERAL)
    -------------------------------------------------------------------------- */
 .chapter-banner {
   position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(28px, 4vw, 56px) var(--gutter) 24px;
+  padding: clamp(20px, 3.5vw, 48px) var(--gutter) 24px;
   overflow: hidden;
 }
 
 .chapter-banner-inner {
   position: relative;
+  z-index: 2;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -647,7 +822,8 @@ main {
 
 .chapter-banner h1 {
   font-family: var(--font-display);
-  font-size: clamp(4.1rem, 12.5vw, 10.8rem);
+  font-weight: 400;
+  font-size: clamp(4.2rem, 12.8vw, 11rem);
   line-height: 0.82;
   letter-spacing: -0.015em;
   text-transform: uppercase;
@@ -661,31 +837,32 @@ main {
 .chapter-lead-note {
   max-width: 38ch;
   font-family: var(--font-serif);
+  font-weight: 400;
   font-style: italic;
-  font-size: clamp(1.3rem, 2.1vw, 1.72rem);
-  line-height: 1.24;
+  font-size: clamp(1.38rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
   padding-bottom: 6px;
 }
 
 /* --------------------------------------------------------------------------
-   8. ABOUT PAGE (about.html) — AFTERWORD SPREAD
+   9. ABOUT PAGE (about.html) — AFTERWORD + SUMI-INK CRAFT SPREAD
    -------------------------------------------------------------------------- */
 .afterword-spread {
+  position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(32px, 4vw, 56px) var(--gutter) clamp(64px, 8vw, 110px);
+  padding: clamp(32px, 4vw, 56px) var(--gutter) clamp(40px, 5vw, 68px);
 }
 
 .afterword-top {
   position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 24px;
   align-items: start;
-  margin-bottom: clamp(48px, 6vw, 84px);
 }
 
-/* Dark sumi-ink slash behind portrait breaking off the left margin */
 .portrait-stage {
   grid-column: 1 / 6;
   position: relative;
@@ -744,8 +921,9 @@ main {
 
 .afterword-prose h2 {
   font-family: var(--font-serif);
+  font-weight: 400;
   font-style: italic;
-  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-size: clamp(2.3rem, 4.2vw, 3.6rem);
   line-height: 1.02;
   margin-bottom: 24px;
 }
@@ -759,29 +937,31 @@ main {
 .afterword-prose p:first-of-type::first-letter {
   float: left;
   font-family: var(--font-display);
-  font-size: 4.1rem;
+  font-weight: 400;
+  font-size: 4.3rem;
   line-height: 0.78;
   padding: 6px 12px 0 0;
   color: var(--crimson);
 }
 
-/* Unboxed Tankobon Index Lists (<ul> and <ol>) */
+/* Sumi-Ink Lower Band on About: Lists & Studio Notes */
 .index-columns {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(28px, 4vw, 64px);
-  border-top: 3px solid var(--ink);
-  padding-top: 36px;
-  margin-bottom: 52px;
+  margin-bottom: 56px;
 }
 
-.index-col h2,
-.index-col h3 {
+.index-col h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+  color: var(--paper);
 }
 
 .manga-ul,
@@ -794,16 +974,17 @@ main {
 .manga-ul li,
 .manga-ol li {
   position: relative;
-  padding: 13px 0 13px 28px;
-  border-bottom: 1.5px solid rgba(10, 10, 12, 0.25);
-  font-size: 1.04rem;
+  padding: 14px 0 14px 30px;
+  border-bottom: 1px solid rgba(242, 239, 233, 0.2);
+  font-size: 1.05rem;
+  color: rgba(242, 239, 233, 0.92);
 }
 
 .manga-ul li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 20px;
+  top: 21px;
   width: 11px;
   height: 11px;
   background-color: var(--crimson);
@@ -816,7 +997,7 @@ main {
 
 .manga-ol li {
   counter-increment: stage;
-  padding-left: 44px;
+  padding-left: 46px;
 }
 
 .manga-ol li::before {
@@ -825,30 +1006,34 @@ main {
   left: 0;
   top: 13px;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-weight: 400;
+  font-size: 1.35rem;
   line-height: 1.1;
   color: var(--crimson);
 }
 
-/* Crisp Editorial <details> Notes */
 .notes-band {
-  border-top: 3px solid var(--ink);
-  padding-top: 30px;
+  position: relative;
+  z-index: 2;
+  border-top: 2px solid rgba(242, 239, 233, 0.24);
+  padding-top: 34px;
 }
 
 .notes-band h2 {
   font-family: var(--font-serif);
+  font-weight: 400;
   font-style: italic;
-  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
   margin-bottom: 20px;
+  color: var(--paper);
 }
 
 .notes-list {
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid rgba(242, 239, 233, 0.35);
 }
 
 .note-item {
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1.5px solid rgba(242, 239, 233, 0.25);
 }
 
 .note-item summary {
@@ -858,10 +1043,12 @@ main {
   justify-content: space-between;
   padding: 18px 8px;
   font-family: var(--font-impact);
-  font-size: 1.02rem;
-  letter-spacing: 0.03em;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
+  color: var(--paper);
   transition: color 120ms ease, padding-left 140ms ease;
 }
 
@@ -872,6 +1059,7 @@ main {
 .note-item summary::after {
   content: "+";
   font-family: var(--font-mono);
+  font-weight: 700;
   font-size: 1.35rem;
   color: var(--crimson);
 }
@@ -888,20 +1076,22 @@ main {
 .note-body {
   padding: 0 8px 22px;
   max-width: 64ch;
-  color: #242429;
+  color: rgba(242, 239, 233, 0.8);
 }
 
 /* --------------------------------------------------------------------------
-   9. SERVICES / PROJECTS PAGE (services.html) — DYNAMIC MANGA PANELS + TABLE
+   10. WORKS / SERVICES PAGE (services.html) — 100% PIXEL ART PANELS + SPEC TABLE
    -------------------------------------------------------------------------- */
 .works-wrap {
+  position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 24px var(--gutter) clamp(64px, 8vw, 110px);
+  padding: 24px var(--gutter) clamp(36px, 5vw, 64px);
 }
 
-/* Minimal Ink-Underline Pure-CSS Category Filter */
 .filter-strip {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -917,7 +1107,6 @@ main {
 }
 
 .filter-label {
-  position: relative;
   padding: 6px 2px;
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -925,7 +1114,7 @@ main {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
-  opacity: 0.55;
+  opacity: 0.52;
   transition: opacity 120ms ease, color 120ms ease;
 }
 
@@ -935,27 +1124,27 @@ main {
 }
 
 #cat-all:checked ~ .filter-strip label[for="cat-all"],
-#cat-pixel:checked ~ .filter-strip label[for="cat-pixel"],
-#cat-other:checked ~ .filter-strip label[for="cat-other"] {
+#cat-scenes:checked ~ .filter-strip label[for="cat-scenes"],
+#cat-sprites:checked ~ .filter-strip label[for="cat-sprites"] {
   opacity: 1;
   color: var(--ink);
   border-bottom: 3px solid var(--crimson);
 }
 
-#cat-pixel:checked ~ .manga-projects-grid .project-panel[data-cat="other"] {
+#cat-scenes:checked ~ .manga-projects-grid .project-panel[data-cat="sprites"] {
   display: none;
 }
 
-#cat-other:checked ~ .manga-projects-grid .project-panel[data-cat="pixel"] {
+#cat-sprites:checked ~ .manga-projects-grid .project-panel[data-cat="scenes"] {
   display: none;
 }
 
-/* Asymmetric 12-Column Staggered Manga Panel Grid (Breaks 2x2 monotony) */
 .manga-projects-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 22px;
-  margin-bottom: clamp(56px, 7vw, 96px);
 }
 
 .project-panel {
@@ -983,7 +1172,6 @@ main {
   color: var(--paper);
 }
 
-/* Distinct Panel Geometry & Rhythm */
 .panel-wide {
   grid-column: 1 / 9;
   clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
@@ -1056,7 +1244,8 @@ main {
 
 .panel-copy h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -1064,34 +1253,39 @@ main {
 }
 
 .panel-copy p {
-  font-size: 0.94rem;
-  line-height: 1.55;
+  font-size: 0.96rem;
+  line-height: 1.56;
   color: rgba(242, 239, 233, 0.84);
 }
 
-/* Required HTML Table — Japanese Print Specification Sheet */
-.spec-section {
-  border-top: 4px solid var(--ink);
-  padding-top: 36px;
-}
-
+/* Sumi-Ink Commission Specification Table */
 .spec-head {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .spec-head h2 {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 4.6vw, 3.8rem);
   text-transform: uppercase;
   line-height: 0.94;
+  color: var(--paper);
+}
+
+.spec-head h2 .red-dot {
+  color: var(--crimson);
 }
 
 .table-wrap {
+  position: relative;
+  z-index: 2;
   width: 100%;
   overflow-x: auto;
 }
@@ -1101,24 +1295,24 @@ main {
   min-width: 620px;
   border-collapse: collapse;
   text-align: left;
-  border-top: 3px solid var(--ink);
-  border-bottom: 3px solid var(--ink);
+  border-top: 2px solid var(--paper);
+  border-bottom: 2px solid var(--paper);
 }
 
 #spec-table caption {
   caption-side: bottom;
-  padding-top: 12px;
+  padding-top: 14px;
   text-align: left;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.7;
+  color: rgba(242, 239, 233, 0.62);
 }
 
 #spec-table thead th {
   padding: 16px 18px;
-  background-color: var(--ink);
+  background-color: var(--crimson);
   color: var(--paper);
   font-family: var(--font-mono);
   font-size: 0.74rem;
@@ -1130,15 +1324,16 @@ main {
 #spec-table tbody th,
 #spec-table tbody td {
   padding: 18px;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1px solid rgba(242, 239, 233, 0.22);
   vertical-align: middle;
+  color: var(--paper);
 }
 
 #spec-table tbody th {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.45rem;
   font-weight: 400;
+  font-style: italic;
+  font-size: 1.5rem;
 }
 
 #spec-table tbody tr {
@@ -1146,37 +1341,41 @@ main {
 }
 
 #spec-table tbody tr:hover {
-  background-color: var(--crimson);
-  color: var(--paper);
+  background-color: var(--paper);
+}
+
+#spec-table tbody tr:hover th,
+#spec-table tbody tr:hover td {
+  color: var(--ink);
 }
 
 /* --------------------------------------------------------------------------
-   10. GALLERY PAGE (gallery.html) — ASYMMETRIC MANGA PAGE SPREAD
+   11. GALLERY PAGE (gallery.html) — SUMI-INK DOUBLE-PAGE MANGA SPREAD
    -------------------------------------------------------------------------- */
-.spread-section {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 24px var(--gutter) clamp(64px, 8vw, 110px);
-}
-
 #manga-spread {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-auto-rows: minmax(170px, auto);
-  gap: 14px;
+  gap: 16px;
 }
 
 .manga-panel {
   margin: 0;
   position: relative;
-  border: 3px solid var(--ink);
+  border: 2.5px solid rgba(242, 239, 233, 0.85);
   background-color: var(--ink);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: border-color 140ms ease, transform 160ms ease;
 }
 
-/* Irregular Multi-Panel Manga Page Composition (8 Figures) */
+.manga-panel:hover {
+  border-color: var(--crimson);
+}
+
 .mp-1 {
   grid-column: 1 / 8;
   grid-row: 1 / 3;
@@ -1252,24 +1451,26 @@ main {
   right: 0;
   bottom: 0;
   padding: 12px 16px;
-  background-color: var(--ink);
+  background-color: rgba(10, 10, 12, 0.92);
   color: var(--paper);
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid rgba(242, 239, 233, 0.3);
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .manga-panel:hover figcaption {
   background-color: var(--crimson);
+  border-top-color: var(--crimson);
 }
 
 .fig-title {
   font-family: var(--font-serif);
+  font-weight: 400;
   font-style: italic;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   line-height: 1.1;
 }
 
@@ -1282,13 +1483,13 @@ main {
   flex-shrink: 0;
 }
 
-/* Distraction-Free Full-Screen :target Plate Lightbox */
+/* Full-Screen Plate Viewer */
 .plate-modal {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 500;
-  background-color: rgba(10, 10, 12, 0.96);
+  background-color: rgba(10, 10, 12, 0.97);
   color: var(--paper);
   padding: clamp(18px, 4vw, 44px);
   overflow-y: auto;
@@ -1318,8 +1519,9 @@ main {
 
 .modal-bar h3 {
   font-family: var(--font-serif);
+  font-weight: 400;
   font-style: italic;
-  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
 }
 
 .modal-close {
@@ -1330,25 +1532,23 @@ main {
   text-transform: uppercase;
   padding: 6px 14px;
   border: 2px solid var(--paper);
-  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
 
 .modal-close:hover {
   background-color: var(--crimson);
   border-color: var(--crimson);
-  color: var(--paper);
 }
 
 .modal-art {
-  border: 2px solid rgba(242, 239, 233, 0.22);
-  background-color: var(--paper);
+  border: 2px solid rgba(242, 239, 233, 0.25);
+  background-color: var(--ink);
 }
 
 .modal-art img {
   width: 100%;
   max-height: 68vh;
   object-fit: contain;
-  background-color: var(--ink);
 }
 
 .modal-foot {
@@ -1361,7 +1561,7 @@ main {
 
 .modal-foot p {
   max-width: 56ch;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   opacity: 0.84;
   margin: 0;
 }
@@ -1388,23 +1588,27 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   11. CONTACT PAGE (contact.html) — VERTICAL SPINE, CRIMSON OBI & PRINT FORM
+   12. CONTACT PAGE (contact.html) — VERTICAL SPINE, CRIMSON OBI & PRINT FORM
    -------------------------------------------------------------------------- */
 .contact-spread {
+  position: relative;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(28px, 4vw, 52px) var(--gutter) clamp(64px, 8vw, 110px);
+  padding: clamp(24px, 3.8vw, 48px) var(--gutter) clamp(64px, 8vw, 110px);
   display: grid;
   grid-template-columns: auto 1fr;
   gap: clamp(20px, 4vw, 52px);
   align-items: start;
+  overflow: hidden;
 }
 
-/* Giant Cropped Vertical Spine Typography (edge-bleeding statement) */
 .contact-spine {
+  position: relative;
+  z-index: 2;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-family: var(--font-display);
+  font-weight: 400;
   font-size: clamp(4.8rem, 11vw, 9.8rem);
   line-height: 0.78;
   letter-spacing: -0.01em;
@@ -1419,12 +1623,13 @@ main {
 }
 
 .contact-body {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 44px;
 }
 
-/* Bold Signal-Crimson Manga Obi Band wrapping contact details */
 #contact-obi {
   position: relative;
   background-color: var(--crimson);
@@ -1435,8 +1640,9 @@ main {
 
 #contact-obi h2 {
   font-family: var(--font-serif);
+  font-weight: 400;
   font-style: italic;
-  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-size: clamp(2rem, 3.3vw, 2.85rem);
   line-height: 1;
   margin-bottom: 24px;
 }
@@ -1448,7 +1654,7 @@ main {
   list-style: none;
   padding: 20px 0 0;
   margin: 0;
-  border-top: 2px solid rgba(242, 239, 233, 0.4);
+  border-top: 2px solid rgba(242, 239, 233, 0.42);
 }
 
 .obi-details li {
@@ -1462,13 +1668,13 @@ main {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.82;
+  opacity: 0.84;
   margin-bottom: 6px;
 }
 
 .obi-val {
   font-family: var(--font-body);
-  font-size: 1.06rem;
+  font-size: 1.08rem;
   font-weight: 600;
   word-break: break-word;
 }
@@ -1478,9 +1684,9 @@ main {
   text-underline-offset: 4px;
 }
 
-/* Architectural Print-Slip Inquiry Form */
 .inquiry-section h2 {
   font-family: var(--font-display);
+  font-weight: 400;
   font-size: clamp(2.1rem, 4.2vw, 3.4rem);
   text-transform: uppercase;
   line-height: 0.94;
@@ -1490,7 +1696,7 @@ main {
 .inquiry-lead {
   max-width: 54ch;
   margin-bottom: 28px;
-  color: #2A2A30;
+  color: #242429;
 }
 
 #sent {
@@ -1545,7 +1751,8 @@ main {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.05rem;
-  transition: border-color 140ms ease, background-color 140ms ease;
+  font-weight: 500;
+  transition: border-color 140ms ease;
 }
 
 #contact-form select {
@@ -1557,6 +1764,7 @@ main {
   min-height: 130px;
   resize: vertical;
   border: 2.5px solid var(--ink);
+  background-color: rgba(242, 239, 233, 0.65);
   padding: 14px;
   margin-top: 4px;
 }
@@ -1570,7 +1778,7 @@ main {
 
 #contact-form input::placeholder,
 #contact-form textarea::placeholder {
-  color: rgba(10, 10, 12, 0.42);
+  color: rgba(10, 10, 12, 0.44);
 }
 
 .form-submit-row {
@@ -1584,9 +1792,11 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   12. SHARED SITE FOOTER (Sumi-Ink Print Colophon)
+   13. SHARED SITE FOOTER
    -------------------------------------------------------------------------- */
 #site-footer {
+  position: relative;
+  z-index: 2;
   background-color: var(--ink);
   color: var(--paper);
   border-top: 6px solid var(--crimson);
@@ -1611,6 +1821,7 @@ main {
 
 .footer-brand {
   font-family: var(--font-display);
+  font-weight: 400;
   font-size: 2rem;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -1622,7 +1833,7 @@ main {
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .footer-nav {
@@ -1668,7 +1879,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   13. RESPONSIVE MEDIA QUERIES (TABLET & PHONE — +5 BONUS)
+   14. RESPONSIVE MEDIA QUERIES (TABLET & PHONE)
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
   .splash-wordmark-wrap {
@@ -1678,7 +1889,6 @@ main {
   .splash-canvas {
     display: flex;
     flex-direction: column;
-    gap: 0;
   }
 
   .splash-panel {
@@ -1812,7 +2022,6 @@ main {
     grid-column: auto;
   }
 
-  /* Gallery shifts cleanly to 2-column manga rhythm on small tablets/phones */
   #manga-spread {
     grid-template-columns: 1fr 1fr;
     grid-auto-rows: auto;
@@ -1850,6 +2059,10 @@ main {
   #contact-obi {
     clip-path: none;
   }
+
+  .tonbo-row {
+    font-size: 0.58rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1863,4 +2076,9 @@ main {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Smooth cross-page navigation transitions (placed at bottom so older parsers ignore safely) */
+@view-transition {
+  navigation: auto;
 }
