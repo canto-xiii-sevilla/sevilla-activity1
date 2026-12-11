@@ -167,7 +167,7 @@
     left: 50%;
     opacity: 0;
     transform: translate(-50%, -50%) scale(calc(var(--seal-start-scale) * 0.96)) rotate(-11deg);
-    filter: drop-shadow(16px 24px 0 rgba(10, 10, 12, 0.22));
+    filter: drop-shadow(1.8px 2.8px 0 rgba(10, 10, 12, 0.22));
     animation-timing-function: ease-out;
   }
   18% {
@@ -175,7 +175,7 @@
     left: 50%;
     opacity: 1;
     transform: translate(-50%, -50%) scale(var(--seal-start-scale)) rotate(-11deg);
-    filter: drop-shadow(18px 26px 0 rgba(10, 10, 12, 0.24));
+    filter: drop-shadow(2px 3px 0 rgba(10, 10, 12, 0.24));
     animation-timing-function: ease-in-out;
   }
   44% {
@@ -183,7 +183,7 @@
     left: 50%;
     opacity: 1;
     transform: translate(-50%, -50%) scale(calc(var(--seal-start-scale) * 1.03)) rotate(-12deg);
-    filter: drop-shadow(20px 28px 0 rgba(10, 10, 12, 0.26));
+    filter: drop-shadow(2.2px 3.4px 0 rgba(10, 10, 12, 0.26));
     animation-timing-function: cubic-bezier(0.72, 0, 0.96, 0.28);
   }
   62% {
@@ -2392,15 +2392,16 @@ main {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: clamp(20px, 3vw, 44px) var(--gutter) clamp(56px, 7vw, 96px);
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 #hagaki-card {
   --stamp-pad-y: clamp(20px, 3vw, 32px);
   --stamp-pad-x: clamp(20px, 3.4vw, 40px);
   --stamp-size: 76px;
-  --seal-start-y: 44%;
-  --seal-start-scale: 6;
+  --seal-start-y: 50%;
+  --seal-start-scale: 15.5;
   --card-shadow: 10px;
   position: relative;
   z-index: 2;
@@ -3000,8 +3001,8 @@ main {
   }
 
   #hagaki-card {
-    --seal-start-y: 230px;
-    --seal-start-scale: 4.8;
+    --seal-start-y: 280px;
+    --seal-start-scale: 10.5;
   }
 
   .hagaki-head {
@@ -3069,7 +3070,8 @@ main {
   }
 
   #hagaki-card {
-    --seal-start-scale: 4.2;
+    --seal-start-y: 250px;
+    --seal-start-scale: 8;
     --card-shadow: 5px;
   }
 }
