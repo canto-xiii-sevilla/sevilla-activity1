@@ -201,38 +201,33 @@
   }
 }
 
-/* About: Contact-Sheet Portrait Drop Onto Black Mat + Drafting Tape Slap */
-@keyframes portraitPrintDrop {
+/* About: Tankobon Dust-Jacket Author Flap Unfolding Flat Along Left Spine Crease */
+@keyframes jacketFlapUnfold {
   0% {
     opacity: 0;
-    transform: translate(6px, 0) scale(1.13) rotate(-3deg);
-    box-shadow: 16px 20px 0 rgba(10, 10, 12, 0.24);
+    transform: rotateY(-88deg);
+    filter: brightness(0.56);
     animation-timing-function: ease-out;
   }
-  34% {
+  14% {
     opacity: 1;
-    transform: translate(8px, 2px) scale(1.11) rotate(-2.5deg);
-    box-shadow: 14px 18px 0 rgba(10, 10, 12, 0.24);
-    animation-timing-function: cubic-bezier(0.72, 0, 0.96, 0.28);
+    transform: rotateY(-78deg);
+    filter: brightness(0.64);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
-  68%, 100% {
+  100% {
     opacity: 1;
-    transform: translate(16px, 14px) scale(1) rotate(0deg);
-    box-shadow: 0 0 0 rgba(10, 10, 12, 0);
+    transform: rotateY(0deg);
+    filter: brightness(1);
   }
 }
 
-@keyframes tapeSlap {
-  0% {
-    opacity: 0;
-    transform: rotate(var(--tape-rot)) scale(1.26) translateY(-6px);
-    box-shadow: 6px 8px 0 rgba(10, 10, 12, 0.22);
-    animation-timing-function: cubic-bezier(0.72, 0, 0.96, 0.28);
-  }
-  65%, 100% {
+@keyframes flapCreaseLight {
+  0%, 14% {
     opacity: 1;
-    transform: rotate(var(--tape-rot)) scale(1) translateY(0);
-    box-shadow: 0 1px 0 rgba(10, 10, 12, 0.14);
+  }
+  100% {
+    opacity: 0.34;
   }
 }
 
@@ -1669,6 +1664,8 @@ main {
   position: relative;
   max-width: 450px;
   padding: 20px 24px 28px 0;
+  perspective: 1150px;
+  perspective-origin: left center;
 }
 
 .portrait-stage::before {
@@ -1683,14 +1680,67 @@ main {
   z-index: 0;
 }
 
+/* Printed Crimson Fold-Crease Score Guide Along the Left Spine Hinge */
+.portrait-stage::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 58px;
+  left: 11px;
+  width: 2px;
+  z-index: 1;
+  border-left: 2px dashed rgba(230, 25, 46, 0.72);
+  pointer-events: none;
+}
+
+/* Hinged Tankobon Dust-Jacket Flap Unfolding Flat With Zero Bounce */
+.portrait-flap {
+  position: relative;
+  z-index: 2;
+  margin: 14px 0 0 16px;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  animation: jacketFlapUnfold 680ms linear 220ms both;
+}
+
 .portrait-cut {
   position: relative;
   z-index: 2;
   border: 3.5px solid var(--ink);
   background-color: var(--ink);
   overflow: hidden;
-  transform: translate(16px, 14px);
-  animation: portraitPrintDrop 540ms linear 180ms both;
+}
+
+/* Faint Printed Crease Highlight + Directional Fold Shadow Along Spine Edge */
+.portrait-cut::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  width: 1px;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(242, 239, 233, 0.42) 0 4px,
+    transparent 4px 8px
+  );
+  pointer-events: none;
+}
+
+.portrait-cut::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 12, 0.62) 0%,
+    rgba(10, 10, 12, 0.2) 14px,
+    transparent 34px
+  );
+  pointer-events: none;
+  animation: flapCreaseLight 680ms var(--ease-snap) 220ms both;
 }
 
 .portrait-cut img {
@@ -1704,44 +1754,11 @@ main {
   transform: scale(1.03);
 }
 
-/* Chunky Semi-Translucent Drafting Tape Strips Pinning Top Portrait Corners */
-.draft-tape {
-  position: absolute;
-  z-index: 6;
-  width: 140px;
-  height: 34px;
-  transform: rotate(var(--tape-rot, -32deg));
-  background-color: rgba(244, 236, 214, 0.9);
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(10, 10, 12, 0.065) 0 2px,
-    transparent 2px 6px
-  );
-  border-top: 1.5px solid rgba(10, 10, 12, 0.28);
-  border-bottom: 1.5px solid rgba(10, 10, 12, 0.28);
-  clip-path: polygon(0 12%, 4% 0, 96% 3%, 100% 14%, 97% 88%, 94% 100%, 3% 96%, 0 84%);
-  pointer-events: none;
-}
-
-.tape-tl {
-  --tape-rot: -34deg;
-  top: 27px;
-  left: -26px;
-  animation: tapeSlap 260ms linear 600ms both;
-}
-
-.tape-tr {
-  --tape-rot: 32deg;
-  top: 27px;
-  right: -34px;
-  animation: tapeSlap 260ms linear 740ms both;
-}
-
 .portrait-obi {
   position: relative;
   z-index: 5;
   margin-top: -22px;
-  margin-left: 32px;
+  margin-left: 16px;
   padding: 12px 18px;
   background-color: var(--crimson);
   color: var(--paper);
@@ -1754,7 +1771,6 @@ main {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  animation: inkLock 280ms var(--ease-snap) 840ms both;
 }
 
 .afterword-prose {
@@ -3290,21 +3306,6 @@ main {
 
   .obi-belt {
     --obi-shadow: 5px;
-  }
-
-  .draft-tape {
-    width: 112px;
-    height: 28px;
-  }
-
-  .tape-tl {
-    top: 28px;
-    left: -14px;
-  }
-
-  .tape-tr {
-    top: 28px;
-    right: -20px;
   }
 
   .obi-belt-inner {
