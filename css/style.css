@@ -151,83 +151,116 @@
   }
 }
 
-@keyframes postalInkIn {
-  0% {
-    opacity: 0;
-    transform: scale(1.16);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Solid Vermilion 96 Postcard Cover Collapsing Into Top-Right Stamp Box */
-@keyframes hagakiCoverCollapse {
-  0%, 38% {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
+/* Physical Overhead 96 Hanko Stamp Slam + Card Desk-Recoil (Zero Bounce) */
+@keyframes hagakiStageClear {
+  0%, 62% {
     visibility: visible;
   }
-  76% {
-    clip-path: inset(
-      var(--stamp-pad-y)
-      var(--stamp-pad-x)
-      calc(100% - var(--stamp-pad-y) - var(--stamp-size))
-      calc(100% - var(--stamp-pad-x) - var(--stamp-size))
-    );
-    opacity: 1;
-    visibility: visible;
-  }
-  92%, 100% {
-    clip-path: inset(
-      var(--stamp-pad-y)
-      var(--stamp-pad-x)
-      calc(100% - var(--stamp-pad-y) - var(--stamp-size))
-      calc(100% - var(--stamp-pad-x) - var(--stamp-size))
-    );
-    opacity: 0;
+  63%, 100% {
     visibility: hidden;
   }
 }
 
-@keyframes hagakiSealFlight {
-  0%, 38% {
+@keyframes hankoOverheadSlam {
+  0% {
     top: var(--seal-start-y);
     left: 50%;
-    transform: translate(-50%, -50%) scale(var(--seal-start-scale)) rotate(0deg);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(calc(var(--seal-start-scale) * 0.96)) rotate(-11deg);
+    filter: drop-shadow(16px 24px 0 rgba(10, 10, 12, 0.22));
+    animation-timing-function: ease-out;
   }
-  76%, 100% {
+  18% {
+    top: var(--seal-start-y);
+    left: 50%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(var(--seal-start-scale)) rotate(-11deg);
+    filter: drop-shadow(18px 26px 0 rgba(10, 10, 12, 0.24));
+    animation-timing-function: ease-in-out;
+  }
+  44% {
+    top: var(--seal-start-y);
+    left: 50%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(calc(var(--seal-start-scale) * 1.03)) rotate(-12deg);
+    filter: drop-shadow(20px 28px 0 rgba(10, 10, 12, 0.26));
+    animation-timing-function: cubic-bezier(0.72, 0, 0.96, 0.28);
+  }
+  62% {
     top: calc(var(--stamp-pad-y) + var(--stamp-size) / 2);
     left: calc(100% - var(--stamp-pad-x) - var(--stamp-size) / 2);
-    transform: translate(-50%, -50%) scale(1.06) rotate(-5deg);
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(-5deg);
+    filter: drop-shadow(0 0 0 rgba(10, 10, 12, 0));
+    animation-timing-function: steps(1, end);
+  }
+  63%, 100% {
+    top: calc(var(--stamp-pad-y) + var(--stamp-size) / 2);
+    left: calc(100% - var(--stamp-pad-x) - var(--stamp-size) / 2);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1) rotate(-5deg);
+    filter: none;
   }
 }
 
-@keyframes hankoSeatPress {
-  0%, 74% {
+/* Desk-Impact Recoil on Postcard Body at Exact Frame of Contact (62%) */
+@keyframes hagakiCardThud {
+  0%, 61.5% {
+    transform: translate(0, 0);
+    box-shadow: var(--card-shadow) var(--card-shadow) 0 var(--ink);
+  }
+  62.5% {
+    transform: translate(2.5px, 2.5px);
+    box-shadow: calc(var(--card-shadow) - 2.5px) calc(var(--card-shadow) - 2.5px) 0 var(--ink);
+  }
+  68% {
+    transform: translate(2px, 2px);
+    box-shadow: calc(var(--card-shadow) - 2px) calc(var(--card-shadow) - 2px) 0 var(--ink);
+    animation-timing-function: ease-out;
+  }
+  76%, 100% {
+    transform: translate(0, 0);
+    box-shadow: var(--card-shadow) var(--card-shadow) 0 var(--ink);
+  }
+}
+
+/* Ink-Transfer Dwell: Wet Vermilion Bites Into Paper Grain Then Pressure Lifts */
+@keyframes hankoInkBite {
+  0%, 61.5% {
     opacity: 0;
-    transform: scale(1.08) rotate(-5deg);
+    transform: scale(1) rotate(-5deg);
+    filter: none;
   }
-  76% {
+  62% {
     opacity: 1;
-    transform: scale(1.08) rotate(-5deg);
+    transform: scale(0.95) rotate(-5deg);
+    filter: brightness(0.8) contrast(1.22);
   }
-  94%, 100% {
+  72% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-5deg);
+    filter: brightness(0.86) contrast(1.14);
+    animation-timing-function: ease-out;
+  }
+  82%, 100% {
     opacity: 1;
     transform: scale(1) rotate(-5deg);
+    filter: none;
   }
 }
 
-@keyframes stampBoxLock {
-  0%, 75% {
+@keyframes stampBoxImpact {
+  0%, 61.5% {
     border-style: dashed;
+    background-color: transparent;
   }
-  76%, 86% {
+  62.5%, 70% {
     border-style: solid;
+    background-color: rgba(230, 25, 46, 0.08);
   }
-  87%, 100% {
+  76%, 100% {
     border-style: dashed;
+    background-color: transparent;
   }
 }
 
@@ -2367,25 +2400,25 @@ main {
   --stamp-pad-x: clamp(20px, 3.4vw, 40px);
   --stamp-size: 76px;
   --seal-start-y: 44%;
-  --seal-start-scale: 4.4;
+  --seal-start-scale: 6;
+  --card-shadow: 10px;
   position: relative;
   z-index: 2;
-  overflow: hidden;
   background-color: var(--paper);
   background-image: url("../images/bg-paper-grain.png");
   background-size: 160px 160px;
   border: 3.5px solid var(--ink);
-  box-shadow: 10px 10px 0 var(--ink);
+  box-shadow: var(--card-shadow) var(--card-shadow) 0 var(--ink);
+  animation: hagakiCardThud 1050ms linear both;
 }
 
-/* Solid Vermilion 96 Intertitle Cover Collapsing Straight Into .stamp-box */
+/* Transparent Stage Over Finished Postcard Holding the Giant Irregular 96 Seal */
 .hagaki-cover {
   position: absolute;
   inset: 0;
   z-index: 20;
-  background-color: var(--crimson);
   pointer-events: none;
-  animation: hagakiCoverCollapse 980ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hagakiStageClear 1050ms linear both;
 }
 
 .hagaki-cover-seal {
@@ -2399,8 +2432,8 @@ main {
   background-size: contain;
   background-position: center;
   image-rendering: pixelated;
-  transform: translate(-50%, -50%) scale(var(--seal-start-scale)) rotate(0deg);
-  animation: hagakiSealFlight 980ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform: translate(-50%, -50%) scale(var(--seal-start-scale)) rotate(-11deg);
+  animation: hankoOverheadSlam 1050ms linear both;
 }
 
 .hagaki-head {
@@ -2417,20 +2450,6 @@ main {
   align-items: center;
   gap: 5px;
 }
-
-/* Staggered Left-to-Right Ink-In Sequence As the Vermilion Cover Lifts */
-.postal-boxes > * {
-  animation: postalInkIn 140ms var(--ease-snap) both;
-}
-
-.postal-boxes > :nth-child(1) { animation-delay: 560ms; }
-.postal-boxes > :nth-child(2) { animation-delay: 600ms; }
-.postal-boxes > :nth-child(3) { animation-delay: 640ms; }
-.postal-boxes > :nth-child(4) { animation-delay: 675ms; }
-.postal-boxes > :nth-child(5) { animation-delay: 710ms; }
-.postal-boxes > :nth-child(6) { animation-delay: 750ms; }
-.postal-boxes > :nth-child(7) { animation-delay: 790ms; }
-.postal-boxes > :nth-child(8) { animation-delay: 830ms; }
 
 .postal-box {
   width: 26px;
@@ -2463,7 +2482,6 @@ main {
   line-height: 0.96;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  animation: inkWriteSweep 340ms var(--ease-snap) 520ms both;
 }
 
 .hagaki-title-wrap h1 .red-dot {
@@ -2477,7 +2495,6 @@ main {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(10, 10, 12, 0.65);
-  animation: inkLock 280ms var(--ease-snap) 600ms both;
 }
 
 /* Clean Unobstructed Dashed Stamp Box Locked to Top-Right Padding Coordinates */
@@ -2491,16 +2508,16 @@ main {
   display: grid;
   place-items: center;
   padding: 6px;
-  animation: stampBoxLock 980ms linear both;
+  animation: stampBoxImpact 1050ms linear both;
 }
 
-/* Real 96 Hanko Seal Seating Firmly Dead-Stop As Cover Dissolves */
+/* Real 96 Hanko Seal Absorbing the Ink-Bite Dwell On Impact */
 .stamp-box img {
   width: 52px;
   height: 52px;
   transform: rotate(-5deg);
   transform-origin: center center;
-  animation: hankoSeatPress 980ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hankoInkBite 1050ms linear both;
 }
 
 .hagaki-grid {
@@ -2984,6 +3001,7 @@ main {
 
   #hagaki-card {
     --seal-start-y: 230px;
+    --seal-start-scale: 4.8;
   }
 
   .hagaki-head {
@@ -3051,8 +3069,8 @@ main {
   }
 
   #hagaki-card {
-    --seal-start-scale: 3.3;
-    box-shadow: 5px 5px 0 var(--ink);
+    --seal-start-scale: 4.2;
+    --card-shadow: 5px;
   }
 }
 
