@@ -151,43 +151,52 @@
   }
 }
 
-/* Home Pass 2: Signal Crimson Ink Plate Striking Into Register Over Black Pass */
+/* Home Pass 2: Signal Crimson Ink Plate Striking Into Register After Monochrome Pause */
 @keyframes crimsonPlatePass {
-  0%, 54% {
+  0%, 66% {
     color: var(--ink);
     transform: translateX(0);
     text-shadow: none;
   }
-  56% {
+  68% {
     color: var(--crimson);
-    transform: translateX(4px);
-    text-shadow: -4px 0 0 rgba(10, 10, 12, 0.28);
+    transform: translateX(9px);
+    text-shadow: -9px 0 0 rgba(10, 10, 12, 0.28);
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  78%, 100% {
+  84%, 100% {
     color: var(--crimson);
     transform: translateX(0);
     text-shadow: none;
   }
 }
 
-/* Home Beat 3: Physical Tankobon Obi Belly-Band Wrapping Flat Onto Cover */
+/* Home Beat 3: Physical Tankobon Obi Belly-Band Wrapping Across Cover Then Pressing Flat */
 @keyframes obiWrapSeat {
   0% {
     opacity: 0;
-    transform: translateX(52px) translateY(-5px);
-    box-shadow: 18px 18px 0 rgba(10, 10, 12, 0.22);
+    clip-path: inset(-16px 0px -20px 100%);
+    transform: translateY(-6px);
+    box-shadow: 14px 14px 0 rgba(10, 10, 12, 0.24);
+  }
+  5% {
+    opacity: 1;
+    clip-path: inset(-16px -20px -20px 95%);
+    transform: translateY(-6px);
+    box-shadow: 14px 14px 0 rgba(10, 10, 12, 0.26);
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  68% {
+  72% {
     opacity: 1;
-    transform: translateX(0) translateY(-3px);
-    box-shadow: 12px 12px 0 rgba(10, 10, 12, 0.36);
-    animation-timing-function: cubic-bezier(0.7, 0, 0.95, 0.3);
+    clip-path: inset(-16px -20px -20px -16px);
+    transform: translateY(-5px);
+    box-shadow: 13px 13px 0 rgba(10, 10, 12, 0.34);
+    animation-timing-function: cubic-bezier(0.72, 0, 0.96, 0.28);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) translateY(0);
+    clip-path: inset(-16px -20px -20px -16px);
+    transform: translateY(0);
     box-shadow: var(--obi-shadow) var(--obi-shadow) 0 var(--ink);
   }
 }
@@ -1237,13 +1246,13 @@ main {
   text-transform: uppercase;
   color: var(--ink);
   white-space: nowrap;
-  animation: inkWriteSweep 380ms var(--ease-snap) 40ms both;
+  animation: inkWriteSweep 340ms var(--ease-snap) 120ms both;
 }
 
 .splash-title .num-accent {
   display: inline-block;
   color: var(--crimson);
-  animation: crimsonPlatePass 820ms linear both;
+  animation: crimsonPlatePass 960ms linear both;
 }
 
 /* Asymmetric Ink-Cut Hero Canvas */
@@ -1262,7 +1271,7 @@ main {
   background-color: var(--ink);
   padding: 6px;
   clip-path: polygon(4% 0, 100% 0, 100% 93%, 96% 100%, 0 100%, 0 8%);
-  animation: komaUnfold 420ms var(--ease-snap) 110ms both;
+  animation: komaUnfold 400ms var(--ease-snap) 180ms both;
 }
 
 .splash-panel img {
@@ -1289,7 +1298,7 @@ main {
   box-shadow: 7px 7px 0 var(--ink);
   padding: clamp(24px, 3vw, 36px);
   margin: 0 0 8px 0;
-  animation: inkLock 340ms var(--ease-snap) 220ms both;
+  animation: inkLock 300ms var(--ease-snap) 260ms both;
 }
 
 .splash-lead::before {
@@ -1301,7 +1310,7 @@ main {
   height: 5px;
   background-color: var(--crimson);
   transform-origin: left center;
-  animation: ruleDraw 260ms var(--ease-snap) 460ms both;
+  animation: ruleDraw 220ms var(--ease-snap) 650ms both;
 }
 
 .splash-subtitle {
@@ -1339,7 +1348,7 @@ main {
   color: var(--paper);
   border: 3px solid var(--ink);
   box-shadow: var(--obi-shadow) var(--obi-shadow) 0 var(--ink);
-  animation: obiWrapSeat 480ms linear 580ms both;
+  animation: obiWrapSeat 540ms linear 820ms both;
 }
 
 .obi-badge {
@@ -1681,7 +1690,7 @@ main {
   background-color: var(--ink);
   overflow: hidden;
   transform: translate(16px, 14px);
-  animation: portraitPrintDrop 560ms linear 100ms both;
+  animation: portraitPrintDrop 540ms linear 180ms both;
 }
 
 .portrait-cut img {
@@ -1695,37 +1704,37 @@ main {
   transform: scale(1.03);
 }
 
-/* Semi-Translucent Drafting Tape Strips Pinning Portrait Corners to Manuscript */
+/* Chunky Semi-Translucent Drafting Tape Strips Pinning Top Portrait Corners */
 .draft-tape {
   position: absolute;
-  z-index: 4;
-  width: 92px;
-  height: 24px;
-  transform: rotate(var(--tape-rot, -30deg));
-  background-color: rgba(236, 229, 212, 0.86);
+  z-index: 6;
+  width: 140px;
+  height: 34px;
+  transform: rotate(var(--tape-rot, -32deg));
+  background-color: rgba(244, 236, 214, 0.9);
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(10, 10, 12, 0.06) 0 2px,
-    transparent 2px 5px
+    rgba(10, 10, 12, 0.065) 0 2px,
+    transparent 2px 6px
   );
-  border-top: 1px solid rgba(10, 10, 12, 0.24);
-  border-bottom: 1px solid rgba(10, 10, 12, 0.24);
-  clip-path: polygon(0 8%, 4% 0, 96% 2%, 100% 12%, 98% 90%, 95% 100%, 3% 96%, 0 86%);
+  border-top: 1.5px solid rgba(10, 10, 12, 0.28);
+  border-bottom: 1.5px solid rgba(10, 10, 12, 0.28);
+  clip-path: polygon(0 12%, 4% 0, 96% 3%, 100% 14%, 97% 88%, 94% 100%, 3% 96%, 0 84%);
   pointer-events: none;
 }
 
 .tape-tl {
   --tape-rot: -34deg;
-  top: 26px;
-  left: -12px;
-  animation: tapeSlap 260ms linear 520ms both;
+  top: 27px;
+  left: -26px;
+  animation: tapeSlap 260ms linear 600ms both;
 }
 
-.tape-br {
-  --tape-rot: -28deg;
-  bottom: 70px;
-  right: -12px;
-  animation: tapeSlap 260ms linear 650ms both;
+.tape-tr {
+  --tape-rot: 32deg;
+  top: 27px;
+  right: -34px;
+  animation: tapeSlap 260ms linear 740ms both;
 }
 
 .portrait-obi {
@@ -1745,7 +1754,7 @@ main {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  animation: inkLock 280ms var(--ease-snap) 740ms both;
+  animation: inkLock 280ms var(--ease-snap) 840ms both;
 }
 
 .afterword-prose {
@@ -3281,6 +3290,21 @@ main {
 
   .obi-belt {
     --obi-shadow: 5px;
+  }
+
+  .draft-tape {
+    width: 112px;
+    height: 28px;
+  }
+
+  .tape-tl {
+    top: 28px;
+    left: -14px;
+  }
+
+  .tape-tr {
+    top: 28px;
+    right: -20px;
   }
 
   .obi-belt-inner {
