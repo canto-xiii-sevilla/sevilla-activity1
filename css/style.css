@@ -151,6 +151,148 @@
   }
 }
 
+/* Home Pass 2: Signal Crimson Ink Plate Striking Into Register Over Black Pass */
+@keyframes crimsonPlatePass {
+  0%, 54% {
+    color: var(--ink);
+    transform: translateX(0);
+    text-shadow: none;
+  }
+  56% {
+    color: var(--crimson);
+    transform: translateX(4px);
+    text-shadow: -4px 0 0 rgba(10, 10, 12, 0.28);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  78%, 100% {
+    color: var(--crimson);
+    transform: translateX(0);
+    text-shadow: none;
+  }
+}
+
+/* Home Beat 3: Physical Tankobon Obi Belly-Band Wrapping Flat Onto Cover */
+@keyframes obiWrapSeat {
+  0% {
+    opacity: 0;
+    transform: translateX(52px) translateY(-5px);
+    box-shadow: 18px 18px 0 rgba(10, 10, 12, 0.22);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  68% {
+    opacity: 1;
+    transform: translateX(0) translateY(-3px);
+    box-shadow: 12px 12px 0 rgba(10, 10, 12, 0.36);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.95, 0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+    box-shadow: var(--obi-shadow) var(--obi-shadow) 0 var(--ink);
+  }
+}
+
+/* About: Contact-Sheet Portrait Drop Onto Black Mat + Drafting Tape Slap */
+@keyframes portraitPrintDrop {
+  0% {
+    opacity: 0;
+    transform: translate(6px, 0) scale(1.13) rotate(-3deg);
+    box-shadow: 16px 20px 0 rgba(10, 10, 12, 0.24);
+    animation-timing-function: ease-out;
+  }
+  34% {
+    opacity: 1;
+    transform: translate(8px, 2px) scale(1.11) rotate(-2.5deg);
+    box-shadow: 14px 18px 0 rgba(10, 10, 12, 0.24);
+    animation-timing-function: cubic-bezier(0.72, 0, 0.96, 0.28);
+  }
+  68%, 100% {
+    opacity: 1;
+    transform: translate(16px, 14px) scale(1) rotate(0deg);
+    box-shadow: 0 0 0 rgba(10, 10, 12, 0);
+  }
+}
+
+@keyframes tapeSlap {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--tape-rot)) scale(1.26) translateY(-6px);
+    box-shadow: 6px 8px 0 rgba(10, 10, 12, 0.22);
+    animation-timing-function: cubic-bezier(0.72, 0, 0.96, 0.28);
+  }
+  65%, 100% {
+    opacity: 1;
+    transform: rotate(var(--tape-rot)) scale(1) translateY(0);
+    box-shadow: 0 1px 0 rgba(10, 10, 12, 0.14);
+  }
+}
+
+/* Works: Dealt Proof-Card Blades + Back-Cover ISBN Laser Sweep */
+@keyframes bladeDealIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-32px) rotate(-1.2deg);
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes barcodeLaserSweep {
+  0% {
+    left: 2px;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  52% {
+    left: calc(100% - 5px);
+    opacity: 1;
+  }
+  88% {
+    left: 2px;
+    opacity: 1;
+  }
+  100% {
+    left: 2px;
+    opacity: 0;
+  }
+}
+
+/* Gallery: Authentic Japanese Right-to-Left Manga Reading-Order Reveal */
+@keyframes rtlPanelInk {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes rtlClimaxInk {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+    border-color: var(--crimson);
+  }
+  68% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    border-color: var(--crimson);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    border-color: var(--paper);
+  }
+}
+
 /* Physical Overhead 96 Hanko Stamp Slam + Card Desk-Recoil (Zero Bounce) */
 @keyframes hagakiStageClear {
   0%, 62% {
@@ -1099,7 +1241,9 @@ main {
 }
 
 .splash-title .num-accent {
+  display: inline-block;
   color: var(--crimson);
+  animation: crimsonPlatePass 820ms linear both;
 }
 
 /* Asymmetric Ink-Cut Hero Canvas */
@@ -1156,6 +1300,8 @@ main {
   width: 96px;
   height: 5px;
   background-color: var(--crimson);
+  transform-origin: left center;
+  animation: ruleDraw 260ms var(--ease-snap) 460ms both;
 }
 
 .splash-subtitle {
@@ -1175,12 +1321,12 @@ main {
 
 /* Physical Wraparound Manga Obi Belly Band Anchored Beneath Hero */
 .obi-belt {
+  --obi-shadow: 7px;
   position: relative;
   z-index: 4;
   max-width: var(--max-w);
   margin: 28px auto 12px;
   padding: 0 var(--gutter);
-  animation: inkLock 340ms var(--ease-snap) 300ms both;
 }
 
 .obi-belt-inner {
@@ -1192,7 +1338,8 @@ main {
   background-color: var(--crimson);
   color: var(--paper);
   border: 3px solid var(--ink);
-  box-shadow: 7px 7px 0 var(--ink);
+  box-shadow: var(--obi-shadow) var(--obi-shadow) 0 var(--ink);
+  animation: obiWrapSeat 480ms linear 580ms both;
 }
 
 .obi-badge {
@@ -1534,7 +1681,7 @@ main {
   background-color: var(--ink);
   overflow: hidden;
   transform: translate(16px, 14px);
-  animation: frameClipIn 400ms var(--ease-snap) 120ms both;
+  animation: portraitPrintDrop 560ms linear 100ms both;
 }
 
 .portrait-cut img {
@@ -1548,9 +1695,42 @@ main {
   transform: scale(1.03);
 }
 
+/* Semi-Translucent Drafting Tape Strips Pinning Portrait Corners to Manuscript */
+.draft-tape {
+  position: absolute;
+  z-index: 4;
+  width: 92px;
+  height: 24px;
+  transform: rotate(var(--tape-rot, -30deg));
+  background-color: rgba(236, 229, 212, 0.86);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(10, 10, 12, 0.06) 0 2px,
+    transparent 2px 5px
+  );
+  border-top: 1px solid rgba(10, 10, 12, 0.24);
+  border-bottom: 1px solid rgba(10, 10, 12, 0.24);
+  clip-path: polygon(0 8%, 4% 0, 96% 2%, 100% 12%, 98% 90%, 95% 100%, 3% 96%, 0 86%);
+  pointer-events: none;
+}
+
+.tape-tl {
+  --tape-rot: -34deg;
+  top: 26px;
+  left: -12px;
+  animation: tapeSlap 260ms linear 520ms both;
+}
+
+.tape-br {
+  --tape-rot: -28deg;
+  bottom: 70px;
+  right: -12px;
+  animation: tapeSlap 260ms linear 650ms both;
+}
+
 .portrait-obi {
   position: relative;
-  z-index: 3;
+  z-index: 5;
   margin-top: -22px;
   margin-left: 32px;
   padding: 12px 18px;
@@ -1565,6 +1745,7 @@ main {
   display: flex;
   justify-content: space-between;
   gap: 12px;
+  animation: inkLock 280ms var(--ease-snap) 740ms both;
 }
 
 .afterword-prose {
@@ -1820,13 +2001,13 @@ main {
   border: 3.5px solid var(--ink);
   overflow: hidden;
   transition: flex-grow 460ms var(--ease-snap), border-color 180ms ease;
-  animation: frameClipIn 380ms var(--ease-snap) both;
+  animation: bladeDealIn 380ms var(--ease-snap) both;
 }
 
 .blade-panel:nth-child(1) { animation-delay: 80ms; }
-.blade-panel:nth-child(2) { animation-delay: 140ms; }
-.blade-panel:nth-child(3) { animation-delay: 200ms; }
-.blade-panel:nth-child(4) { animation-delay: 260ms; }
+.blade-panel:nth-child(2) { animation-delay: 155ms; }
+.blade-panel:nth-child(3) { animation-delay: 230ms; }
+.blade-panel:nth-child(4) { animation-delay: 305ms; }
 
 .blade-strip:not(:hover):not(:focus-within) .blade-panel:first-of-type {
   flex-grow: 2.35;
@@ -1967,18 +2148,45 @@ main {
   color: var(--crimson);
 }
 
+/* Interactive Back-Cover ISBN Barcode Scanner (Hover or Click/Tap) */
+.isbn-scanner {
+  position: relative;
+}
+
 .isbn-block {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.isbn-slip {
+  padding: 4px 10px;
+  background-color: var(--crimson);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(6px) scale(1.06);
+  transition: opacity 150ms ease, transform 180ms var(--ease-snap);
 }
 
 .barcode-bars {
-  width: 156px;
-  height: 30px;
+  position: relative;
+  overflow: hidden;
+  display: block;
+  width: 164px;
+  height: 32px;
   background-color: var(--paper);
   padding: 4px 6px;
+  border: 2px solid transparent;
   background-image: repeating-linear-gradient(
     90deg,
     var(--ink) 0 3px,
@@ -1992,6 +2200,50 @@ main {
   );
   background-origin: content-box;
   background-clip: content-box;
+  transition: border-color 140ms ease;
+}
+
+.barcode-bars::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  width: 3px;
+  background-color: var(--crimson);
+  box-shadow: 0 0 8px var(--crimson);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.isbn-code {
+  transition: color 140ms ease;
+}
+
+.isbn-block:hover .barcode-bars,
+#isbn-scan:checked + .isbn-block .barcode-bars {
+  border-color: var(--crimson);
+}
+
+.isbn-block:hover .barcode-bars::after,
+#isbn-scan:checked + .isbn-block .barcode-bars::after {
+  animation: barcodeLaserSweep 540ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.isbn-block:hover .isbn-slip,
+#isbn-scan:checked + .isbn-block .isbn-slip {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.isbn-block:hover .isbn-code,
+#isbn-scan:checked + .isbn-block .isbn-code {
+  color: var(--crimson);
+}
+
+#isbn-scan:focus-visible + .isbn-block {
+  outline: 3px solid var(--crimson);
+  outline-offset: 6px;
 }
 
 .table-wrap {
@@ -2098,6 +2350,70 @@ main {
   box-shadow: 4px 4px 0 var(--paper);
 }
 
+.spread-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.raw-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 2px solid rgba(242, 239, 233, 0.5);
+  color: var(--paper);
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms steps(2), border-color 120ms steps(2), box-shadow 120ms steps(2);
+}
+
+.raw-toggle-btn::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  background-color: transparent;
+}
+
+.raw-toggle-btn:hover {
+  border-color: var(--crimson);
+  color: var(--paper);
+}
+
+#raw-proof-toggle:checked ~ .spread-controls .raw-toggle-btn {
+  background-color: var(--crimson);
+  border-color: var(--crimson);
+  color: var(--paper);
+  box-shadow: 4px 4px 0 var(--paper);
+}
+
+#raw-proof-toggle:checked ~ .spread-controls .raw-toggle-btn::before {
+  background-color: var(--paper);
+}
+
+#raw-proof-toggle:focus-visible ~ .spread-controls .raw-toggle-btn {
+  outline: 3px solid var(--crimson);
+  outline-offset: 3px;
+}
+
+#raw-proof-toggle:checked ~ #spread-rail .manga-panel figcaption {
+  opacity: 0;
+  transform: translateY(100%);
+  pointer-events: none;
+}
+
+#raw-proof-toggle:checked ~ #spread-rail .spread-folio {
+  opacity: 0.22;
+}
+
 #spread-rail {
   position: relative;
   z-index: 2;
@@ -2135,7 +2451,19 @@ main {
   grid-template-columns: repeat(12, 1fr);
   grid-auto-rows: minmax(215px, auto);
   gap: 16px;
-  animation: frameClipIn 400ms var(--ease-snap) 120ms both;
+}
+
+/* Authentic Right-to-Left Japanese Manga Reading-Order Reveal on Page 01 */
+#page-1 .mp-2 {
+  animation: rtlPanelInk 320ms var(--ease-snap) 100ms both;
+}
+
+#page-1 .mp-3 {
+  animation: rtlPanelInk 320ms var(--ease-snap) 250ms both;
+}
+
+#page-1 .mp-1 {
+  animation: rtlClimaxInk 440ms var(--ease-snap) 400ms both;
 }
 
 .spread-folio {
@@ -2252,7 +2580,7 @@ main {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  transition: background-color 160ms ease, border-color 160ms ease, padding-bottom 180ms var(--ease-snap);
+  transition: background-color 160ms ease, border-color 160ms ease, padding-bottom 180ms var(--ease-snap), opacity 180ms ease, transform 200ms var(--ease-snap);
 }
 
 .manga-panel:hover figcaption {
@@ -2951,10 +3279,13 @@ main {
     box-shadow: 5px 5px 0 var(--ink);
   }
 
+  .obi-belt {
+    --obi-shadow: 5px;
+  }
+
   .obi-belt-inner {
     grid-template-columns: 1fr;
     gap: 14px;
-    box-shadow: 5px 5px 0 var(--ink);
   }
 
   .obi-badge {
