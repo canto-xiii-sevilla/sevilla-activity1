@@ -162,17 +162,72 @@
   }
 }
 
-@keyframes hankoStampDown {
-  0% {
+/* Solid Vermilion 96 Postcard Cover Collapsing Into Top-Right Stamp Box */
+@keyframes hagakiCoverCollapse {
+  0%, 38% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    visibility: visible;
+  }
+  76% {
+    clip-path: inset(
+      var(--stamp-pad-y)
+      var(--stamp-pad-x)
+      calc(100% - var(--stamp-pad-y) - var(--stamp-size))
+      calc(100% - var(--stamp-pad-x) - var(--stamp-size))
+    );
+    opacity: 1;
+    visibility: visible;
+  }
+  92%, 100% {
+    clip-path: inset(
+      var(--stamp-pad-y)
+      var(--stamp-pad-x)
+      calc(100% - var(--stamp-pad-y) - var(--stamp-size))
+      calc(100% - var(--stamp-pad-x) - var(--stamp-size))
+    );
     opacity: 0;
-    transform: scale(1.9) rotate(-14deg);
+    visibility: hidden;
   }
-  22% {
-    opacity: 0.78;
+}
+
+@keyframes hagakiSealFlight {
+  0%, 38% {
+    top: var(--seal-start-y);
+    left: 50%;
+    transform: translate(-50%, -50%) scale(var(--seal-start-scale)) rotate(0deg);
   }
-  100% {
+  76%, 100% {
+    top: calc(var(--stamp-pad-y) + var(--stamp-size) / 2);
+    left: calc(100% - var(--stamp-pad-x) - var(--stamp-size) / 2);
+    transform: translate(-50%, -50%) scale(1.06) rotate(-5deg);
+  }
+}
+
+@keyframes hankoSeatPress {
+  0%, 74% {
+    opacity: 0;
+    transform: scale(1.08) rotate(-5deg);
+  }
+  76% {
+    opacity: 1;
+    transform: scale(1.08) rotate(-5deg);
+  }
+  94%, 100% {
     opacity: 1;
     transform: scale(1) rotate(-5deg);
+  }
+}
+
+@keyframes stampBoxLock {
+  0%, 75% {
+    border-style: dashed;
+  }
+  76%, 86% {
+    border-style: solid;
+  }
+  87%, 100% {
+    border-style: dashed;
   }
 }
 
@@ -185,24 +240,24 @@
   }
 }
 
-/* Full-Width Bright Paper-Sheet Page-Turn View Transition */
-@keyframes sheetTurnOut {
+/* Option A: Press-Feed Manuscript Pull (Direction-Agnostic Top-Down Feed) */
+@keyframes pressFeedOut {
   0% {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateY(0);
   }
   100% {
-    opacity: 0.84;
-    transform: translateX(-12%);
+    opacity: 0.9;
+    transform: translateY(3%);
   }
 }
 
-@keyframes sheetTurnIn {
+@keyframes pressFeedIn {
   0% {
-    transform: translateX(100%);
+    transform: translateY(-100%);
   }
   100% {
-    transform: translateX(0);
+    transform: translateY(0);
   }
 }
 
@@ -808,6 +863,8 @@ label:focus-visible {
 }
 
 /* Active Chapter Tab: Signal Crimson Dropping 10px Past the Black Header Frame */
+/* Higher specificity overrides alternating screentone tabs (About & Gallery) */
+.nav-list li:nth-child(n) .nav-link.is-active,
 .nav-link.is-active {
   z-index: 5;
   margin-bottom: -17px;
@@ -817,16 +874,19 @@ label:focus-visible {
   color: var(--paper);
 }
 
+.nav-list li:nth-child(n) .nav-link.is-active::before,
 .nav-link.is-active::before {
   display: none;
 }
 
+.nav-list li:nth-child(n) .nav-link.is-active .nav-kanji,
 .nav-link.is-active .nav-kanji {
   color: rgba(10, 10, 12, 0.28);
   bottom: 2px;
   font-size: 3.85rem;
 }
 
+.nav-list li:nth-child(n) .nav-link.is-active .nav-num,
 .nav-link.is-active .nav-num {
   color: var(--paper);
   opacity: 0.92;
@@ -844,11 +904,14 @@ label:focus-visible {
   margin-left: 1px;
 }
 
+.nav-list li:nth-child(n) .nav-link.is-active:hover,
 .nav-link.is-active:hover {
+  background-image: none;
   background-color: var(--crimson);
   color: var(--paper);
 }
 
+.nav-list li:nth-child(n) .nav-link.is-active:hover .nav-kanji,
 .nav-link.is-active:hover .nav-kanji {
   color: rgba(10, 10, 12, 0.44);
   transform: scale(1.06) translate(-2px, -1px);
@@ -2300,8 +2363,14 @@ main {
 }
 
 #hagaki-card {
+  --stamp-pad-y: clamp(20px, 3vw, 32px);
+  --stamp-pad-x: clamp(20px, 3.4vw, 40px);
+  --stamp-size: 76px;
+  --seal-start-y: 44%;
+  --seal-start-scale: 4.4;
   position: relative;
   z-index: 2;
+  overflow: hidden;
   background-color: var(--paper);
   background-image: url("../images/bg-paper-grain.png");
   background-size: 160px 160px;
@@ -2309,12 +2378,37 @@ main {
   box-shadow: 10px 10px 0 var(--ink);
 }
 
+/* Solid Vermilion 96 Intertitle Cover Collapsing Straight Into .stamp-box */
+.hagaki-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background-color: var(--crimson);
+  pointer-events: none;
+  animation: hagakiCoverCollapse 980ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hagaki-cover-seal {
+  position: absolute;
+  top: var(--seal-start-y);
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  background-image: url("../images/logo-mark.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  image-rendering: pixelated;
+  transform: translate(-50%, -50%) scale(var(--seal-start-scale)) rotate(0deg);
+  animation: hagakiSealFlight 980ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .hagaki-head {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 24px;
-  padding: clamp(20px, 3vw, 32px) clamp(20px, 3.4vw, 40px);
+  padding: var(--stamp-pad-y) var(--stamp-pad-x);
   border-bottom: 3.5px solid var(--ink);
 }
 
@@ -2324,19 +2418,19 @@ main {
   gap: 5px;
 }
 
-/* Staggered Left-to-Right Ink-In Sequence Across Postal Code Digits */
+/* Staggered Left-to-Right Ink-In Sequence As the Vermilion Cover Lifts */
 .postal-boxes > * {
   animation: postalInkIn 140ms var(--ease-snap) both;
 }
 
-.postal-boxes > :nth-child(1) { animation-delay: 130ms; }
-.postal-boxes > :nth-child(2) { animation-delay: 170ms; }
-.postal-boxes > :nth-child(3) { animation-delay: 210ms; }
-.postal-boxes > :nth-child(4) { animation-delay: 245ms; }
-.postal-boxes > :nth-child(5) { animation-delay: 280ms; }
-.postal-boxes > :nth-child(6) { animation-delay: 320ms; }
-.postal-boxes > :nth-child(7) { animation-delay: 360ms; }
-.postal-boxes > :nth-child(8) { animation-delay: 400ms; }
+.postal-boxes > :nth-child(1) { animation-delay: 560ms; }
+.postal-boxes > :nth-child(2) { animation-delay: 600ms; }
+.postal-boxes > :nth-child(3) { animation-delay: 640ms; }
+.postal-boxes > :nth-child(4) { animation-delay: 675ms; }
+.postal-boxes > :nth-child(5) { animation-delay: 710ms; }
+.postal-boxes > :nth-child(6) { animation-delay: 750ms; }
+.postal-boxes > :nth-child(7) { animation-delay: 790ms; }
+.postal-boxes > :nth-child(8) { animation-delay: 830ms; }
 
 .postal-box {
   width: 26px;
@@ -2369,7 +2463,7 @@ main {
   line-height: 0.96;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  animation: inkWriteSweep 360ms var(--ease-snap) 50ms both;
+  animation: inkWriteSweep 340ms var(--ease-snap) 520ms both;
 }
 
 .hagaki-title-wrap h1 .red-dot {
@@ -2383,27 +2477,30 @@ main {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(10, 10, 12, 0.65);
-  animation: inkLock 300ms var(--ease-snap) 160ms both;
+  animation: inkLock 280ms var(--ease-snap) 600ms both;
 }
 
-/* Clean Unobstructed Dashed Stamp Box Holding Only the 96 Hanko Seal */
+/* Clean Unobstructed Dashed Stamp Box Locked to Top-Right Padding Coordinates */
 .stamp-box {
   position: relative;
-  width: 76px;
-  height: 76px;
+  align-self: start;
+  justify-self: end;
+  width: var(--stamp-size);
+  height: var(--stamp-size);
   border: 2px dashed var(--crimson);
   display: grid;
   place-items: center;
   padding: 6px;
+  animation: stampBoxLock 980ms linear both;
 }
 
-/* Signature Contact Moment: 96 Hanko Presses Dead-Stop Right After Postal Digits */
+/* Real 96 Hanko Seal Seating Firmly Dead-Stop As Cover Dissolves */
 .stamp-box img {
   width: 52px;
   height: 52px;
   transform: rotate(-5deg);
   transform-origin: center center;
-  animation: hankoStampDown 210ms cubic-bezier(0.12, 0.94, 0.22, 1) 430ms both;
+  animation: hankoSeatPress 980ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hagaki-grid {
@@ -2789,9 +2886,10 @@ main {
   }
 
   .nav-link.is-active,
-  .nav-list li .nav-link.is-active {
+  .nav-list li:nth-child(n) .nav-link.is-active {
     margin: 0;
     padding: 16px 44px 16px 18px;
+    background-image: none;
     background-color: var(--crimson);
     color: var(--paper);
     border-bottom: none;
@@ -2799,7 +2897,8 @@ main {
     clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
   }
 
-  .nav-link.is-active .nav-kanji {
+  .nav-link.is-active .nav-kanji,
+  .nav-list li:nth-child(n) .nav-link.is-active .nav-kanji {
     color: rgba(10, 10, 12, 0.28);
     font-size: 3.4rem;
     bottom: -8px;
@@ -2883,6 +2982,10 @@ main {
     white-space: normal;
   }
 
+  #hagaki-card {
+    --seal-start-y: 230px;
+  }
+
   .hagaki-head {
     grid-template-columns: 1fr auto;
     gap: 16px;
@@ -2948,6 +3051,7 @@ main {
   }
 
   #hagaki-card {
+    --seal-start-scale: 3.3;
     box-shadow: 5px 5px 0 var(--ink);
   }
 }
@@ -2955,6 +3059,10 @@ main {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hagaki-cover {
+    display: none;
   }
 
   *,
@@ -2965,7 +3073,7 @@ main {
   }
 }
 
-/* Full-Width Bright Paper-Sheet Page-Turn View Transition */
+/* Option A: Press-Feed Manuscript Pull View Transition (Direction-Agnostic) */
 @view-transition {
   navigation: auto;
 }
@@ -2976,11 +3084,11 @@ main {
 
 ::view-transition-old(root) {
   z-index: 1;
-  animation: sheetTurnOut 320ms var(--ease-snap) both;
+  animation: pressFeedOut 340ms var(--ease-snap) both;
 }
 
 ::view-transition-new(root) {
   z-index: 2;
-  box-shadow: -5px 0 0 var(--ink), -24px 0 42px rgba(10, 10, 12, 0.24);
-  animation: sheetTurnIn 340ms var(--ease-snap) both;
+  box-shadow: 0 4px 0 var(--crimson), 0 18px 36px rgba(10, 10, 12, 0.22);
+  animation: pressFeedIn 360ms var(--ease-snap) both;
 }
