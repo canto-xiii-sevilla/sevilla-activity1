@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Chakeyy96</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header and Navigation -->
+  <header id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/logo-mark.png" alt="Chakeyy96 crimson pixel stamp logo">
+        <span class="brand-name">Chakeyy96</span>
+      </a>
+      <nav id="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Works</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>Contact<span class="accent-dot">.</span></h1>
+      <p class="page-intro">Use the form below to ask about custom 1-bit pixel art, cover pieces, or indie game screens.</p>
+
+      <section class="contact-layout">
+        <!-- Contact Details -->
+        <aside class="contact-info">
+          <h2>Direct Details</h2>
+          <p>I reply to art requests within two business days.</p>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Address</span>
+              <span>Tagbilaran City, Bohol, Philippines</span>
+            </li>
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:chakeyy96.art@gmail.com">chakeyy96.art@gmail.com</a>
+            </li>
+            <li>
+              <span class="contact-label">Phone</span>
+              <a href="tel:+639172480960">+63 917 248 0960</a>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Inquiry Form -->
+        <form id="contact-form" action="#" method="post">
+          <h2>Send a Message</h2>
+
+          <div class="form-group">
+            <label for="visitor-name">Name</label>
+            <input type="text" id="visitor-name" name="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="visitor-email">Email</label>
+            <input type="email" id="visitor-email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="project-type">Project Type</label>
+            <select id="project-type" name="project_type" required>
+              <option value="">Select a project type</option>
+              <option value="portrait">1-Bit Portrait</option>
+              <option value="scene">Environment Scene</option>
+              <option value="poster">Poster or Cover Art</option>
+              <option value="menu">Game Menu Screen</option>
+              <option value="other">General Question</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="visitor-message">Message</label>
+            <textarea id="visitor-message" name="message" required></textarea>
+          </div>
+
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <p>2026 Chakeyy96. 1-Bit Pixel Art Portfolio.</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Works</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
