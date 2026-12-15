@@ -35,6 +35,9 @@
 }
 
 body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background-color: #f2efe9;
   color: #0a0a0c;
   font-family: "Barlow", Arial, sans-serif;
@@ -124,6 +127,7 @@ a {
 
 /* Main Content and Headings */
 main {
+  flex: 1;
   padding: 44px 0 64px;
 }
 
